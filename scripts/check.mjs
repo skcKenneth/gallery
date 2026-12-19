@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict'
+import {existsSync} from 'node:fs'
+import {videos,featured,byID,series} from '../src/gallery.mjs'
+assert.equal(byID.size,videos.length,'Duplicate film ID')
+assert.ok(byID.has(featured),'Unknown featured film')
+const sources=new Set()
+const asset=(url,ext)=>{
+ assert.ok(/^\/(?:math-olympiad|research-blog|gallery)\/media\/[\w./-]+$/.test(url)&&!url.includes('..')&&url.endsWith(ext),String(url))
+ if(url.startsWith('/gallery/'))assert.ok(existsSync('public/'+url.slice(9)),url)
+}
+for(const v of videos){
+ assert.ok(/^[a-z][a-z0-9-]+$/.test(v.id),v.id)
+ assert.ok(['research','collection','clip'].includes(v.kind),v.id)
+ for(const field of [v.title,v.summary,v.topic,v.source])for(const lang of ['zh','en'])assert.ok(field?.[lang]?.trim(),v.id)
+ for(const lang of ['zh','en'])assert.match(v.source[lang],/^\/(research-blog|math-olympiad)\//)
+ if(v.paper)assert.match(v.paper,/^https:\/\//)
+ for(const version of [v,v.alternate].filter(Boolean)){
+  asset(version.src,'.mp4')
+  assert.ok(!sources.has(version.src),version.src);sources.add(version.src)
+  assert.ok(Number.isFinite(version.seconds)&&version.seconds>1,v.id)
+  if(version.srt)asset(version.srt,'.srt')
+  if(version.tracks)for(const lang of ['zh','en'])asset(version.tracks[lang],'.vtt')
+ }
+ let previous=-1
+ for(const c of v.chapters||[]){
+  assert.ok(c.start>previous&&c.start<v.seconds&&c.title.zh&&c.title.en,v.id)
+  if(c.id)assert.ok(byID.get(c.id)?.year===v.year&&byID.get(c.id).start===c.start,c.id)
+  previous=c.start
+ }
+ if(v.kind==='clip'){
+  const group=series.find(s=>s.year===v.year)
+  const n=group?.chapters.findIndex(c=>c.id===v.id)
+  assert.ok(n>=0&&v.question>0,v.id)
+  assert.ok(Math.abs((group.chapters[n+1]?.start??group.seconds)-v.start-v.seconds)<.2,v.id)
+ }
+}
+console.log(videos.length+' records · '+sources.size+' media · '+series.length+' contest years')

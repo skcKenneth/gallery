@@ -1,0 +1,17 @@
+{
+  "name": "kenneth-manim-gallery",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "dev": "pnpm run prepare-gallery && astro dev",
+    "prepare-gallery": "node scripts/check.mjs && node scripts/art.mjs",
+    "build": "pnpm run prepare-gallery && astro build && node scripts/release.mjs",
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.7",
+    "sharp": "0.35.5"
+  }
+}

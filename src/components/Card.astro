@@ -1,0 +1,17 @@
+---
+import {art,duration,watch,shortTitle,tag} from '../gallery.mjs'
+const {v,lang,eager=false}=Astro.props
+const zh=lang==='zh',title=shortTitle(v,lang)
+---
+<article class="card" data-film={v.id}>
+ <a class="play-card" href={watch(lang,v)} data-play={v.id} aria-label={(zh?'播放 ':'Play ')+title}>
+  <div class="thumbnail">
+   <img src={art(v)} width="960" height="492" alt="" loading={eager?'eager':'lazy'}/>
+   <span class="play-symbol" aria-hidden="true"></span>
+   <time datetime={'PT'+v.seconds+'S'}>{duration(v.seconds)}</time>
+  </div>
+  <h3>{title}</h3>
+ </a>
+ <p class="tag">{tag(v,lang)}</p>
+ <a class="detail-arrow" href={watch(lang,v)} aria-label={(zh?'影片專頁 · ':'Film page · ')+title} title={zh?'影片專頁':'Film page'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</article>

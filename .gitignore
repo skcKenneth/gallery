@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+__pycache__/
+.env*
+.dev.vars*
+.wrangler/
+public/art/
+public/videos.json

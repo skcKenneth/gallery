@@ -1,0 +1,148 @@
+---
+import Card from '../components/Card.astro'
+import {base,watch,sections,videos,featured,byID,series,art,duration} from '../gallery.mjs'
+import '../styles/gallery.css'
+export function getStaticPaths(){
+ return ['en','zh'].flatMap(lang=>['',...Object.keys(sections),'search',...videos.map(v=>'watch/'+v.id)].map(path=>({
+  params:{route:((lang==='zh'?'zh/':'')+path).replace(/\/$/,'')||undefined},
+  props:{lang,path}
+ })))
+}
+const {lang,path}=Astro.props
+const zh=lang==='zh', t=(cn,en)=>zh?cn:en, home=base(lang), other=base(zh?'en':'zh')
+const chosen=path.startsWith('watch/')?byID.get(path.split('/')[1]):undefined
+const search=path==='search', landing=path==='', championship=path==='competitions'
+const section=sections[path]
+const films=search?videos:section?.films||[]
+const current=chosen?.title[lang]||section?.[lang]||(search?t('搜尋全部影片','Search all films'):t('數學動畫館','Mathematics in motion'))
+const title=current+' · ManimGX Gallery · Kenneth Cheng'
+const description=chosen?.summary[lang]||t('從數學圖像開始，探索研究問題、課堂概念與澳門學界數學比賽題解。','Explore mathematical research, classroom ideas and Macau competition problems through animation.')
+const feature=byID.get(featured)
+const routesuffix=path?path+'/':''
+const host='https://skckenneth.github.io'
+const cardImage=chosen?art(chosen):'/gallery/art/'+featured+'-wide.webp'
+const topicList=new Map(films.map(v=>[v.topic.en,v.topic[lang]]))
+const headings=Object.keys(sections)
+const picks = {
+ research:sections.research.films.filter(v=>v.id!==featured).slice(0,2),
+ teaching:['macau-2022-23-senior-q2','macau-2024-25-senior-q3'].map(id=>byID.get(id)).filter(v=>v?.teaching),
+ competitions:series.slice(0,2)
+}
+const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen?.teaching?'teaching':'competitions'
+---
+<!doctype html>
+<html lang={zh?'zh-Hant':'en'}>
+<head>
+ <meta charset="utf-8"/>
+ <meta name="viewport" content="width=device-width,initial-scale=1"/>
+ <meta name="theme-color" content="#f8f6f0"/>
+ <title>{title}</title>
+ <meta name="description" content={description}/>
+ <link rel="icon" href="/gallery/knot.svg" type="image/svg+xml"/>
+ <link rel="canonical" href={host+home+routesuffix}/>
+ <link rel="alternate" hreflang="zh-Hant" href={host+base('zh')+routesuffix}/>
+ <link rel="alternate" hreflang="en" href={host+base('en')+routesuffix}/>
+ <link rel="alternate" hreflang="x-default" href={host+base('en')+routesuffix}/>
+ <meta property="og:title" content={title}/><meta property="og:description" content={description}/>
+ <meta property="og:type" content={chosen?'video.other':'website'}/>
+ <meta property="og:image" content={host+cardImage}/><meta property="og:url" content={host+home+routesuffix}/>
+ <meta name="twitter:card" content="summary_large_image"/>
+</head>
+<body data-section={path} data-mode={chosen?'watch':'browse'}>
+ <a href="#main" class="skip">{t('跳至主要內容','Skip to content')}</a>
+ <header class="mast">
+  <div class="wrap bar">
+   <a class="brand" href={home} aria-label={t('Kenneth Cheng 數學動畫館首頁','Kenneth Cheng gallery home')}>
+    <img src="/gallery/knot.svg" alt="" width="40" height="40"/>
+    <span>Kenneth Cheng</span>
+   </a>
+   <nav id="nav" aria-label={t('主選單','Main navigation')}>
+    <a href={zh?'/zh/':'/'}>{t('主站','Main site')}</a>
+    {headings.map(key=><a href={home+key+'/'} aria-current={key===path?'page':undefined}>{sections[key][lang]}</a>)}
+   </nav>
+   <div class="utilities">
+    <a href={home+'search/'} class="icon" title={t('搜尋全部影片','Search all films')} aria-label={t('搜尋全部影片','Search all films')}><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5.5 5.5"/></svg></a>
+    <a id="switch" href={other+routesuffix} class="lang" lang={zh?'en':'zh-Hant'}>{t('EN','繁中')}</a>
+    <button id="menu" aria-controls="nav" aria-label={t('選單','Menu')} aria-expanded="false" hidden><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+   </div>
+  </div>
+ </header>
+ <main class="wrap" id="main">
+  <div class="context"><a href={home} class="wordmark" lang="en">ManimGX <i>Gallery</i></a><span class="context-line"></span>
+   <a href={home+'search/'} class="all">{t('全部影片','All films')} <span aria-hidden="true">↗</span></a>
+  </div>
+  <section id="player" hidden={!chosen} aria-label={t('影片播放器','Film player')}>
+   <div class="player-top">
+    <a id="return" href={home+(chosen?primary+'/':'')}>← {t('返回片單','Back to films')}</a>
+    <span id="crumb">{chosen?.topic[lang]}</span>
+   </div>
+   <div class="watch-layout">
+    <div class="screen">
+     <div class="video-surface">
+      <video id="movie" controls playsinline preload="none" aria-labelledby="movie-title" poster={chosen?art(chosen):undefined} src={chosen?.src}>
+       {chosen?.tracks&&Object.entries(chosen.tracks).map(([key,url])=><track kind="captions" srclang={key==='zh'?'zh-Hant':'en'} label={key==='zh'?'繁體中文':'English'} src={String(url)}/>)}
+      </video>
+     </div>
+     <div id="problem" hidden role="alert">{t('暫時未能播放影片。','Playback is unavailable.')} <button id="retry">{t('重試','Try again')}</button> <a id="fallback" href={chosen?.source[lang]}>{t('前往來源頁','Open source page')}</a></div>
+     <div class="film-title"><h1 id="movie-title" tabindex="-1">{chosen?.title[lang]}</h1><a id="expand" hidden href={chosen?watch(lang,chosen):home}>{t('影片專頁','Film page')} <span aria-hidden="true">→</span></a></div>
+     <p class="byline" id="movie-info">{chosen?duration(chosen.seconds):''}</p>
+     <p id="story">{chosen?.summary[lang]}</p>
+     <div class="resources" id="resources">
+      {chosen&&<a href={chosen.source[lang]}>{t('來源頁','Source page')}</a>}
+     </div>
+     <div class="share-zone"><button id="copy" hidden>{t('複製影片連結','Copy film link')}</button><span id="copied" role="status"></span></div>
+     <div id="chapters"></div>
+    </div>
+    <aside id="playlist" aria-label={t('播放清單','Playlist')} hidden>
+     <h2>{t('接着看','Up next')}</h2><div id="next"></div>
+    </aside>
+   </div>
+  </section>
+  {!chosen&&<div id="catalogue">
+   {landing?<div class="front">
+    <a id="feature" href={watch(lang,feature)} data-play={featured}>
+     <img src={cardImage} fetchpriority="high" width="1760" height="632" alt=""/>
+     <div class="hero-copy">
+      <span class="eyebrow">{t('精選研究動畫','Featured research film')}</span>
+      <h1>{feature.title[lang]}</h1>
+      <p>{featured==='window-bias'?t('模擬愈精細，平均值為甚麼反而偏離真值？','Why can a finer simulation give a worse average?'):feature.summary[lang]}</p>
+      <div class="cue"><span class="play-symbol" aria-hidden="true"></span>{t('播放','Play')}<span>{duration(feature.seconds)}</span><span>{feature.tracks?t('繁中及英文字幕','中文 · EN'):feature.topic[lang]}</span></div>
+     </div>
+    </a>
+    <div class="shelves">
+     {headings.map((key,i)=><section class="shelf">
+      <h2><a href={home+key+'/'}><i>0{i+1}</i>{sections[key][lang]}<span aria-hidden="true">→</span></a></h2>
+      {picks[key].map((v,j)=><Card v={v} lang={lang} eager={j===0}/>)}
+      <a class="shelf-more" href={home+key+'/'}>{[t('瀏覽研究動畫','Explore research'),t('按課題選片','Browse by topic'),t('按學年選片','Browse by year')][i]} <span aria-hidden="true">→</span></a>
+     </section>)}
+    </div>
+   </div>:<div class="listing">
+    <h1>{current}</h1>
+    {championship?<div class="years">
+     <p>{t('選擇學年觀看完整題解，或展開片單逐題觀看。','Choose a year for the full film or open its list of individual problems.')}</p>
+     {series.map((v,j)=><section class="year-block" id={'year-'+v.year}>
+      <div class="year-cover"><Card v={v} lang={lang} eager={j===0}/>
+       <div><h2>{v.title[lang]}</h2><p>{v.summary[lang]}</p><a href={watch(lang,v)}>{t('完整影片與章節','Full film and chapters')} →</a></div>
+      </div>
+      <details><summary>{t('逐題觀看','Watch by problem')} <span>{v.chapters.filter(c=>c.id).length}</span></summary>
+       <div class="film-grid">{videos.filter(c=>c.kind==='clip'&&c.year===v.year).map(c=><Card v={c} lang={lang}/>)}</div>
+      </details>
+     </section>)}
+    </div>:<>
+     <form action={home+'search/'} role="search" id="filters">
+      <label class="input-label"><span>{t('搜尋','Search')}</span><input type="search" name="q" placeholder={t('片名、課題、學年或題號','Title, topic, year or problem number')}/></label>
+      {search&&<label>{t('分類','Category')}<select name="category"><option value="">{t('全部分類','All categories')}</option>{headings.map(key=><option value={key}>{sections[key][lang]}</option>)}</select></label>}
+      <label>{t('課題','Topic')}<select name="topic"><option value="">{t('全部課題','All topics')}</option>{[...topicList].map(([value,label])=><option value={value}>{label}</option>)}</select></label>
+      {path!=='research'&&<label>{t('學年','Year')}<select name="year"><option value="">{t('全部學年','All years')}</option>{series.map(v=><option value={v.year}>{v.year.replace('-','/')}</option>)}</select></label>}
+      <button type="reset">{t('清除條件','Reset filters')}</button>
+     </form>
+     <p id="results" role="status"></p>
+     <div class="film-grid">{films.map((v,i)=><Card v={v} lang={lang} eager={i<3}/>)}</div>
+    </>}
+   </div>}
+  </div>}
+ </main>
+ <footer><div class="wrap"><a class="wordmark" href={home}>ManimGX <i>Gallery</i></a><a href={zh?'/zh/':'/'}>Kenneth Cheng · {t('主站','Main site')}</a><a href="https://github.com/skcKenneth/gallery">{t('網站原始碼','Site source')} ↗</a></div></footer>
+ <script>import '../client.mjs'</script>
+</body>
+</html>

@@ -1,0 +1,2245 @@
+{
+  "featured": "window-bias",
+  "videos": [
+    {
+      "id": "window-bias",
+      "kind": "research",
+      "title": {
+        "zh": "一條細波紋的故事",
+        "en": "A ripple that fooled the average"
+      },
+      "summary": {
+        "zh": "追蹤沿圓環傳播的細波紋，看看為甚麼捨去模擬的前半段，反而會令平均值偏離真值。",
+        "en": "Follow a ripple around a ring to see why discarding the first half of a simulation can push the average further from its true value."
+      },
+      "topic": {
+        "zh": "數值分析",
+        "en": "Numerical analysis"
+      },
+      "keywords": [
+        "高頻",
+        "長期平均",
+        "數值模擬",
+        "high frequency",
+        "long-time average",
+        "simulation"
+      ],
+      "articleDate": "2026-12-18",
+      "src": "/research-blog/media/window-bias/film.mp4",
+      "seconds": 504,
+      "audio": "silent",
+      "source": {
+        "zh": "/research-blog/zh/writing/a-ripple-that-fooled-the-average/#research-film",
+        "en": "/research-blog/writing/a-ripple-that-fooled-the-average/#research-film"
+      },
+      "paper": "https://arxiv.org/abs/2612.25760v1",
+      "poster": "/research-blog/media/window-bias/p1.webp",
+      "tracks": {
+        "zh": "/research-blog/media/window-bias/zh-Hant.vtt",
+        "en": "/research-blog/media/window-bias/en.vtt"
+      },
+      "transcript": "/research-blog/media/window-bias/transcript.txt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "短時間內看來很準",
+            "en": "A convincing start"
+          }
+        },
+        {
+          "start": 84,
+          "title": {
+            "zh": "一條波，幾種節奏？",
+            "en": "One wave or many?"
+          }
+        },
+        {
+          "start": 168,
+          "title": {
+            "zh": "看不見的波紋長大了",
+            "en": "A ripple grows"
+          }
+        },
+        {
+          "start": 252,
+          "title": {
+            "zh": "為何大波也變小？",
+            "en": "Why the large wave shrinks"
+          }
+        },
+        {
+          "start": 336,
+          "title": {
+            "zh": "刪去開頭會更準嗎？",
+            "en": "Should we skip the start?"
+          }
+        },
+        {
+          "start": 420,
+          "title": {
+            "zh": "微弱的起點，遲來的偏差",
+            "en": "Does a weaker ripple buy time?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "heat-source",
+      "kind": "research",
+      "title": {
+        "zh": "兩個熱源，一條溫度曲線",
+        "en": "Two Heat Sources, One Temperature Trace"
+      },
+      "summary": {
+        "zh": "兩個鏡像熱源在棒的中點留下相同的溫度紀錄。把探頭移開一點，再比較八次讀數能否分辨兩者。",
+        "en": "Two heat pulses at mirror locations leave identical traces at the centre of a rod. Move the probe slightly and compare eight readings from each experiment."
+      },
+      "topic": {
+        "zh": "反問題",
+        "en": "Inverse problems"
+      },
+      "keywords": [
+        "熱傳導",
+        "熱擴散",
+        "對稱",
+        "感測器",
+        "heat equation",
+        "symmetry",
+        "sensors"
+      ],
+      "articleDate": "2026-10-25",
+      "src": "/research-blog/media/heat-source-aliasing.mp4",
+      "seconds": 440,
+      "audio": "silent",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-local-precision-hides-the-wrong-source/#research-film",
+        "en": "/research-blog/writing/when-local-precision-hides-the-wrong-source/#research-film"
+      },
+      "poster": "/research-blog/media/heat-source-aliasing.jpg",
+      "tracks": {
+        "zh": "/research-blog/media/heat-source-aliasing.zh-Hant.vtt",
+        "en": "/research-blog/media/heat-source-aliasing.en.vtt"
+      },
+      "transcript": "/research-blog/media/heat-source-aliasing.transcript.txt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "兩個起點，同一紀錄",
+            "en": "Two starting points, one trace"
+          }
+        },
+        {
+          "start": 45,
+          "title": {
+            "zh": "熱量擴散時，探頭讀到甚麼？",
+            "en": "What does the probe see as heat spreads?"
+          }
+        },
+        {
+          "start": 115,
+          "title": {
+            "zh": "哪些模態分辨左右？",
+            "en": "Which modes distinguish left from right?"
+          }
+        },
+        {
+          "start": 175,
+          "title": {
+            "zh": "兩處同樣吻合的解",
+            "en": "Two equally good fits"
+          }
+        },
+        {
+          "start": 245,
+          "title": {
+            "zh": "把溫度計移離中點",
+            "en": "Moving the probe off centre"
+          }
+        },
+        {
+          "start": 320,
+          "title": {
+            "zh": "延遲量度的代價",
+            "en": "The cost of waiting"
+          }
+        },
+        {
+          "start": 375,
+          "title": {
+            "zh": "六種量度設計",
+            "en": "Six measurement designs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hotspot",
+      "kind": "research",
+      "title": {
+        "zh": "熱點移動了，還是在原地長大？",
+        "en": "Did the Hotspot Move, or Did It Grow?"
+      },
+      "summary": {
+        "zh": "相同的兩張合成快照，可以來自搬運，也可以來自原地增減。若能多拍一張，何時最容易分辨這兩段歷史？",
+        "en": "The same two synthetic snapshots can result from movement or local growth and loss. When would a third snapshot help us tell the two histories apart?"
+      },
+      "topic": {
+        "zh": "最優傳輸",
+        "en": "Optimal transport"
+      },
+      "keywords": [
+        "非平衡",
+        "熱點",
+        "密度",
+        "unbalanced optimal transport",
+        "density"
+      ],
+      "articleDate": "2026-09-19",
+      "src": "/research-blog/media/hotspot-move-or-grow.mp4",
+      "seconds": 600,
+      "audio": "music",
+      "source": {
+        "zh": "/research-blog/zh/writing/did-the-hotspot-move-or-did-it-grow/#hotspot-film",
+        "en": "/research-blog/writing/did-the-hotspot-move-or-did-it-grow/#hotspot-film"
+      },
+      "poster": "/research-blog/media/hotspot-move-or-grow.jpg",
+      "srt": "/research-blog/media/hotspot-move-or-grow.srt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "熱點移動了，還是在原地長大？",
+            "en": "Did the Hotspot Move, or Did It Grow?"
+          }
+        },
+        {
+          "start": 45,
+          "title": {
+            "zh": "一格裡有甚麼變化？",
+            "en": "What changes inside one cell?"
+          }
+        },
+        {
+          "start": 115,
+          "title": {
+            "zh": "兩峰相遇",
+            "en": "Two peaks trade places"
+          }
+        },
+        {
+          "start": 185,
+          "title": {
+            "zh": "原位增減",
+            "en": "Growth in place"
+          }
+        },
+        {
+          "start": 260,
+          "title": {
+            "zh": "把歷史畫成一張圖",
+            "en": "Drawing the missing middle"
+          }
+        },
+        {
+          "start": 330,
+          "title": {
+            "zh": "端點之間，怎樣配對？",
+            "en": "How does a coupling match the endpoints?"
+          }
+        },
+        {
+          "start": 430,
+          "title": {
+            "zh": "估得再好，至少有一邊差一半",
+            "en": "One of the two errors must reach one half"
+          }
+        },
+        {
+          "start": 525,
+          "title": {
+            "zh": "如果可以多影一張……",
+            "en": "If you could take one more snapshot…"
+          }
+        }
+      ]
+    },
+    {
+      "id": "melt-pond",
+      "kind": "research",
+      "title": {
+        "zh": "一格像素，如何接通兩個融池？",
+        "en": "One Pixel Can Connect Two Melt Ponds"
+      },
+      "summary": {
+        "zh": "在同一幅合成融池圖上改變解析度，再把水域邊界推開一格。比較影像何時首次出現橫向和縱向的貫通路徑。",
+        "en": "Change the resolution of a simulated melt pond, then expand its boundary by one pixel. Compare when the image first shows paths across both directions."
+      },
+      "topic": {
+        "zh": "拓撲",
+        "en": "Topology"
+      },
+      "keywords": [
+        "連通性",
+        "影像",
+        "北極",
+        "像素",
+        "connectivity",
+        "resolution",
+        "Arctic"
+      ],
+      "articleDate": "2026-08-24",
+      "src": "/research-blog/media/melt-pond-topology.mp4",
+      "seconds": 420,
+      "audio": "silent",
+      "source": {
+        "zh": "/research-blog/zh/writing/topology-at-the-edge-of-resolution/#research-film",
+        "en": "/research-blog/writing/topology-at-the-edge-of-resolution/#research-film"
+      },
+      "poster": "/research-blog/media/melt-pond-topology.jpg",
+      "tracks": {
+        "zh": "/research-blog/media/melt-pond-topology.zh-Hant.vtt",
+        "en": "/research-blog/media/melt-pond-topology.en.vtt"
+      },
+      "transcript": "/research-blog/media/melt-pond-topology.transcript.txt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "一格接通四條分支",
+            "en": "One pixel joins four branches"
+          }
+        },
+        {
+          "start": 73,
+          "title": {
+            "zh": "同一個場，三種觀測",
+            "en": "Three views of the same field"
+          }
+        },
+        {
+          "start": 114,
+          "title": {
+            "zh": "何時會看錯連通性？",
+            "en": "When does an image reverse the verdict?"
+          }
+        },
+        {
+          "start": 158,
+          "title": {
+            "zh": "首次雙向貫通的面積比例",
+            "en": "Water fraction at the first crossing in both directions"
+          }
+        },
+        {
+          "start": 199,
+          "title": {
+            "zh": "把邊界推開一格",
+            "en": "Expanding the boundary by one pixel"
+          }
+        },
+        {
+          "start": 278,
+          "title": {
+            "zh": "用合成影像檢驗誤差",
+            "en": "Measuring error on synthetic images"
+          }
+        },
+        {
+          "start": 363,
+          "title": {
+            "zh": "哪些方法通過檢驗？",
+            "en": "Which methods pass the tests?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "turing",
+      "kind": "research",
+      "title": {
+        "zh": "刪邊為何引發失穩警報？",
+        "en": "How Can Removing Edges Trigger an Instability Alarm?"
+      },
+      "summary": {
+        "zh": "比較合成網絡在抽樣前後的特徵值，追查一次圖靈失穩誤報，再看哪些譜區間足以判定原網絡的狀態。",
+        "en": "Follow an eigenvalue into the Turing instability band after sampling a synthetic network. Which spectral bounds can settle the verdict for the original network?"
+      },
+      "topic": {
+        "zh": "網絡動力學",
+        "en": "Network dynamics"
+      },
+      "keywords": [
+        "圖靈不穩定",
+        "稀疏化",
+        "反應擴散",
+        "譜證書",
+        "Turing",
+        "sparsification",
+        "reaction diffusion",
+        "eigenvalues"
+      ],
+      "articleDate": "2026-11-11",
+      "src": "/research-blog/media/turing-certificate-audit.mp4",
+      "seconds": 400,
+      "audio": "silent",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-sparsification-invents-a-turing-instability/#research-film",
+        "en": "/research-blog/writing/when-sparsification-invents-a-turing-instability/#research-film"
+      },
+      "poster": "/research-blog/media/turing-certificate-audit.jpg",
+      "tracks": {
+        "zh": "/research-blog/media/turing-certificate-audit.zh-Hant.vtt",
+        "en": "/research-blog/media/turing-certificate-audit.en.vtt"
+      },
+      "transcript": "/research-blog/media/turing-certificate-audit.transcript.txt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "一次失穩誤報",
+            "en": "A false instability alarm"
+          }
+        },
+        {
+          "start": 57,
+          "title": {
+            "zh": "哪個模態會增長？",
+            "en": "Which mode will grow?"
+          }
+        },
+        {
+          "start": 120,
+          "title": {
+            "zh": "按有效電阻抽樣",
+            "en": "Sampling by effective resistance"
+          }
+        },
+        {
+          "start": 158,
+          "title": {
+            "zh": "跨越失穩帶的邊界",
+            "en": "Crossing the instability threshold"
+          }
+        },
+        {
+          "start": 184,
+          "title": {
+            "zh": "用區間夾住特徵值",
+            "en": "Bounding an eigenvalue"
+          }
+        },
+        {
+          "start": 231,
+          "title": {
+            "zh": "何時可以下結論？",
+            "en": "When is a verdict conclusive?"
+          }
+        },
+        {
+          "start": 262,
+          "title": {
+            "zh": "比較兩種抽樣方法",
+            "en": "Comparing two sampling methods"
+          }
+        },
+        {
+          "start": 311,
+          "title": {
+            "zh": "重複使用樣本的影響",
+            "en": "How samples are reused"
+          }
+        },
+        {
+          "start": 364,
+          "title": {
+            "zh": "譜證書的三種結果",
+            "en": "Three outcomes of the spectral test"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solar",
+      "kind": "research",
+      "title": {
+        "zh": "當太陽能發電急升急跌",
+        "en": "When Solar Power Changes Fast"
+      },
+      "summary": {
+        "zh": "這段 ADMA 2026 海報動畫比較五個站點的預測區間。當功率急變或感測數據缺失時，校準後的區間能否達到目標覆蓋率？",
+        "en": "This ADMA 2026 poster film compares prediction intervals at five solar stations. During rapid changes or missing sensor readings, does calibration bring coverage up to its target?"
+      },
+      "topic": {
+        "zh": "預測區間",
+        "en": "Prediction intervals"
+      },
+      "keywords": [
+        "太陽能",
+        "校準",
+        "覆蓋率",
+        "光伏",
+        "ADMA 2026",
+        "forecasting",
+        "calibration",
+        "coverage"
+      ],
+      "articleDate": "2026-09-09",
+      "src": "/research-blog/media/adma2026-solar-presentation.mp4",
+      "seconds": 270.15,
+      "audio": "silent",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-solar-power-changes-fast/#海報報告動畫",
+        "en": "/research-blog/writing/when-solar-power-changes-fast/#poster-presentation-animation"
+      },
+      "paper": "https://link.springer.com/chapter/10.1007/978-981-92-7741-4_26",
+      "transcript": {
+        "en": "/research-blog/media/adma2026-solar-english-script.txt"
+      },
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "功率急變時的預測",
+            "en": "Forecasting rapid changes"
+          }
+        },
+        {
+          "start": 25,
+          "title": {
+            "zh": "預測區間與分組",
+            "en": "Prediction intervals and groups"
+          }
+        },
+        {
+          "start": 60,
+          "title": {
+            "zh": "功率急變與感測器退化",
+            "en": "Ramps and sensor degradation"
+          }
+        },
+        {
+          "start": 95,
+          "title": {
+            "zh": "五個站點的評估設計",
+            "en": "The five-station evaluation"
+          }
+        },
+        {
+          "start": 135,
+          "title": {
+            "zh": "比較預測方法",
+            "en": "Comparing methods"
+          }
+        },
+        {
+          "start": 180,
+          "title": {
+            "zh": "改善後是否達標？",
+            "en": "Does the improvement meet the target?"
+          }
+        },
+        {
+          "start": 215,
+          "title": {
+            "zh": "區間寬度與覆蓋率",
+            "en": "Interval width and coverage"
+          }
+        },
+        {
+          "start": 240,
+          "title": {
+            "zh": "結論與限制",
+            "en": "Takeaways and limits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "macau-2025-26-senior",
+      "kind": "collection",
+      "title": {
+        "zh": "2025／2026 澳門學界數學比賽（高中組）",
+        "en": "2025/2026 Macau Interschool Mathematics Competition (Senior Division)"
+      },
+      "summary": {
+        "zh": "高中組九題動畫解答。從數線、字串計數和平方磚，到面積拼圖與旁切圓證明。",
+        "en": "Animated solutions to all nine senior-division problems, from number lines and string counts to area dissection and an excircle proof."
+      },
+      "topic": {
+        "zh": "高中組",
+        "en": "Senior division"
+      },
+      "year": "2025-26",
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/00-full-contest-2025-2026-with-recap.mp4",
+      "seconds": 1332,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#full-film",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#full-film"
+      },
+      "poster": "/math-olympiad/media/macau-school-math-2025-2026-senior/poster.webp",
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/00-full-contest-2025-2026-with-recap.srt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "從圖像到解法",
+            "en": "From pictures to solutions"
+          }
+        },
+        {
+          "start": 12,
+          "title": {
+            "zh": "根號之間的距離",
+            "en": "Gaps between square roots"
+          },
+          "id": "macau-2025-26-senior-q1"
+        },
+        {
+          "start": 92,
+          "title": {
+            "zh": "兩個立方數相差 61",
+            "en": "Two cubes that differ by 61"
+          },
+          "id": "macau-2025-26-senior-q2"
+        },
+        {
+          "start": 187,
+          "title": {
+            "zh": "逐個字母數字串",
+            "en": "Counting strings one letter at a time"
+          },
+          "id": "macau-2025-26-senior-q3"
+        },
+        {
+          "start": 307,
+          "title": {
+            "zh": "平移拋物線，找出指定根",
+            "en": "Shifting a parabola to find the required root"
+          },
+          "id": "macau-2025-26-senior-q4"
+        },
+        {
+          "start": 387,
+          "title": {
+            "zh": "兩次平移，剛好覆蓋",
+            "en": "Two shifts, one exact cover"
+          },
+          "id": "macau-2025-26-senior-q5"
+        },
+        {
+          "start": 532,
+          "title": {
+            "zh": "用平方磚拆解遊戲",
+            "en": "A strategy built from squares"
+          },
+          "id": "macau-2025-26-senior-q6"
+        },
+        {
+          "start": 697,
+          "title": {
+            "zh": "穿過門檻的硬幣",
+            "en": "Coins that cross the threshold"
+          },
+          "id": "macau-2025-26-senior-q7"
+        },
+        {
+          "start": 857,
+          "title": {
+            "zh": "四個數怎樣分才最大？",
+            "en": "Which split maximizes the sum?"
+          },
+          "id": "macau-2025-26-senior-q8"
+        },
+        {
+          "start": 1027,
+          "title": {
+            "zh": "旁切圓、投影與中點",
+            "en": "Excircle, projections and a midpoint"
+          },
+          "id": "macau-2025-26-senior-q9"
+        },
+        {
+          "start": 1272,
+          "title": {
+            "zh": "九題解法與答案",
+            "en": "Nine methods and answers"
+          }
+        }
+      ],
+      "alternate": {
+        "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/00-full-contest-2025-2026.mp4",
+        "seconds": 1272,
+        "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/00-full-contest-2025-2026.srt"
+      }
+    },
+    {
+      "id": "macau-2025-26-senior-q1",
+      "kind": "clip",
+      "title": {
+        "zh": "根號之間的距離",
+        "en": "Gaps between square roots"
+      },
+      "summary": {
+        "zh": "在數線上量度相鄰根號的間距。用共軛式說明間距為何不斷縮小，找出從哪一項起取整後都等於零。",
+        "en": "Measure successive gaps between square roots. Use conjugates to explain why the gaps shrink and find when their integer parts first vanish."
+      },
+      "topic": {
+        "zh": "根式",
+        "en": "Radicals"
+      },
+      "teaching": true,
+      "year": "2025-26",
+      "question": 1,
+      "start": 12,
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/01-square-root-gaps.mp4",
+      "seconds": 80,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#question-1",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#question-1"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/01-square-root-gaps.srt"
+    },
+    {
+      "id": "macau-2025-26-senior-q2",
+      "kind": "clip",
+      "title": {
+        "zh": "兩個立方數相差 61",
+        "en": "Two cubes that differ by 61"
+      },
+      "summary": {
+        "zh": "兩個整數的立方相差 61，它們本身可以相差多少？分解立方差，再把整數對在數線上反射，找出另一組解。",
+        "en": "Two integer cubes differ by 61. How far apart can their bases be? Factor the difference of cubes and reflect the pair on a number line to find the other solution."
+      },
+      "topic": {
+        "zh": "數論",
+        "en": "Number theory"
+      },
+      "teaching": true,
+      "year": "2025-26",
+      "question": 2,
+      "start": 92,
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/02-difference-of-cubes.mp4",
+      "seconds": 95,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#question-2",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#question-2"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/02-difference-of-cubes.srt"
+    },
+    {
+      "id": "macau-2025-26-senior-q3",
+      "kind": "clip",
+      "title": {
+        "zh": "逐個字母數字串",
+        "en": "Counting strings one letter at a time"
+      },
+      "summary": {
+        "zh": "用 A 和 B 排出九個字母，但不能出現 AA 或 BBB。每次只記住結尾的三種狀態，逐步數出所有合法字串。",
+        "en": "Build nine-letter strings from A and B without AA or BBB. Keeping track of just three possible endings lets us count the valid strings one letter at a time."
+      },
+      "topic": {
+        "zh": "組合計數",
+        "en": "Combinatorics"
+      },
+      "teaching": true,
+      "year": "2025-26",
+      "question": 3,
+      "start": 187,
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/03-counting-strings.mp4",
+      "seconds": 120,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#question-3",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#question-3"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/03-counting-strings.srt"
+    },
+    {
+      "id": "macau-2025-26-senior-q4",
+      "kind": "clip",
+      "title": {
+        "zh": "平移拋物線，找出指定根",
+        "en": "Shifting a parabola to find the required root"
+      },
+      "summary": {
+        "zh": "把拋物線沿水平方向平移 45 個單位。追蹤兩個零點的位置，再由指定的根寫出整數係數的二次式。",
+        "en": "Shift a parabola 45 units to the right. Follow its two zeros and reconstruct a quadratic with integer coefficients from the prescribed root."
+      },
+      "topic": {
+        "zh": "函數",
+        "en": "Functions"
+      },
+      "teaching": true,
+      "year": "2025-26",
+      "question": 4,
+      "start": 307,
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/04-two-reflected-roots.mp4",
+      "seconds": 80,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#question-4",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#question-4"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/04-two-reflected-roots.srt"
+    },
+    {
+      "id": "macau-2025-26-senior-q5",
+      "kind": "clip",
+      "title": {
+        "zh": "兩次平移，剛好覆蓋",
+        "en": "Two shifts, one exact cover"
+      },
+      "summary": {
+        "zh": "把兩個整數集合反向平移，看看為甚麼每個位置剛好被覆蓋一次。比較平移前後的總和，找出兩組元素個數的關係。",
+        "en": "Translate two sets of integers in opposite directions. An exact cover lets us compare the sums before and after the shifts and relate the two set sizes."
+      },
+      "topic": {
+        "zh": "組合計數",
+        "en": "Combinatorics"
+      },
+      "teaching": true,
+      "year": "2025-26",
+      "question": 5,
+      "start": 387,
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/05-balancing-translations.mp4",
+      "seconds": 145,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#question-5",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#question-5"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/05-balancing-translations.srt"
+    },
+    {
+      "id": "macau-2025-26-senior-q6",
+      "kind": "clip",
+      "title": {
+        "zh": "用平方磚拆解遊戲",
+        "en": "A strategy built from squares"
+      },
+      "summary": {
+        "zh": "把正整數拆成若干塊正方形。即使對手把餘數提升到任意正整數次方，怎樣確保每輪都能減少方塊數目？",
+        "en": "Represent a positive integer as a sum of squares. How can a player reduce the tile count each round even when the opponent raises the remainder to any positive integer power?"
+      },
+      "topic": {
+        "zh": "數論",
+        "en": "Number theory"
+      },
+      "teaching": true,
+      "year": "2025-26",
+      "question": 6,
+      "start": 532,
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/06-square-tile-game.mp4",
+      "seconds": 165,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#question-6",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#question-6"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/06-square-tile-game.srt"
+    },
+    {
+      "id": "macau-2025-26-senior-q7",
+      "kind": "clip",
+      "title": {
+        "zh": "穿過門檻的硬幣",
+        "en": "Coins that cross the threshold"
+      },
+      "summary": {
+        "zh": "沿一排黑白硬幣移動分界線，每跨過一枚硬幣，高度便改變一格。從起點和終點的位置判斷穿過門檻的次數是奇還是偶。",
+        "en": "Slide a divider along a row of black and white coins. Each coin changes the height by one. Use the two endpoint heights to decide whether the crossing count is odd or even."
+      },
+      "topic": {
+        "zh": "組合計數",
+        "en": "Combinatorics"
+      },
+      "teaching": true,
+      "year": "2025-26",
+      "question": 7,
+      "start": 697,
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/07-crossing-the-threshold.mp4",
+      "seconds": 160,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#question-7",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#question-7"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/07-crossing-the-threshold.srt"
+    },
+    {
+      "id": "macau-2025-26-senior-q8",
+      "kind": "clip",
+      "title": {
+        "zh": "四個數怎樣分才最大？",
+        "en": "Which split maximizes the sum?"
+      },
+      "summary": {
+        "zh": "把四個非負數兩兩配對，得到六幅面積拼圖。當總和固定，哪一種分配能讓六個剩餘的小正方形同時消失？",
+        "en": "Pair four nonnegative numbers to form six area puzzles. With the total fixed, which split makes all six leftover squares disappear?"
+      },
+      "topic": {
+        "zh": "不等式",
+        "en": "Inequalities"
+      },
+      "teaching": true,
+      "year": "2025-26",
+      "question": 8,
+      "start": 857,
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/08-six-shrinking-squares.mp4",
+      "seconds": 170,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#question-8",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#question-8"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/08-six-shrinking-squares.srt"
+    },
+    {
+      "id": "macau-2025-26-senior-q9",
+      "kind": "clip",
+      "title": {
+        "zh": "旁切圓、投影與中點",
+        "en": "Excircle, projections and a midpoint"
+      },
+      "summary": {
+        "zh": "由旁切圓的切線長度出發，利用直徑構造投影。再比較內心、切點與外心的高度，找出隱藏的中點。",
+        "en": "Use equal tangent lengths to an excircle and construct projections from a diameter. Compare the heights of the incentre, the tangency point and the circumcentre to locate a hidden midpoint."
+      },
+      "topic": {
+        "zh": "平面幾何",
+        "en": "Geometry"
+      },
+      "teaching": false,
+      "year": "2025-26",
+      "question": 9,
+      "start": 1027,
+      "src": "/math-olympiad/media/macau-school-math-2025-2026-senior/09-the-hidden-midpoint.mp4",
+      "seconds": 245,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2025-2026-senior/#question-9",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2025-2026-senior/#question-9"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2025-2026-senior/subtitles/09-the-hidden-midpoint.srt"
+    },
+    {
+      "id": "macau-2024-25-senior",
+      "kind": "collection",
+      "title": {
+        "zh": "2024／2025 澳門學界數學比賽（高中組）",
+        "en": "2024/2025 Macau Interschool Mathematics Competition (Senior Division)"
+      },
+      "summary": {
+        "zh": "高中組十題動畫解答。從根號相消、對數乘積，到旋轉弦、階乘與不等式。",
+        "en": "Animated solutions to all ten senior-division problems, from telescoping radicals and logarithms to rotating chords, factorials and inequalities."
+      },
+      "topic": {
+        "zh": "高中組",
+        "en": "Senior division"
+      },
+      "year": "2024-25",
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/00-full-contest-2024-2025.mp4",
+      "seconds": 1413,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#full-film",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#full-film"
+      },
+      "poster": "/math-olympiad/media/macau-school-math-2024-2025-senior/poster.webp",
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/00-full-contest-2024-2025.srt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "從圖像到解法",
+            "en": "From pictures to solutions"
+          }
+        },
+        {
+          "start": 12,
+          "title": {
+            "zh": "根號差逐段相消",
+            "en": "Telescoping radicals"
+          },
+          "id": "macau-2024-25-senior-q1"
+        },
+        {
+          "start": 77,
+          "title": {
+            "zh": "平方根的正負號",
+            "en": "The sign of a square root"
+          },
+          "id": "macau-2024-25-senior-q2"
+        },
+        {
+          "start": 127,
+          "title": {
+            "zh": "圓上的對數乘積",
+            "en": "A logarithmic product on a circle"
+          },
+          "id": "macau-2024-25-senior-q3"
+        },
+        {
+          "start": 217,
+          "title": {
+            "zh": "只有一個實根",
+            "en": "Just one real root"
+          },
+          "id": "macau-2024-25-senior-q4"
+        },
+        {
+          "start": 272,
+          "title": {
+            "zh": "同時達到兩個上界",
+            "en": "Attaining two bounds at once"
+          },
+          "id": "macau-2024-25-senior-q5"
+        },
+        {
+          "start": 417,
+          "title": {
+            "zh": "移動中的鏡像射線",
+            "en": "Moving mirror-image rays"
+          },
+          "id": "macau-2024-25-senior-q6"
+        },
+        {
+          "start": 607,
+          "title": {
+            "zh": "數線上的兩條路",
+            "en": "Two routes along a number line"
+          },
+          "id": "macau-2024-25-senior-q7"
+        },
+        {
+          "start": 707,
+          "title": {
+            "zh": "旋轉弦與中點",
+            "en": "A rotating chord and a midpoint"
+          },
+          "id": "macau-2024-25-senior-q8"
+        },
+        {
+          "start": 1022,
+          "title": {
+            "zh": "用餘數找出唯一解",
+            "en": "Finding one solution with remainders"
+          },
+          "id": "macau-2024-25-senior-q9"
+        },
+        {
+          "start": 1202,
+          "title": {
+            "zh": "用配對證明 Schur 不等式",
+            "en": "Proving Schur by pairing terms"
+          },
+          "id": "macau-2024-25-senior-q10"
+        },
+        {
+          "start": 1347,
+          "title": {
+            "zh": "十題解法與答案",
+            "en": "Ten methods and answers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "macau-2024-25-senior-q1",
+      "kind": "clip",
+      "title": {
+        "zh": "根號差逐段相消",
+        "en": "Telescoping radicals"
+      },
+      "summary": {
+        "zh": "用共軛式將分母有根號的各項變成數線上的距離。把相鄰線段接起來，看看最後剩下哪兩個端點。",
+        "en": "Use conjugates to turn fractions with radicals into distances on a number line. Join the segments to see which two endpoints survive."
+      },
+      "topic": {
+        "zh": "根式",
+        "en": "Radicals"
+      },
+      "teaching": true,
+      "year": "2024-25",
+      "question": 1,
+      "start": 12,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/01-telescoping-radicals.mp4",
+      "seconds": 65,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-1",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-1"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/01-telescoping-radicals.srt"
+    },
+    {
+      "id": "macau-2024-25-senior-q2",
+      "kind": "clip",
+      "title": {
+        "zh": "平方根的正負號",
+        "en": "The sign of a square root"
+      },
+      "summary": {
+        "zh": "先在數線上確定根式的定義域。把 √(x²) 看成到原點的距離，便能判斷提出根號時應該用哪個符號。",
+        "en": "Mark the domain on a number line. Read √(x²) as the distance to zero to decide which sign belongs outside the radical."
+      },
+      "topic": {
+        "zh": "根式",
+        "en": "Radicals"
+      },
+      "teaching": true,
+      "year": "2024-25",
+      "question": 2,
+      "start": 77,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/02-square-root-sign.mp4",
+      "seconds": 50,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-2",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-2"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/02-square-root-sign.srt"
+    },
+    {
+      "id": "macau-2024-25-senior-q3",
+      "kind": "clip",
+      "title": {
+        "zh": "圓上的對數乘積",
+        "en": "A logarithmic product on a circle"
+      },
+      "summary": {
+        "zh": "把兩個對數當成座標，沿圓周比較它們的乘積。為甚麼兩個對數同為負數，也可能達到最大值？",
+        "en": "Use two logarithms as coordinates and compare their product around a circle. How can two negative logarithms also attain the maximum?"
+      },
+      "topic": {
+        "zh": "對數",
+        "en": "Logarithms"
+      },
+      "teaching": true,
+      "year": "2024-25",
+      "question": 3,
+      "start": 127,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/03-logarithms-on-a-circle.mp4",
+      "seconds": 90,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-3",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-3"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/03-logarithms-on-a-circle.srt"
+    },
+    {
+      "id": "macau-2024-25-senior-q4",
+      "kind": "clip",
+      "title": {
+        "zh": "只有一個實根",
+        "en": "Just one real root"
+      },
+      "summary": {
+        "zh": "將直線和三次曲線的高度逐點相加。比較不同位置的函數值，證明圖像與指定水平線只有一個交點。",
+        "en": "Add the heights of a line and a cubic point by point. Compare two inputs to prove that the resulting graph meets the target height only once."
+      },
+      "topic": {
+        "zh": "函數",
+        "en": "Functions"
+      },
+      "teaching": true,
+      "year": "2024-25",
+      "question": 4,
+      "start": 217,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/04-one-real-root.mp4",
+      "seconds": 55,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-4",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-4"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/04-one-real-root.srt"
+    },
+    {
+      "id": "macau-2024-25-senior-q5",
+      "kind": "clip",
+      "title": {
+        "zh": "同時達到兩個上界",
+        "en": "Attaining two bounds at once"
+      },
+      "summary": {
+        "zh": "把總長 1 分成三份，將兩項增益分別配方和因式分解。兩個上界能否在同一種分配下同時達到？",
+        "en": "Split a unit length into three parts. Complete a square for one gain and factor the other to find out whether both bounds can be attained together."
+      },
+      "topic": {
+        "zh": "不等式",
+        "en": "Inequalities"
+      },
+      "teaching": true,
+      "year": "2024-25",
+      "question": 5,
+      "start": 272,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/05-two-matching-maxima.mp4",
+      "seconds": 145,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-5",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-5"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/05-two-matching-maxima.srt"
+    },
+    {
+      "id": "macau-2024-25-senior-q6",
+      "kind": "clip",
+      "title": {
+        "zh": "移動中的鏡像射線",
+        "en": "Moving mirror-image rays"
+      },
+      "summary": {
+        "zh": "沿射線移動一點，再把另一條射線沿角平分線反射。追蹤中點與平行線的交點，找出兩角相等的理由。",
+        "en": "Slide a point along a ray and reflect another ray across an angle bisector. Follow a midpoint and a parallel line to explain why two angles agree."
+      },
+      "topic": {
+        "zh": "平面幾何",
+        "en": "Geometry"
+      },
+      "teaching": true,
+      "year": "2024-25",
+      "question": 6,
+      "start": 417,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/06-reflected-rays.mp4",
+      "seconds": 190,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-6",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-6"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/06-reflected-rays.srt"
+    },
+    {
+      "id": "macau-2024-25-senior-q7",
+      "kind": "clip",
+      "title": {
+        "zh": "數線上的兩條路",
+        "en": "Two routes along a number line"
+      },
+      "summary": {
+        "zh": "在最小和最大的數字處剪開一個循環排列，得到兩條往返同一對端點的路。用三角不等式估計總路程。",
+        "en": "Cut a cyclic permutation at its smallest and largest entries. The two routes have the same endpoints, so the triangle inequality bounds the total distance."
+      },
+      "topic": {
+        "zh": "不等式",
+        "en": "Inequalities"
+      },
+      "teaching": true,
+      "year": "2024-25",
+      "question": 7,
+      "start": 607,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/07-two-routes-on-a-number-line.mp4",
+      "seconds": 100,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-7",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-7"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/07-two-routes-on-a-number-line.srt"
+    },
+    {
+      "id": "macau-2024-25-senior-q8",
+      "kind": "clip",
+      "title": {
+        "zh": "旋轉弦與中點",
+        "en": "A rotating chord and a midpoint"
+      },
+      "summary": {
+        "zh": "繞固定點轉動一條弦，將兩端由圓周投回垂足連線。看其中一個投影何時落在中點，再用座標證明。",
+        "en": "Rotate a chord about a fixed point and project its endpoints back onto the line through two altitude feet. Track the midpoint crossing and prove it in coordinates."
+      },
+      "topic": {
+        "zh": "平面幾何",
+        "en": "Geometry"
+      },
+      "teaching": false,
+      "year": "2024-25",
+      "question": 8,
+      "start": 707,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/08-the-midpoint-and-the-rotating-chord.mp4",
+      "seconds": 315,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-8",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-8"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/08-the-midpoint-and-the-rotating-chord.srt"
+    },
+    {
+      "id": "macau-2024-25-senior-q9",
+      "kind": "clip",
+      "title": {
+        "zh": "用餘數找出唯一解",
+        "en": "Finding one solution with remainders"
+      },
+      "summary": {
+        "zh": "把階乘和四次方放進不同的餘數表。先縮小階乘的範圍，再用整除條件篩走最後幾個不可能的組合。",
+        "en": "Compare factorials and fourth powers using several moduli. Narrow the range of the factorials, then test divisibility to eliminate the remaining alternatives."
+      },
+      "topic": {
+        "zh": "數論",
+        "en": "Number theory"
+      },
+      "teaching": true,
+      "year": "2024-25",
+      "question": 9,
+      "start": 1022,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/09-factorials-and-remainders.mp4",
+      "seconds": 180,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-9",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-9"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/09-factorials-and-remainders.srt"
+    },
+    {
+      "id": "macau-2024-25-senior-q10",
+      "kind": "clip",
+      "title": {
+        "zh": "用配對證明 Schur 不等式",
+        "en": "Proving Schur by pairing terms"
+      },
+      "summary": {
+        "zh": "將三個變數由大至小排列，抽出兩項中的共同差值。比較配對後的矩形面積，追蹤 Schur 不等式何時取等號。",
+        "en": "Order the variables and factor a shared difference out of two terms. Compare the paired rectangles to see when equality holds in Schur’s inequality."
+      },
+      "topic": {
+        "zh": "不等式",
+        "en": "Inequalities"
+      },
+      "teaching": false,
+      "year": "2024-25",
+      "question": 10,
+      "start": 1202,
+      "src": "/math-olympiad/media/macau-school-math-2024-2025-senior/10-pairing-terms-in-schur.mp4",
+      "seconds": 145,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2024-2025-senior/#question-10",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2024-2025-senior/#question-10"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2024-2025-senior/subtitles/10-pairing-terms-in-schur.srt"
+    },
+    {
+      "id": "macau-2023-24-senior",
+      "kind": "collection",
+      "title": {
+        "zh": "2023／2024 澳門學界數學比賽（高中組）",
+        "en": "2023/2024 Macau Interschool Mathematics Competition (Senior Division)"
+      },
+      "summary": {
+        "zh": "高中組十一題動畫解答。由反覆套用根式函數，到在變動的三角形中證明線段比例。",
+        "en": "Animated solutions to all eleven senior-division problems, from iterating a radical function to proving a ratio in a moving triangle."
+      },
+      "topic": {
+        "zh": "高中組",
+        "en": "Senior division"
+      },
+      "year": "2023-24",
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/00-full-contest-2023-2024.mp4",
+      "seconds": 1499,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#full-film",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#full-film"
+      },
+      "poster": "/math-olympiad/media/macau-school-math-2023-2024-senior/poster.webp",
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/00-full-contest-2023-2024.srt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "從圖像到解法",
+            "en": "From pictures to solutions"
+          }
+        },
+        {
+          "start": 12,
+          "title": {
+            "zh": "函數反覆套用",
+            "en": "Iterating a function"
+          },
+          "id": "macau-2023-24-senior-q1"
+        },
+        {
+          "start": 102,
+          "title": {
+            "zh": "三個對數共用一個值",
+            "en": "One shared exponent"
+          },
+          "id": "macau-2023-24-senior-q2"
+        },
+        {
+          "start": 157,
+          "title": {
+            "zh": "倍增與相消",
+            "en": "Doubling and telescoping"
+          },
+          "id": "macau-2023-24-senior-q3"
+        },
+        {
+          "start": 247,
+          "title": {
+            "zh": "99 個間距塞入數線",
+            "en": "Fitting 99 gaps on a line"
+          },
+          "id": "macau-2023-24-senior-q4"
+        },
+        {
+          "start": 352,
+          "title": {
+            "zh": "推直線直到掂到圓弧",
+            "en": "A line tangent to an arc"
+          },
+          "id": "macau-2023-24-senior-q5"
+        },
+        {
+          "start": 437,
+          "title": {
+            "zh": "消去分母後見到正方形",
+            "en": "Revealing a perfect square"
+          },
+          "id": "macau-2023-24-senior-q6"
+        },
+        {
+          "start": 552,
+          "title": {
+            "zh": "模 p 的兩個平方根",
+            "en": "Two square roots modulo p"
+          },
+          "id": "macau-2023-24-senior-q7"
+        },
+        {
+          "start": 677,
+          "title": {
+            "zh": "拆開一個長窗口",
+            "en": "Splitting a long window"
+          },
+          "id": "macau-2023-24-senior-q8"
+        },
+        {
+          "start": 812,
+          "title": {
+            "zh": "四個變數沿環反轉次序",
+            "en": "Order reversals on a cycle"
+          },
+          "id": "macau-2023-24-senior-q9"
+        },
+        {
+          "start": 1017,
+          "title": {
+            "zh": "拖動三角形，找出相似關係",
+            "en": "A moving triangle and a ratio"
+          },
+          "id": "macau-2023-24-senior-q10"
+        },
+        {
+          "start": 1267,
+          "title": {
+            "zh": "高過 1 的相鄰兩項",
+            "en": "The impossible positive pair"
+          },
+          "id": "macau-2023-24-senior-q11"
+        },
+        {
+          "start": 1427,
+          "title": {
+            "zh": "十一題解法與答案",
+            "en": "Eleven methods and answers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "macau-2023-24-senior-q1",
+      "kind": "clip",
+      "title": {
+        "zh": "函數反覆套用",
+        "en": "Iterating a function"
+      },
+      "summary": {
+        "zh": "對非零輸入追蹤平方的倒數，將函數迭代變成數線上的等距移動。最後代入零，核對原卷的選項。",
+        "en": "Track the reciprocal of the square for nonzero inputs. Each iteration becomes a unit step, and zero provides a check on the printed choices."
+      },
+      "topic": {
+        "zh": "函數",
+        "en": "Functions"
+      },
+      "teaching": true,
+      "year": "2023-24",
+      "question": 1,
+      "start": 12,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/01-iterating-a-function.mp4",
+      "seconds": 90,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-1",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-1"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/01-iterating-a-function.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q2",
+      "kind": "clip",
+      "title": {
+        "zh": "三個對數共用一個值",
+        "en": "One shared exponent"
+      },
+      "summary": {
+        "zh": "將三個相等的對數記作同一個指數。底數 3 和 5 的兩個冪相乘，恰好能與底數 15 的冪比較。",
+        "en": "Turn three equal logarithms into powers with one shared exponent. Multiplying the powers of 3 and 5 reveals the power of 15."
+      },
+      "topic": {
+        "zh": "對數",
+        "en": "Logarithms"
+      },
+      "teaching": true,
+      "year": "2023-24",
+      "question": 2,
+      "start": 102,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/02-one-shared-exponent.mp4",
+      "seconds": 55,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-2",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-2"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/02-one-shared-exponent.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q3",
+      "kind": "clip",
+      "title": {
+        "zh": "倍增與相消",
+        "en": "Doubling and telescoping"
+      },
+      "summary": {
+        "zh": "將第 n 項除以 n＋1，找出隱藏的倍增規律。把每一項表示為兩個端點之差，觀察中間項逐一相消。",
+        "en": "Divide term n by n + 1 to uncover a doubling pattern. Rewrite each term as a difference and watch the middle endpoints cancel."
+      },
+      "topic": {
+        "zh": "數列",
+        "en": "Sequences"
+      },
+      "teaching": true,
+      "year": "2023-24",
+      "question": 3,
+      "start": 157,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/03-doubling-and-telescoping.mp4",
+      "seconds": 90,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-3",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-3"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/03-doubling-and-telescoping.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q4",
+      "kind": "clip",
+      "title": {
+        "zh": "99 個間距塞入數線",
+        "en": "Fitting 99 gaps on a line"
+      },
+      "summary": {
+        "zh": "100 個整數之間只有 399 個單位的空間。如果每種間距最多用 14 次，最短的排法能否容納全部 99 段？",
+        "en": "A hundred integers must fit within a span of 399. If each gap can occur at most 14 times, can even the shortest arrangement fit all 99 gaps?"
+      },
+      "topic": {
+        "zh": "組合計數",
+        "en": "Combinatorics"
+      },
+      "teaching": true,
+      "year": "2023-24",
+      "question": 4,
+      "start": 247,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/04-ninety-nine-gaps.mp4",
+      "seconds": 105,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-4",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-4"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/04-ninety-nine-gaps.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q5",
+      "kind": "clip",
+      "title": {
+        "zh": "推直線直到掂到圓弧",
+        "en": "A line tangent to an arc"
+      },
+      "summary": {
+        "zh": "把兩個根式當成座標，可行點就在一段圓弧上。平移一條直線直到與圓弧相切，找出兩個根式的和何時最大。",
+        "en": "Treat the radicals as coordinates on a quarter-circle. Slide a line until it just touches the arc to locate the largest possible sum."
+      },
+      "topic": {
+        "zh": "不等式",
+        "en": "Inequalities"
+      },
+      "teaching": true,
+      "year": "2023-24",
+      "question": 5,
+      "start": 352,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/05-a-line-tangent-to-an-arc.mp4",
+      "seconds": 85,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-5",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-5"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/05-a-line-tangent-to-an-arc.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q6",
+      "kind": "clip",
+      "title": {
+        "zh": "消去分母後見到正方形",
+        "en": "Revealing a perfect square"
+      },
+      "summary": {
+        "zh": "消去分母，將等式兩邊的公因式約去。用三組方格拼出一個正方形，看看邊長如何由兩個整數的差決定。",
+        "en": "Clear the denominators and cancel a common factor. Rearrange three groups of tiles into a square whose side length comes from the difference of two integers."
+      },
+      "topic": {
+        "zh": "代數",
+        "en": "Algebra"
+      },
+      "teaching": true,
+      "year": "2023-24",
+      "question": 6,
+      "start": 437,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/06-revealing-a-perfect-square.mp4",
+      "seconds": 115,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-6",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-6"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/06-revealing-a-perfect-square.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q7",
+      "kind": "clip",
+      "title": {
+        "zh": "模 p 的兩個平方根",
+        "en": "Two square roots modulo p"
+      },
+      "summary": {
+        "zh": "從模 5 的例子出發，研究 −1 的兩個平方根。利用平方差分解，判斷兩個式子中哪一個能被奇質數整除。",
+        "en": "Start with the square roots of −1 modulo 5. Factor a difference of squares to see why exactly one of two expressions is divisible by the given odd prime."
+      },
+      "topic": {
+        "zh": "數論",
+        "en": "Number theory"
+      },
+      "teaching": true,
+      "year": "2023-24",
+      "question": 7,
+      "start": 552,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/07-two-roots-modulo-p.mp4",
+      "seconds": 125,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-7",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-7"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/07-two-roots-modulo-p.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q8",
+      "kind": "clip",
+      "title": {
+        "zh": "拆開一個長窗口",
+        "en": "Splitting a long window"
+      },
+      "summary": {
+        "zh": "從 2m−1 個連續項中移去兩段各有 m−1 項的區間。只剩下的首項為甚麼要被任意大的整數整除？",
+        "en": "Take two blocks of length m − 1 out of a run of 2m − 1 terms. Why would the first term left behind have to be divisible by arbitrarily large integers?"
+      },
+      "topic": {
+        "zh": "數列",
+        "en": "Sequences"
+      },
+      "teaching": true,
+      "year": "2023-24",
+      "question": 8,
+      "start": 677,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/08-splitting-a-long-window.mp4",
+      "seconds": 135,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-8",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-8"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/08-splitting-a-long-window.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q9",
+      "kind": "clip",
+      "title": {
+        "zh": "四個變數沿環反轉次序",
+        "en": "Order reversals on a cycle"
+      },
+      "summary": {
+        "zh": "沿四個變數組成的環走兩步，追蹤大小次序如何反轉。將四個未知數化成兩個，再找直線與雙曲線的交點。",
+        "en": "Trace two order reversals around a cycle of four variables. Reduce the problem to two unknowns and find where a line meets a hyperbola."
+      },
+      "topic": {
+        "zh": "函數",
+        "en": "Functions"
+      },
+      "teaching": false,
+      "year": "2023-24",
+      "question": 9,
+      "start": 812,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/09-order-reversals-on-a-cycle.mp4",
+      "seconds": 205,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-9",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-9"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/09-order-reversals-on-a-cycle.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q10",
+      "kind": "clip",
+      "title": {
+        "zh": "拖動三角形，找出相似關係",
+        "en": "A moving triangle and a ratio"
+      },
+      "summary": {
+        "zh": "移動三角形的頂點，兩個長度比跟着改變，卻始終相等。由面積、弧中點和一對相似三角形找出原因。",
+        "en": "Move a triangle’s vertex and watch two changing ratios stay equal. Trace the reason through an area calculation, an arc midpoint and two similar triangles."
+      },
+      "topic": {
+        "zh": "平面幾何",
+        "en": "Geometry"
+      },
+      "teaching": false,
+      "year": "2023-24",
+      "question": 10,
+      "start": 1017,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/10-a-moving-triangle-and-a-ratio.mp4",
+      "seconds": 250,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-10",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-10"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/10-a-moving-triangle-and-a-ratio.srt"
+    },
+    {
+      "id": "macau-2023-24-senior-q11",
+      "kind": "clip",
+      "title": {
+        "zh": "高過 1 的相鄰兩項",
+        "en": "The impossible positive pair"
+      },
+      "summary": {
+        "zh": "將每一項減去 1，觀察相鄰三項的正負號。若一對相鄰項同時高於 1，兩邊的不等式會怎樣互相矛盾？",
+        "en": "Subtract one from each term and track the signs of three neighbours. How do the inequalities on either side rule out an adjacent pair above one?"
+      },
+      "topic": {
+        "zh": "數列",
+        "en": "Sequences"
+      },
+      "teaching": true,
+      "year": "2023-24",
+      "question": 11,
+      "start": 1267,
+      "src": "/math-olympiad/media/macau-school-math-2023-2024-senior/11-the-impossible-positive-pair.mp4",
+      "seconds": 160,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2023-2024-senior/#question-11",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2023-2024-senior/#question-11"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2023-2024-senior/subtitles/11-the-impossible-positive-pair.srt"
+    },
+    {
+      "id": "macau-2022-23-senior",
+      "kind": "collection",
+      "title": {
+        "zh": "2022／2023 澳門學界數學比賽（高中組）",
+        "en": "2022/2023 Macau Interschool Mathematics Competition (Senior Division)"
+      },
+      "summary": {
+        "zh": "高中組十二題動畫解答。由旋轉射線和格點路徑，解到三角形的垂心向量。",
+        "en": "Animated solutions to all twelve senior-division problems, from rotating rays and lattice paths to the orthocenter vector."
+      },
+      "topic": {
+        "zh": "高中組",
+        "en": "Senior division"
+      },
+      "year": "2022-23",
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/00-full-contest-2022-2023.mp4",
+      "seconds": 1705,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#full-film",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#full-film"
+      },
+      "poster": "/math-olympiad/media/macau-school-math-2022-2023-senior/poster.webp",
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/00-full-contest-2022-2023.srt",
+      "chapters": [
+        {
+          "start": 0,
+          "title": {
+            "zh": "從圖像到解法",
+            "en": "From pictures to solutions"
+          }
+        },
+        {
+          "start": 12,
+          "title": {
+            "zh": "轉動射線求正切",
+            "en": "Turning the slope"
+          },
+          "id": "macau-2022-23-senior-q1"
+        },
+        {
+          "start": 72,
+          "title": {
+            "zh": "三個對數倒數",
+            "en": "Three reciprocal logarithms"
+          },
+          "id": "macau-2022-23-senior-q2"
+        },
+        {
+          "start": 147,
+          "title": {
+            "zh": "三個銳角拼成半轉",
+            "en": "Three angles in a half-turn"
+          },
+          "id": "macau-2022-23-senior-q3"
+        },
+        {
+          "start": 242,
+          "title": {
+            "zh": "用最簡分數數格點",
+            "en": "Counting lattice points by slope"
+          },
+          "id": "macau-2022-23-senior-q4"
+        },
+        {
+          "start": 367,
+          "title": {
+            "zh": "固定乘積找最小值",
+            "en": "A fixed product"
+          },
+          "id": "macau-2022-23-senior-q5"
+        },
+        {
+          "start": 502,
+          "title": {
+            "zh": "凸四邊形的直路與折線",
+            "en": "Paths in a quadrilateral"
+          },
+          "id": "macau-2022-23-senior-q6"
+        },
+        {
+          "start": 652,
+          "title": {
+            "zh": "兩次平衡找最佳常數",
+            "en": "Two balancing steps"
+          },
+          "id": "macau-2022-23-senior-q7"
+        },
+        {
+          "start": 787,
+          "title": {
+            "zh": "餘數格上的乘法",
+            "en": "Multiplication on a residue grid"
+          },
+          "id": "macau-2022-23-senior-q8"
+        },
+        {
+          "start": 957,
+          "title": {
+            "zh": "交換兩格重建表格",
+            "en": "Swap two matches"
+          },
+          "id": "macau-2022-23-senior-q9"
+        },
+        {
+          "start": 1102,
+          "title": {
+            "zh": "斜步與可標記的拐角",
+            "en": "Diagonal steps and marked corners"
+          },
+          "id": "macau-2022-23-senior-q10"
+        },
+        {
+          "start": 1292,
+          "title": {
+            "zh": "素數鏈遇上合數",
+            "en": "A prime chain meets a composite"
+          },
+          "id": "macau-2022-23-senior-q11"
+        },
+        {
+          "start": 1472,
+          "title": {
+            "zh": "三個向量找垂心",
+            "en": "Three vectors find the orthocenter"
+          },
+          "id": "macau-2022-23-senior-q12"
+        },
+        {
+          "start": 1627,
+          "title": {
+            "zh": "十二題解法與答案",
+            "en": "Twelve methods and answers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "macau-2022-23-senior-q1",
+      "kind": "clip",
+      "title": {
+        "zh": "轉動射線求正切",
+        "en": "Turning the slope"
+      },
+      "summary": {
+        "zh": "將一條射線由 45° 轉到 15°。比較斜率的變化，再用正切差角公式求出精確值。",
+        "en": "Rotate a ray from 45° to 15°. Watch its slope change, then use the tangent subtraction formula to find the exact value."
+      },
+      "topic": {
+        "zh": "三角函數",
+        "en": "Trigonometry"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 1,
+      "start": 12,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/01-turning-the-slope.mp4",
+      "seconds": 60,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-1",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-1"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/01-turning-the-slope.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q2",
+      "kind": "clip",
+      "title": {
+        "zh": "三個對數倒數",
+        "en": "Three reciprocal logarithms"
+      },
+      "summary": {
+        "zh": "把三個對數取倒數，改寫成相同底數。將三個真數相乘，看看每個因數出現了幾次。",
+        "en": "Take the reciprocals to give all three logarithms a common base. Multiply their arguments and count how often each factor appears."
+      },
+      "topic": {
+        "zh": "對數",
+        "en": "Logarithms"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 2,
+      "start": 72,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/02-three-reciprocal-logarithms.mp4",
+      "seconds": 75,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-2",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-2"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/02-three-reciprocal-logarithms.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q3",
+      "kind": "clip",
+      "title": {
+        "zh": "三個銳角拼成半轉",
+        "en": "Three angles in a half-turn"
+      },
+      "summary": {
+        "zh": "將三個銳角首尾相接，拼成一個平角。展開三角和的正弦，找出三個正切之間的關係。",
+        "en": "Arrange three acute angles into a half-turn. Expand the sine of their sum to connect the three tangents."
+      },
+      "topic": {
+        "zh": "三角函數",
+        "en": "Trigonometry"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 3,
+      "start": 147,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/03-three-angles-in-a-half-turn.mp4",
+      "seconds": 95,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-3",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-3"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/03-three-angles-in-a-half-turn.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q4",
+      "kind": "clip",
+      "title": {
+        "zh": "用最簡分數數格點",
+        "en": "Counting lattice points by slope"
+      },
+      "summary": {
+        "zh": "同一批格點，先按行數，再按斜率數。最簡分數的分母決定每條射線上有多少個點。",
+        "en": "Count a triangular array of lattice points by rows, then by slope. The denominator of each reduced fraction tells us how many points lie on its ray."
+      },
+      "topic": {
+        "zh": "組合計數",
+        "en": "Combinatorics"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 4,
+      "start": 242,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/04-counting-lattice-points.mp4",
+      "seconds": 125,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-4",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-4"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/04-counting-lattice-points.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q5",
+      "kind": "clip",
+      "title": {
+        "zh": "固定乘積找最小值",
+        "en": "A fixed product"
+      },
+      "summary": {
+        "zh": "將三個分式改寫成相同形式。三個新變數的乘積固定，如何用算術平均與幾何平均找出總和的最小值？",
+        "en": "Rewrite three fractions in the same form. Once the new variables have a fixed product, how can the arithmetic and geometric means locate the minimum?"
+      },
+      "topic": {
+        "zh": "不等式",
+        "en": "Inequalities"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 5,
+      "start": 367,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/05-a-fixed-product.mp4",
+      "seconds": 135,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-5",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-5"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/05-a-fixed-product.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q6",
+      "kind": "clip",
+      "title": {
+        "zh": "凸四邊形的直路與折線",
+        "en": "Paths in a quadrilateral"
+      },
+      "summary": {
+        "zh": "經過兩條對角線的交點走一條折線，再沿四邊形邊界繞行。用兩條路線分別估計對角線長度和的下界與上界。",
+        "en": "Compare a broken path through the intersection of the diagonals with a walk around the boundary. The two routes give lower and upper bounds on the sum of the diagonals."
+      },
+      "topic": {
+        "zh": "平面幾何",
+        "en": "Geometry"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 6,
+      "start": 502,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/06-paths-in-a-quadrilateral.mp4",
+      "seconds": 150,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-6",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-6"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/06-paths-in-a-quadrilateral.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q7",
+      "kind": "clip",
+      "title": {
+        "zh": "兩次平衡找最佳常數",
+        "en": "Two balancing steps"
+      },
+      "summary": {
+        "zh": "先平衡一對互為倒數的數，再把另一個變數平分。找出兩次取等號的條件，檢查最佳常數能否達到。",
+        "en": "Balance a reciprocal pair, then split the other variable in half. Can both inequalities reach equality at the same time?"
+      },
+      "topic": {
+        "zh": "不等式",
+        "en": "Inequalities"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 7,
+      "start": 652,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/07-two-balancing-steps.mp4",
+      "seconds": 135,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-7",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-7"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/07-two-balancing-steps.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q8",
+      "kind": "clip",
+      "title": {
+        "zh": "餘數格上的乘法",
+        "en": "Multiplication on a residue grid"
+      },
+      "summary": {
+        "zh": "把三次式分解，對照除以 3 和除以 9 的餘數。構造所有可能的取值，再檢查兩個取值相乘會否離開這個集合。",
+        "en": "Factor the cubic and compare remainders modulo 3 and 9. Construct all possible values, then test whether multiplying two of them stays in the set."
+      },
+      "topic": {
+        "zh": "數論",
+        "en": "Number theory"
+      },
+      "teaching": false,
+      "year": "2022-23",
+      "question": 8,
+      "start": 787,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/08-multiplication-on-a-residue-grid.mp4",
+      "seconds": 170,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-8",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-8"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/08-multiplication-on-a-residue-grid.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q9",
+      "kind": "clip",
+      "title": {
+        "zh": "交換兩格重建表格",
+        "en": "Swap two matches"
+      },
+      "summary": {
+        "zh": "每行每列各選一格，總和始終相同。交換兩個配對，看看為甚麼只用首行和首列就能重建整張表。",
+        "en": "Pick one entry per row and column while keeping the total fixed. Swap two matches to see why the first row and column determine the entire table."
+      },
+      "topic": {
+        "zh": "組合計數",
+        "en": "Combinatorics"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 9,
+      "start": 957,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/09-swap-two-matches.mp4",
+      "seconds": 145,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-9",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-9"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/09-swap-two-matches.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q10",
+      "kind": "clip",
+      "title": {
+        "zh": "斜步與可標記的拐角",
+        "en": "Diagonal steps and marked corners"
+      },
+      "summary": {
+        "zh": "把每個斜步拆成先向右、再向上的兩步，在轉角加上記號。將記號壓回斜步，就得到同一批路徑的兩種數法。",
+        "en": "Replace each diagonal step with one step right and one step up, marking the corner. Collapsing the marks back into diagonals gives two ways to count the same paths."
+      },
+      "topic": {
+        "zh": "組合計數",
+        "en": "Combinatorics"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 10,
+      "start": 1102,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/10-diagonal-steps-and-marked-corners.mp4",
+      "seconds": 190,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-10",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-10"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/10-diagonal-steps-and-marked-corners.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q11",
+      "kind": "clip",
+      "title": {
+        "zh": "素數鏈遇上合數",
+        "en": "A prime chain meets a composite"
+      },
+      "summary": {
+        "zh": "由第 n 項到第 2n 項，數一數每步可以走多遠。再沿質數鏈追蹤餘數，排除非零的固定偏移。",
+        "en": "Count how far each step can go between terms n and 2n. Follow a chain of primes through its remainders to rule out a nonzero shift."
+      },
+      "topic": {
+        "zh": "數論",
+        "en": "Number theory"
+      },
+      "teaching": false,
+      "year": "2022-23",
+      "question": 11,
+      "start": 1292,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/11-a-prime-chain.mp4",
+      "seconds": 180,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-11",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-11"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/11-a-prime-chain.srt"
+    },
+    {
+      "id": "macau-2022-23-senior-q12",
+      "kind": "clip",
+      "title": {
+        "zh": "三個向量找垂心",
+        "en": "Three vectors find the orthocenter"
+      },
+      "summary": {
+        "zh": "以外心為原點，把三個頂點的位置向量相加。移動其中一點，觀察向量和為何始終指向垂心。",
+        "en": "Place the origin at the circumcentre and add the three vertex vectors. Move one vertex and see why the sum still locates the orthocentre."
+      },
+      "topic": {
+        "zh": "向量",
+        "en": "Vectors"
+      },
+      "teaching": true,
+      "year": "2022-23",
+      "question": 12,
+      "start": 1472,
+      "src": "/math-olympiad/media/macau-school-math-2022-2023-senior/12-three-vectors-find-the-orthocenter.mp4",
+      "seconds": 155,
+      "audio": "music",
+      "source": {
+        "zh": "/math-olympiad/zh/teaching/macau-school-math-competition/2022-2023-senior/#question-12",
+        "en": "/math-olympiad/teaching/macau-school-math-competition/2022-2023-senior/#question-12"
+      },
+      "srt": "/math-olympiad/media/macau-school-math-2022-2023-senior/subtitles/12-three-vectors-find-the-orthocenter.srt"
+    }
+  ]
+}
