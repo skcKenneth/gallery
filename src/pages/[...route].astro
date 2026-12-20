@@ -38,7 +38,10 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
  <meta name="theme-color" content="#f8f6f0"/>
  <title>{title}</title>
  <meta name="description" content={description}/>
- <link rel="icon" href="/gallery/knot.svg" type="image/svg+xml"/>
+ <link rel="icon" href="/gallery/favicon.ico?v=kc20261220" sizes="16x16 32x32 48x48 64x64"/>
+ <link rel="icon" href="/gallery/favicon-32x32.png?v=kc20261220" type="image/png" sizes="32x32"/>
+ <link rel="icon" href="/gallery/favicon.svg?v=kc20261220" type="image/svg+xml" sizes="any"/>
+ <link rel="apple-touch-icon" href="/gallery/apple-touch-icon.png?v=kc20261220" sizes="180x180"/>
  <link rel="canonical" href={host+home+routesuffix}/>
  <link rel="alternate" hreflang="zh-Hant" href={host+base('zh')+routesuffix}/>
  <link rel="alternate" hreflang="en" href={host+base('en')+routesuffix}/>
@@ -53,7 +56,7 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
  <header class="mast">
   <div class="wrap bar">
    <a class="brand" href={home} aria-label={t('Kenneth Cheng 數學動畫館首頁','Kenneth Cheng gallery home')}>
-    <img src="/gallery/knot.svg" alt="" width="40" height="40"/>
+    <img src="/gallery/images/kc-fold.svg" alt="" width="40" height="40"/>
     <span>Kenneth Cheng</span>
    </a>
    <nav id="nav" aria-label={t('主選單','Main navigation')}>
