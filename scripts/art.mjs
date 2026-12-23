@@ -265,7 +265,10 @@ async function poster(v,wide=false){
   }
  }
  svg.push('</g></svg>')
- await sharp(Buffer.from(svg.join(''))).webp({quality:93,effort:4}).toFile(`public/art/${id}${wide?'-wide':''}.webp`)
+ const source=Buffer.from(svg.join(''))
+ const output='public/art/'+id+(wide?'-wide':'')
+ await sharp(source).webp({quality:93,effort:4}).toFile(output+'.webp')
+ await sharp(source).resize({width:wide?800:432}).webp({quality:86,effort:4}).toFile(output+'-sm.webp')
 }
 for(const v of videos)await poster(v)
 await poster(videos.find(v=>v.id===featured),true)

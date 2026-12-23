@@ -72,6 +72,9 @@ function filter(restore=false){
  }
  const data=new FormData(forms)
  const read=key=>String(data.get(key)||'').trim()
+ const allSites=new URL(zh?'/zh/search/':'/search/',location.origin)
+ if(read('q'))allSites.searchParams.set('q',read('q'))
+ $('all-sites').href=allSites.href
  const words=normal(read('q')).split(/\s+/).filter(Boolean)
  const category=read('category'),topic=read('topic'),year=read('year')
  const matches=new Set(index.filter(({v,text})=>{
@@ -263,7 +266,7 @@ function paint(){
  $('return').textContent=full?t('← 返回片單','← Back to films'):t('← 繼續選片','← Back to selection')
  $('return').href=entry().origin||initialPath
  if(direct)$('return').href=base(lang)+(v.kind==='research'?'research':v.teaching?'teaching':'competitions')+'/'
- $('copy').hidden=false;$('copied').textContent=''
+ $('copy').hidden=false;$('copy-time').hidden=false;$('copied').textContent=''
  renderResources(v);renderChapters();playlist(v);languageLink()
  document.title=full?currentTitle+' · ManimGX Gallery · Kenneth Cheng':initialTitle
  document.querySelector('link[rel=canonical]').href=full?watch(lang,v):initialPath
@@ -325,17 +328,24 @@ $('return').onclick=e=>{
  item?.focus({preventScroll:true})
  window.scrollTo(0,old.scroll||0)
 }
-$('copy').onclick=async()=>{
- const url=absolute(linkFor())
+async function copyFilm(atTime){
+ const target=new URL(absolute(linkFor()))
+ const position=research?.currentTime()??waiting??movie.currentTime
+ const at=Math.floor(Math.max(0,Math.min(position,chosenSource().seconds-.05)))
+ if(atTime)target.searchParams.set('t',String(at))
+ const url=target.href
+ clearTimeout(copyTimer)
  try{
   await navigator.clipboard.writeText(url)
-  $('copied').textContent=t('已複製連結','Link copied')
-  clearTimeout(copyTimer);copyTimer=setTimeout(()=>$('copied').textContent='',3500)
+  $('copied').textContent=t('已複製連結','Link copied')+(atTime?' · '+duration(at):'')
+  copyTimer=setTimeout(()=>$('copied').textContent='',3500)
  }catch{
   const input=node('input');input.value=url;input.readOnly=true;input.setAttribute('aria-label',t('影片網址','Film URL'))
-  $('copied').replaceChildren(input);input.select()
+  $('copied').replaceChildren(t('請手動複製網址','Copy the URL manually'),input);input.focus();input.select()
  }
 }
+$('copy').onclick=()=>copyFilm(false)
+$('copy-time').onclick=()=>copyFilm(true)
 function restore(){
  if(direct){
   const v=byID.get(section.split('/')[1])

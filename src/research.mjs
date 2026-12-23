@@ -66,6 +66,7 @@ export function mountFilm(host,film,lang,{play,time,onError}){
  <script type="module" src="${base}player.mjs"></script></body></html>`
  host.append(frame)
  return {
+  currentTime(){return root?.querySelector('audio')?.currentTime??time},
   focus(){frame.focus({preventScroll:true})},
   close(){
    disposed=true
