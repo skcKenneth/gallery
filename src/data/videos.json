@@ -1873,6 +1873,53 @@
       "references": "/research-blog/films/ivory-kc-v3/28/sources.html"
     },
     {
+      "id": "when-the-timetable-lies",
+      "kind": "research",
+      "episode": "29",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "時間表上的零，課室裏的十三人",
+        "en": "Thirteen people in an empty room"
+      },
+      "summary": {
+        "zh": "時間表顯示課室沒有人，畫面上卻還有 13 個點。跟着這群人移動，看看濃度峰值和超標時間會怎樣變。",
+        "en": "The timetable says the room is empty. Thirteen dots remain. Follow their movements and compare the peak concentration with the time spent above the threshold."
+      },
+      "topic": {
+        "zh": "通風模型",
+        "en": "Ventilation models"
+      },
+      "keywords": [
+        "當時間表對通風系統說謊",
+        "classroom ventilation",
+        "model predictive control",
+        "indoor air",
+        "uncertainty",
+        "energy",
+        "課室通風",
+        "模型預測控制",
+        "室內空氣",
+        "不確定性",
+        "能源"
+      ],
+      "seconds": 470.73333333333335,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-the-timetable-lies/#research-film",
+        "en": "/research-blog/writing/when-the-timetable-lies/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/29/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/29/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/29/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/29/en.html"
+      },
+      "articleDate": "2026-07-15",
+      "references": "/research-blog/films/ivory-kc-v3/29/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
