@@ -30,6 +30,10 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  'do-more-test-time-steps-make-better-forecasts':2,
  'how-many-equilibria-did-the-optimizer-miss':5,
  'from-simulation-to-certificate':1,
+ 'random-stress-tests-are-not-certificates':0,
+ 'dimensional-equation-discovery':3,
+ 'intervention-calibrated-neural-odes':4,
+ 'when-a-reduced-ventilation-model-leaves-its-training-regime':7,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -362,6 +366,101 @@ async function poster(v,wide=false){
   })
   const start=P(0,x0,y0)
   dot(...start,13,0);dot(...start,8);ring(...start,.073,.073,4,1,2.4)
+ }else if(id==='random-stress-tests-are-not-certificates'){
+  // The H = 0.5 face. Its high-z edge has a certified value bracket.
+  // The highlighted point is feasible, not an exact maximizing T.
+  const point=(u,v)=>{
+   const T=.4+1.6*u,z=8*v-28,r=1/(1+Math.exp(-z-40*T/(1+T)))
+   const J=.6-1.5*T+3*r
+   return [(wide?2.08:2.54)*(u-.5)+.72*(v-.5),-.097-.395*J+.36*(.5-v)]
+  }
+  for(let j=0;j<=36;j++)line(seq(90,v=>point(j/36,v)),2,j%6 ? .39 : .81,j%6?1.4:2.1)
+  for(let j=0;j<=32;j++){
+   const v=j/32
+   line(seq(176,u=>point(u,v)),j===32?4:2,.44+.46*v,j===32?4.4:1.7)
+  }
+  for(let i=0;i<=8;i++){
+   const p=point(i/8,1)
+   dot(...p,9,0);dot(...p,5,3)
+  }
+  const p=point((1.2953125-.4)/1.6,1)
+  const cap=-.097-.395*1.4443777214279065-.18
+  for(const u of [0,1])line([point(u,1),[point(u,1)[0],cap],[p[0],cap]],4,.45,1.8)
+  ring(...p,.078,.078,4,.96,2.4);dot(...p,12,0);dot(...p,8,4)
+ }else if(id==='dimensional-equation-discovery'){
+  // Equal phase samples on the same small-angle pendulum arc.
+  // One of the 8 by 8 length/gravity powers on the mass-zero plane
+  // satisfies both a+b=0 and -2b=1.
+  const plane=(i,j)=>[.238*(i-4)+.042*(j-2)-.28,.132*(j-2)-.061*(i-4)-.19]
+  for(let i=0;i<8;i++){
+   line([plane(i,0),plane(i,7)],2,.19)
+   line([plane(0,i),plane(7,i)],2,.19)
+   for(let j=0;j<8;j++)dot(...plane(i,j),2.8,2,.48)
+  }
+  line([plane(0,6),plane(6,0)],3,.76,2.3)
+  line([plane(0,2),plane(7,2)],3,.76,2.3)
+  const P=(a,r=1.46)=>[.18+r*sin(a),-.714+r*cos(a)],hinge=P(0,0)
+  const angle=t=>-.59*cos(pi*t)
+  for(let j=1;j<=9;j++)line(seq(128,t=>P(1.18*t-.59,1.46*j/9)),2,j===9?1:.46,j===9?3.7:1.5)
+  for(let j=0;j<=32;j++){
+   const t=j/32,a=angle(t),col=j===24?4:2
+   line([hinge,P(a)],col,j===24?1:.12+.42*t,j===24?4.6:1.5)
+   line([P(a,1.50),P(a,1.55)],col,.95,2)
+   dot(...P(a),4+3.2*t,col,.32+.61*t)
+  }
+  for(const p of [plane(4,2),hinge]){dot(...p,11,0);dot(...p,7);ring(...p,.065,.065,4,1,2.2)}
+  const bob=P(angle(.75))
+  dot(...bob,22,0);dot(...bob,16,4);ring(...bob,.108,.108,4,.88,2.2)
+ }else if(id==='intervention-calibrated-neural-odes'){
+  // Six strands close towards the mean. The horizontal radii show
+  // k(.003+offset) and the diamond lies at the fixed observed value.
+  const k=39.5745515928887,sx=wide?6.73:7.55
+  const ellipse=(i,t)=>{
+   const r=k*(.003+i/10000)
+   return [sx*r*cos(tau*t),4.28*r*sin(tau*t)]
+  }
+  for(let i=0;i<=20;i++){
+   const edge=i===0||i===20
+   line(seq(184,t=>ellipse(i,t)),i===0?3:2,edge?1:.35+.012*i,edge?3.4:1.5)
+  }
+  for(let j=0;j<6;j++){
+   const f=(2*j-5)/Math.sqrt(35/3)
+   const strand=t=>{
+    const s=.003+.072*(1-t)*(1-t)
+    return [sx*f*s,-.43+.86*t]
+   }
+   line(seq(68,strand),4,.94,2.6);dot(...strand(0),5.8,4)
+  }
+  for(const side of [-1,1]){
+   const p=i=>[side*sx*k*(.003+i/10000),0]
+   line([[0,0],p(20)],4,.75,2.7)
+   for(const i of [0,20]){dot(...p(i),10,0);dot(...p(i),6,i?2:3)}
+  }
+  const x=.16*sx
+  line([[x,-.075],[x+.063,0],[x,.075],[x-.063,0],[x,-.075]],4,1,4.3)
+ }else if(id==='when-a-reduced-ventilation-model-leaves-its-training-regime'){
+  // Uniform rightward transport. Show the Gaussian source and the two
+  // observation kernels, plus all four DEIM sites, in physical proportions.
+  const s=wide?.357:.37,P=(x,y)=>[(x-4)*s,(2.5-y)*s]
+  for(let j=0;j<24;j++){
+   const y=(j+.5)*5/24
+   line([P(0,y),P(8,y)],2,.24,1.5)
+   if(j%3===1)for(const x of [.67,4.46,7.77]){
+    line([P(x-.22,y+.089),P(x,y),P(x-.22,y-.089)],2,.93,2.5)
+   }
+  }
+  for(const [x,y,w,c] of [[2.6,2.5,.42,3],[6.2,1.7,.45,4],[6.2,3.3,.45,2]]){
+   const p=P(x,y)
+   for(let j=1;j<=24;j++){
+    const r=j/8,weight=Math.exp(-.5*r*r)
+    ring(...p,s*w*r,s*w*r,c,j===8?1:.12+.66*weight,j===8?3.7:1.7)
+   }
+   dot(...p,11,0);dot(...p,6.8,c)
+  }
+  for(const i of [551,299,553,301]){
+   const p=P((i%36+.5)*8/36,(Math.floor(i/36)+.5)*5/24)
+   dot(...p,10,0);dot(...p,6,4);ring(...p,.057,.057,4,.84,2.4)
+  }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.

@@ -1469,6 +1469,95 @@
       "references": "/research-blog/films/ivory-kc-v3/19/sources.html"
     },
     {
+      "id": "random-stress-tests-are-not-certificates",
+      "kind": "research",
+      "episode": "20",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "有幾高，先算最高？",
+        "en": "How high could the peak be?"
+      },
+      "summary": {
+        "zh": "在三維盒子內隨機取樣，最高分離真正峰值還有多遠？把搜尋範圍縮至一條邊，逐段收窄上下界。",
+        "en": "How far is the best random sample from the true peak? Narrow the search to one edge of a box and tighten the bounds one interval at a time."
+      },
+      "topic": {
+        "zh": "全域優化",
+        "en": "Global optimisation"
+      },
+      "keywords": [
+        "隨機壓力測試不是最壞情況證書",
+        "Global optimization",
+        "Uncertainty",
+        "Numerical certification",
+        "CSTR proxy",
+        "Reproducibility",
+        "全局最優化",
+        "不確定性",
+        "數值證書",
+        "可重現研究"
+      ],
+      "seconds": 440.43333333333334,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/random-stress-tests-are-not-certificates/#research-film",
+        "en": "/research-blog/writing/random-stress-tests-are-not-certificates/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/20/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/20/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/20/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/20/en.html"
+      },
+      "articleDate": "2026-08-30",
+      "references": "/research-blog/films/ivory-kc-v3/20/sources.html"
+    },
+    {
+      "id": "dimensional-equation-discovery",
+      "kind": "research",
+      "episode": "21",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "同一個單擺，兩個答案",
+        "en": "One pendulum, two answers"
+      },
+      "summary": {
+        "zh": "同一個單擺，長度改用厘米，時間改用毫秒。把兩條公式的答案換算回秒，預測的週期還會相近嗎？",
+        "en": "Measure the same pendulum in centimetres and milliseconds. When you convert both predictions back to seconds, do the two formulas still agree?"
+      },
+      "topic": {
+        "zh": "量綱分析",
+        "en": "Dimensional analysis"
+      },
+      "keywords": [
+        "經得起單位改變的方程發現",
+        "symbolic regression",
+        "dimensional analysis",
+        "scientific machine learning",
+        "符號迴歸",
+        "量綱分析",
+        "科學機器學習"
+      ],
+      "seconds": 487.35,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/dimensional-equation-discovery/#research-film",
+        "en": "/research-blog/writing/dimensional-equation-discovery/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/21/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/21/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/21/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/21/en.html"
+      },
+      "articleDate": "2026-07-21",
+      "references": "/research-blog/films/ivory-kc-v3/21/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
