@@ -34,6 +34,12 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  'dimensional-equation-discovery':3,
  'intervention-calibrated-neural-odes':4,
  'when-a-reduced-ventilation-model-leaves-its-training-regime':7,
+ 'what-must-a-traffic-model-remember':5,
+ 'when-a-traffic-solver-invents-a-jam':1,
+ 'when-taking-turns-makes-a-system-unstable':7,
+ 'when-one-reactor-has-three-temperatures':4,
+ 'robust-cstr-safety-envelope':2,
+ 'when-the-timetable-lies':3,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -460,6 +466,143 @@ async function poster(v,wide=false){
   for(const i of [551,299,553,301]){
    const p=P((i%36+.5)*8/36,(Math.floor(i/36)+.5)*5/24)
    dot(...p,10,0);dot(...p,6,4);ring(...p,.057,.057,4,.84,2.4)
+  }
+ }else if(id==='what-must-a-traffic-model-remember'){
+  // A travelling first harmonic of headway on the 24-site ring. The
+  // vertical offset separates times. The upper root is the slow mode.
+  const a=tau/24,c=2.5*(1-Math.tanh(-10/12)**2)/(1+Math.tanh(25/12))
+  const alpha=.9*c*(1+cos(a)),X=alpha**2+4*alpha*c*(cos(a)-1),Y=4*alpha*c*sin(a)
+  const u=Math.sqrt((Math.hypot(X,Y)+X)/2),growth=(u-alpha)/2,omega=Y/(4*u)
+  const R=wide?1.26:1.49
+  const P=(t,j)=>{
+   const b=j*a
+   return [R*cos(b)+.23*(t/30-.5),.26*sin(b)+.23*Math.exp(growth*t)*cos(b+omega*t)+.74*(t/30-.5)]
+  }
+  for(let j=0;j<24;j++)line(seq(90,t=>P(t*30,j)),3,.51,1.7)
+  for(let k=30;k>=0;k--){
+   const main=k%15===0
+   line(seq(144,t=>P(k,t*24)),main?4:2,main?.99:.41,main?3.4:1.65)
+  }
+  for(let j=0;j<24;j++){
+   const p=P(0,j)
+   dot(...p,8.7,0);dot(...p,5.2,j===0?4:2)
+  }
+  const p=P(0,0)
+  ring(...p,.061,.061,4,1,2.5)
+ }else if(id==='when-a-traffic-solver-invents-a-jam'){
+  // Equal-mass parcels slow at the exact moving front. At t=6 it
+  // bisects [.68,.72]. The probe at .8 meets it two units earlier.
+  const sx=wide?3.58:4.19,P=(x,t)=>[sx*(x-.87),.277*(t-3)]
+  const front=t=>1-.05*t
+  for(let j=12;j<=31;j++)line([P(.04*j,0),P(.04*j,6)],2,j===20?.83:.11,j===20?2.8:1.2)
+  for(let j=-49;j<=19;j++){
+   const m=j*.011875,arrival=-m/.095
+   const start=Math.max(0,(.48-1-10*m)/.9),end=Math.min(6,(1.24-1-m/.95)/.05)
+   const left=t=>P(1+10*m+.9*t,t),right=t=>P(1+m/.95+.05*t,t)
+   if(m<0&&start<Math.min(6,arrival))line([left(start),left(Math.min(6,arrival))],3,.87,2.15)
+   if(end>Math.max(0,arrival))line([right(Math.max(0,arrival)),right(end)],2,.72,1.9)
+  }
+  line([P(front(0),0),P(front(6),6)],4,1,4.8)
+  for(let i=0;i<=6;i++){
+   const p=P(front(i),i)
+   dot(...p,i===4?12:7,0);dot(...p,i===4?8.5:4.9)
+   if(i===4)ring(...p,.072,.072,4,1,2.5)
+  }
+  line([P(.68,6),P(.72,6)],4,1,4)
+  for(const x of [.68,.72])line([P(x,5.9),P(x,6.1)],4,1,3)
+ }else if(id==='when-taking-turns-makes-a-system-unstable'){
+  // Paired slots joined on each dial. Inside are successive mean
+  // shares with a one-step delay. Both dials use the same magnification.
+  const r=wide?.655:.761,scale=3.44
+  for(const [s,word] of [[-1,[1,2,3,4,1,2,3,4]],[1,[1,2,3,1,4,3,2,4]]]){
+   const x=s*(r+.087),slot=(j,w=1)=>[x+r*w*sin(tau*j/8),-r*w*cos(tau*j/8)]
+   for(const f of [.91,1,1.065])ring(x,0,r*f,r*f,2,f===1?.93:.39,f===1?2.4:1.5)
+   for(let j=0;j<8;j++){
+    const k=word.lastIndexOf(word[j])
+    if(k>j)line([slot(j),slot(k)],3,.51,2)
+    line([slot(j,1.07),slot(j,1.14)],2,.86,2.6)
+    dot(...slot(j),12,0);dot(...slot(j),8,j<k?3:4)
+   }
+   const z=[.7,.7,.7,.7],A=[.7]
+   for(let i=0;i<180;i++){
+    const h=A[Math.max(0,i-1)]
+    z[word[i%8]-1]=1/(1+Math.exp(4*(2*h-1)))
+    A.push((z[0]+z[1]+z[2]+z[3])/4)
+   }
+   const pt=i=>[x+r*scale*(A[i]-.5),-r*scale*(A[i+1]-.5)]
+   for(let i=0;i<179;i++)line([pt(i),pt(i+1)],s<0?2:4,.24+.61*(s<0?i/179:1-i/179),s<0?1.78:2.3)
+   dot(...pt(0),6.5,4);dot(x,0,3.7,0)
+  }
+ }else if(id==='when-one-reactor-has-three-temperatures'){
+  // Shifted equilibrium curve, d+4 = 2T - 4 tanh T. Three roots at
+  // the same dial value, with the fold ordinates marked separately.
+  const sx=wide?.555:.663,P=(T,q=1)=>[sx*T,-.5*q*(2*T-4*Math.tanh(T))]
+  for(let j=1;j<25;j++)line(seq(160,v=>P(5.2*(v-.5),j/25)),j<12?2:3,.17+.51*j/25,1.58)
+  for(let k=-38;k<=38;k++){
+   const t=2.6*k/38
+   line([P(t,0),P(t)],3,.21,1.3)
+  }
+  line([P(-2.6,0),P(2.6,0)],4,.9,2.6)
+  const f=Math.asinh(1)
+  for(const [l,h,col] of [[-2.6,-f,2],[-f,f,3],[f,2.6,2]])line(seq(96,t=>P(l+t*(h-l))),col,.99,4.3)
+  for(const t of [-f,f]){
+   const [x,y]=P(t)
+   line([[x-.265,y],[x+.265,y]],4,.79,2)
+   dot(x,y,7.4,4)
+  }
+  let l=1,h=2
+  for(let k=0;k<50;k++){
+   const t=(l+h)/2
+   if(t<2*Math.tanh(t))l=t;else h=t
+  }
+  for(const t of [-l,0,l]){
+   const p=P(t)
+   dot(...p,14,0);dot(...p,8,t===0?3:4);ring(...p,.072,.072,4,1,2.6)
+  }
+ }else if(id==='robust-cstr-safety-envelope'){
+  // Two ordered counts on the same 160-case fan. The radial spoke
+  // after eight places is the cap. The two baseline lengths show yield.
+  const r=wide?1.394:1.59,Y=.465
+  const P=(k,m=1)=>[r*m*sin((k/160-.5)*pi*1.18),Y-1.30*m*cos((k/160-.5)*pi*1.18)]
+  for(const m of [.339,.51,.65,.846,.98])line(seq(152,v=>P(v*160,m)),2,.74,1.5)
+  for(let j=0;j<160;j++){
+   const a=j+.5
+   line([P(a,.682),P(a,.955)],j<142?2:3,j<142?.93:.36,2.46)
+   line([P(a,.377),P(a,.617)],j<3?4:3,j<3?1:.47,2.24)
+   if(j%10===0)line([P(j,.994),P(j,1.034)],4,.8,2.3)
+  }
+  for(const [k,m] of [[142,.96],[3,.635],[8,1.04]]){
+   line([P(k,k===8?.269:m-.318),P(k,m)],4,1,k===8?4.4:3.3)
+   dot(...P(k,m),10,0);dot(...P(k,m),6.7,4)
+  }
+  const w=r*.53
+  for(const [j,a] of [1,1.2931507460775522/1.7930044549939572].entries()){
+   const x=-w/2,y=.68+.128*j
+   line([[x,y],[x+w,y]],3,.3,2.5)
+   line([[x,y],[x+w*a,y]],4,1,5.9);dot(x+w*a,y,6.9,4)
+  }
+ }else if(id==='when-the-timetable-lies'){
+  // Thirteen paths carry the group from B to A. At step 48 the
+  // three rooms hold 13, 17 and 23 people, despite the empty A forecast.
+  const d=wide?.808:.947
+  for(let i=0;i<13;i++){
+   const w=i/12
+   const path=t=>[d*(1-2*t),-.484-.052*w-(.068+.296*w)*sin(pi*t)]
+   line(seq(92,path),i%3===0?4:2,.6+.33*w,2.05)
+   if(i%6===0){
+    const [x,y]=path(.41+.235*w)
+    line([[x+.071,y-.039],[x,y],[x+.071,y+.039]],4,1,4)
+   }
+  }
+  for(const [x,y,n,c] of [[-d,-.099,13,4],[d,-.099,17,2],[0,.478,23,3]]){
+   for(let j=0;j<6;j++){
+    const r=.338+j*.02
+    ring(x,y,r,r,c,j===1?.92:.26,j===1?3.45:1.48)
+   }
+   for(let i=0;i<n;i++){
+    const a=i*pi*(3-Math.sqrt(5)),m=.284*Math.sqrt((i+.45)/n)
+    dot(x+m*cos(a),y+m*sin(a),9.2,c)
+   }
   }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.

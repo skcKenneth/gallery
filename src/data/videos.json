@@ -1646,6 +1646,144 @@
       "references": "/research-blog/films/ivory-kc-v3/23/sources.html"
     },
     {
+      "id": "what-must-a-traffic-model-remember",
+      "kind": "research",
+      "episode": "24",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "車流要記得幾耐？",
+        "en": "How much history does traffic need?"
+      },
+      "summary": {
+        "zh": "環形公路上，兩輛車相距 15 米。對調兩車的速度，這段距離會縮短還是拉闊？再看一幀，試試預測下一刻。",
+        "en": "Two cars on a ring road are 15 metres apart. Swap their speeds. Will the gap open or close? Add a second frame and try predicting the next one."
+      },
+      "topic": {
+        "zh": "車流動力學",
+        "en": "Traffic dynamics"
+      },
+      "keywords": [
+        "交通模型要記住甚麼？少看一些狀態，會否判錯穩定性？",
+        "Traffic flow",
+        "Model reduction",
+        "Memory",
+        "Stability",
+        "Mathematical modeling",
+        "Mori–Zwanzig",
+        "Traffic dynamics"
+      ],
+      "seconds": 594.8666666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/what-must-a-traffic-model-remember/#research-film",
+        "en": "/research-blog/writing/what-must-a-traffic-model-remember/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/24/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/24/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/24/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/24/en.html"
+      },
+      "articleDate": "2026-09-26",
+      "references": "/research-blog/films/ivory-kc-v3/24/sources.html"
+    },
+    {
+      "id": "when-a-traffic-solver-invents-a-jam",
+      "kind": "research",
+      "episode": "25",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "當交通求解器製造出一場塞車",
+        "en": "When a Traffic Solver Invents a Jam"
+      },
+      "summary": {
+        "zh": "把路段由 50 格細分成 100 格，車龍到達感應器的時間估得更準，最後一刻的密度誤差卻增加了。沿着車龍前緣找原因。",
+        "en": "With 100 cells instead of 50, the queue reaches the sensor closer to the right time, yet the final density error grows. Follow the moving front to see why."
+      },
+      "topic": {
+        "zh": "交通模擬",
+        "en": "Traffic simulation"
+      },
+      "keywords": [
+        "當交通求解器製造出一場塞車",
+        "Traffic flow",
+        "Conservation laws",
+        "Finite-volume methods",
+        "Numerical diffusion",
+        "Reproducibility",
+        "交通流",
+        "守恆律",
+        "有限體積法",
+        "數值耗散",
+        "可重現研究"
+      ],
+      "seconds": 474.3833333333333,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-a-traffic-solver-invents-a-jam/#research-film",
+        "en": "/research-blog/writing/when-a-traffic-solver-invents-a-jam/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/25/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/25/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/25/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/25/en.html"
+      },
+      "articleDate": "2026-08-30",
+      "references": "/research-blog/films/ivory-kc-v3/25/sources.html"
+    },
+    {
+      "id": "when-taking-turns-makes-a-system-unstable",
+      "kind": "research",
+      "episode": "26",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "輪流更新，為甚麼會振盪？",
+        "en": "When taking turns causes a swing"
+      },
+      "summary": {
+        "zh": "四組人輪流選擇服務，每組在八個時段內都更新兩次。重新排列次序，令第一組的更新間隔由 4、4 變成 3、5，振盪會怎樣變？",
+        "en": "Four groups take turns choosing a service. Each gets two turns in eight slots. Rearrange the turns so the first group’s gaps change from 4 and 4 to 3 and 5. What happens to the oscillation?"
+      },
+      "topic": {
+        "zh": "離散動力系統",
+        "en": "Discrete dynamics"
+      },
+      "keywords": [
+        "輪流更新，為甚麼反而令系統不穩定？",
+        "Dynamical systems",
+        "Scheduling",
+        "Delayed feedback",
+        "Mathematical modeling",
+        "Uncertainty",
+        "動力系統",
+        "排程",
+        "延遲回饋",
+        "數學建模",
+        "不確定性"
+      ],
+      "seconds": 493.23333333333335,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-taking-turns-makes-a-system-unstable/#research-film",
+        "en": "/research-blog/writing/when-taking-turns-makes-a-system-unstable/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/26/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/26/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/26/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/26/en.html"
+      },
+      "articleDate": "2026-09-10",
+      "references": "/research-blog/films/ivory-kc-v3/26/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
