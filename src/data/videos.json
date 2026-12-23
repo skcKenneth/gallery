@@ -1784,6 +1784,52 @@
       "references": "/research-blog/films/ivory-kc-v3/26/sources.html"
     },
     {
+      "id": "when-one-reactor-has-three-temperatures",
+      "kind": "research",
+      "episode": "27",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "一個旋鈕，三個平衡溫度",
+        "en": "One dial, three equilibrium temperatures"
+      },
+      "summary": {
+        "zh": "把冷卻旋鈕固定在 −4。兩個色點從相同溫度出發，最後一冷一熱。沿曲線找出第三個平衡點，看看它有何不同。",
+        "en": "Lock the dial at −4. Two dots start at the same temperature, yet one ends up warm and the other cold. Trace the curve to find a third equilibrium and see what sets it apart."
+      },
+      "topic": {
+        "zh": "非線性動力學",
+        "en": "Nonlinear dynamics"
+      },
+      "keywords": [
+        "當同一個反應器有三個溫度",
+        "nonlinear dynamics",
+        "CSTR",
+        "hysteresis",
+        "bifurcation",
+        "critical slowing",
+        "非線性動力學",
+        "滯後",
+        "分岔",
+        "臨界減速"
+      ],
+      "seconds": 507.7,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-one-reactor-has-three-temperatures/#research-film",
+        "en": "/research-blog/writing/when-one-reactor-has-three-temperatures/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/27/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/27/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/27/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/27/en.html"
+      },
+      "articleDate": "2026-07-30",
+      "references": "/research-blog/films/ivory-kc-v3/27/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
