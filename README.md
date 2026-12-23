@@ -8,10 +8,14 @@ Find a film by topic, research question or competition year. Open the film page 
 
 ## 維護片單 · Updating the catalogue
 
+研究動畫專頁沿用原有網址。新版以 `episode` 登記，由同一網域嘅 Research Blog 載入互動播放器、聲音、字幕同實驗。已經有 MP4 嘅作品保留原來嘅 `id` 同完整舊資料，放喺 `alternate`。例如 [新版](https://skckenneth.github.io/gallery/zh/watch/window-bias/) 同 [初版](https://skckenneth.github.io/gallery/zh/watch/window-bias/?edition=original) 共用一個專頁。
+
+For a narrated research release, verify the public article and both transcripts first. Run `tools/sync_gallery.py` from the animation workspace, review its local catalogue preview and use `--apply` to update `src/data/videos.json`. Match each article by its existing permalink, retain any original edition and use the article slug for a new film. Check the embedded player in both languages, including its chapter selector, caption switch, experiment and return to the catalogue. Keep source files and private uploads outside the site.
+
 1. 先確認作品可公開，準備片源、字幕、原文或題目網址。使用 [片單](src/data/videos.json) 中同類作品作範例。保留已發佈嘅 `id`，以免分享連結失效。
 
    Check release rights and use an existing record of the same kind in [videos.json](src/data/videos.json). Keep each published `id` stable.
-2. 每條影片只登記一次。填寫 `title`、`summary`、`topic` 同 `source` 嘅 `zh`、`en`，核對 `src`、`seconds`、`audio` 同字幕。新增合輯時按秒標記章節，各題嘅 `start` 同合輯時間一致。適合教學嘅單題加 `"teaching": true`。
+2. 每條影片只登記一次。填寫 `title`、`summary`、`topic` 同 `source` 嘅 `zh`、`en`，核對互動版嘅 `episode` 或 MP4 嘅 `src`，以及 `seconds`、`audio` 同字幕。新增合輯時按秒標記章節，各題嘅 `start` 同合輯時間一致。適合教學嘅單題加 `"teaching": true`。
 
    Give each film both languages, duration in seconds, the site's media path and its available text resources. Use `tracks` for WebVTT, `srt` for a download and `transcript` for a transcript. Use `alternate` for a different cut. Keep question IDs and chapter offsets in sync.
 3. 更換首頁主打只需修改 `featured`。首頁各分類嘅精選片單見 [首頁](src/pages/%5B...route%5D.astro)，封面生成規則見 [art.mjs](scripts/art.mjs)。插畫用於選片，研究數值以原文同影片為準。

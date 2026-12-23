@@ -4,373 +4,632 @@
     {
       "id": "window-bias",
       "kind": "research",
+      "episode": "01",
+      "edition": "ivory-kc-v3",
       "title": {
         "zh": "一條細波紋的故事",
         "en": "A ripple that fooled the average"
       },
       "summary": {
-        "zh": "追蹤沿圓環傳播的細波紋，看看為甚麼捨去模擬的前半段，反而會令平均值偏離真值。",
-        "en": "Follow a ripple around a ring to see why discarding the first half of a simulation can push the average further from its true value."
+        "zh": "沿圓環追蹤一條細波紋。若每次只取模擬後半段來算平均，為甚麼愈算愈遠？",
+        "en": "Follow a ripple around a ring. Why can discarding the first half of each run move its average further from the truth?"
       },
       "topic": {
         "zh": "數值分析",
         "en": "Numerical analysis"
       },
       "keywords": [
+        "愈算愈準，平均值卻錯了？一條細波紋的故事",
         "高頻",
         "長期平均",
         "數值模擬",
         "high frequency",
         "long-time average",
-        "simulation"
+        "simulation",
+        "一條細波紋的故事",
+        "A ripple that fooled the average",
+        "Numerical simulation",
+        "Time averages",
+        "Fourier analysis",
+        "Mathematical modelling",
+        "時間平均",
+        "傅立葉分析",
+        "數學建模"
       ],
-      "articleDate": "2026-12-18",
-      "src": "/research-blog/media/window-bias/film.mp4",
-      "seconds": 504,
-      "audio": "silent",
+      "seconds": 560.5,
+      "audio": "narrated",
       "source": {
         "zh": "/research-blog/zh/writing/a-ripple-that-fooled-the-average/#research-film",
         "en": "/research-blog/writing/a-ripple-that-fooled-the-average/#research-film"
       },
-      "paper": "https://arxiv.org/abs/2612.25760v1",
-      "poster": "/research-blog/media/window-bias/p1.webp",
       "tracks": {
-        "zh": "/research-blog/media/window-bias/zh-Hant.vtt",
-        "en": "/research-blog/media/window-bias/en.vtt"
+        "zh": "/research-blog/films/ivory-kc-v3/01/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/01/en.vtt"
       },
-      "transcript": "/research-blog/media/window-bias/transcript.txt",
-      "chapters": [
-        {
-          "start": 0,
-          "title": {
-            "zh": "短時間內看來很準",
-            "en": "A convincing start"
-          }
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/01/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/01/en.html"
+      },
+      "articleDate": "2026-12-18",
+      "references": "/research-blog/films/ivory-kc-v3/01/sources.html",
+      "alternate": {
+        "id": "window-bias",
+        "kind": "research",
+        "title": {
+          "zh": "一條細波紋的故事",
+          "en": "A ripple that fooled the average"
         },
-        {
-          "start": 84,
-          "title": {
-            "zh": "一條波，幾種節奏？",
-            "en": "One wave or many?"
-          }
+        "summary": {
+          "zh": "追蹤沿圓環傳播的細波紋，看看為甚麼捨去模擬的前半段，反而會令平均值偏離真值。",
+          "en": "Follow a ripple around a ring to see why discarding the first half of a simulation can push the average further from its true value."
         },
-        {
-          "start": 168,
-          "title": {
-            "zh": "看不見的波紋長大了",
-            "en": "A ripple grows"
-          }
+        "topic": {
+          "zh": "數值分析",
+          "en": "Numerical analysis"
         },
-        {
-          "start": 252,
-          "title": {
-            "zh": "為何大波也變小？",
-            "en": "Why the large wave shrinks"
-          }
+        "keywords": [
+          "高頻",
+          "長期平均",
+          "數值模擬",
+          "high frequency",
+          "long-time average",
+          "simulation"
+        ],
+        "articleDate": "2026-12-18",
+        "src": "/research-blog/media/window-bias/film.mp4",
+        "seconds": 504,
+        "audio": "silent",
+        "source": {
+          "zh": "/research-blog/zh/writing/a-ripple-that-fooled-the-average/#research-film",
+          "en": "/research-blog/writing/a-ripple-that-fooled-the-average/#research-film"
         },
-        {
-          "start": 336,
-          "title": {
-            "zh": "刪去開頭會更準嗎？",
-            "en": "Should we skip the start?"
-          }
+        "paper": "https://arxiv.org/abs/2612.25760v1",
+        "poster": "/research-blog/media/window-bias/p1.webp",
+        "tracks": {
+          "zh": "/research-blog/media/window-bias/zh-Hant.vtt",
+          "en": "/research-blog/media/window-bias/en.vtt"
         },
-        {
-          "start": 420,
-          "title": {
-            "zh": "微弱的起點，遲來的偏差",
-            "en": "Does a weaker ripple buy time?"
+        "transcript": "/research-blog/media/window-bias/transcript.txt",
+        "chapters": [
+          {
+            "start": 0,
+            "title": {
+              "zh": "短時間內看來很準",
+              "en": "A convincing start"
+            }
+          },
+          {
+            "start": 84,
+            "title": {
+              "zh": "一條波，幾種節奏？",
+              "en": "One wave or many?"
+            }
+          },
+          {
+            "start": 168,
+            "title": {
+              "zh": "看不見的波紋長大了",
+              "en": "A ripple grows"
+            }
+          },
+          {
+            "start": 252,
+            "title": {
+              "zh": "為何大波也變小？",
+              "en": "Why the large wave shrinks"
+            }
+          },
+          {
+            "start": 336,
+            "title": {
+              "zh": "刪去開頭會更準嗎？",
+              "en": "Should we skip the start?"
+            }
+          },
+          {
+            "start": 420,
+            "title": {
+              "zh": "微弱的起點，遲來的偏差",
+              "en": "Does a weaker ripple buy time?"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     {
-      "id": "heat-source",
+      "id": "two-networks-one-spectrum-different-alarms",
       "kind": "research",
+      "episode": "02",
+      "edition": "ivory-kc-v3",
       "title": {
-        "zh": "兩個熱源，一條溫度曲線",
-        "en": "Two Heat Sources, One Temperature Trace"
+        "zh": "同一組特徵值，兩種警報",
+        "en": "One spectrum, two alarms"
       },
       "summary": {
-        "zh": "兩個鏡像熱源在棒的中點留下相同的溫度紀錄。把探頭移開一點，再比較八次讀數能否分辨兩者。",
-        "en": "Two heat pulses at mirror locations leave identical traces at the centre of a rod. Move the probe slightly and compare eight readings from each experiment."
-      },
-      "topic": {
-        "zh": "反問題",
-        "en": "Inverse problems"
-      },
-      "keywords": [
-        "熱傳導",
-        "熱擴散",
-        "對稱",
-        "感測器",
-        "heat equation",
-        "symmetry",
-        "sensors"
-      ],
-      "articleDate": "2026-10-25",
-      "src": "/research-blog/media/heat-source-aliasing.mp4",
-      "seconds": 440,
-      "audio": "silent",
-      "source": {
-        "zh": "/research-blog/zh/writing/when-local-precision-hides-the-wrong-source/#research-film",
-        "en": "/research-blog/writing/when-local-precision-hides-the-wrong-source/#research-film"
-      },
-      "poster": "/research-blog/media/heat-source-aliasing.jpg",
-      "tracks": {
-        "zh": "/research-blog/media/heat-source-aliasing.zh-Hant.vtt",
-        "en": "/research-blog/media/heat-source-aliasing.en.vtt"
-      },
-      "transcript": "/research-blog/media/heat-source-aliasing.transcript.txt",
-      "chapters": [
-        {
-          "start": 0,
-          "title": {
-            "zh": "兩個起點，同一紀錄",
-            "en": "Two starting points, one trace"
-          }
-        },
-        {
-          "start": 45,
-          "title": {
-            "zh": "熱量擴散時，探頭讀到甚麼？",
-            "en": "What does the probe see as heat spreads?"
-          }
-        },
-        {
-          "start": 115,
-          "title": {
-            "zh": "哪些模態分辨左右？",
-            "en": "Which modes distinguish left from right?"
-          }
-        },
-        {
-          "start": 175,
-          "title": {
-            "zh": "兩處同樣吻合的解",
-            "en": "Two equally good fits"
-          }
-        },
-        {
-          "start": 245,
-          "title": {
-            "zh": "把溫度計移離中點",
-            "en": "Moving the probe off centre"
-          }
-        },
-        {
-          "start": 320,
-          "title": {
-            "zh": "延遲量度的代價",
-            "en": "The cost of waiting"
-          }
-        },
-        {
-          "start": 375,
-          "title": {
-            "zh": "六種量度設計",
-            "en": "Six measurement designs"
-          }
-        }
-      ]
-    },
-    {
-      "id": "hotspot",
-      "kind": "research",
-      "title": {
-        "zh": "熱點移動了，還是在原地長大？",
-        "en": "Did the Hotspot Move, or Did It Grow?"
-      },
-      "summary": {
-        "zh": "相同的兩張合成快照，可以來自搬運，也可以來自原地增減。若能多拍一張，何時最容易分辨這兩段歷史？",
-        "en": "The same two synthetic snapshots can result from movement or local growth and loss. When would a third snapshot help us tell the two histories apart?"
-      },
-      "topic": {
-        "zh": "最優傳輸",
-        "en": "Optimal transport"
-      },
-      "keywords": [
-        "非平衡",
-        "熱點",
-        "密度",
-        "unbalanced optimal transport",
-        "density"
-      ],
-      "articleDate": "2026-09-19",
-      "src": "/research-blog/media/hotspot-move-or-grow.mp4",
-      "seconds": 600,
-      "audio": "music",
-      "source": {
-        "zh": "/research-blog/zh/writing/did-the-hotspot-move-or-did-it-grow/#hotspot-film",
-        "en": "/research-blog/writing/did-the-hotspot-move-or-did-it-grow/#hotspot-film"
-      },
-      "poster": "/research-blog/media/hotspot-move-or-grow.jpg",
-      "srt": "/research-blog/media/hotspot-move-or-grow.srt",
-      "chapters": [
-        {
-          "start": 0,
-          "title": {
-            "zh": "熱點移動了，還是在原地長大？",
-            "en": "Did the Hotspot Move, or Did It Grow?"
-          }
-        },
-        {
-          "start": 45,
-          "title": {
-            "zh": "一格裡有甚麼變化？",
-            "en": "What changes inside one cell?"
-          }
-        },
-        {
-          "start": 115,
-          "title": {
-            "zh": "兩峰相遇",
-            "en": "Two peaks trade places"
-          }
-        },
-        {
-          "start": 185,
-          "title": {
-            "zh": "原位增減",
-            "en": "Growth in place"
-          }
-        },
-        {
-          "start": 260,
-          "title": {
-            "zh": "把歷史畫成一張圖",
-            "en": "Drawing the missing middle"
-          }
-        },
-        {
-          "start": 330,
-          "title": {
-            "zh": "端點之間，怎樣配對？",
-            "en": "How does a coupling match the endpoints?"
-          }
-        },
-        {
-          "start": 430,
-          "title": {
-            "zh": "估得再好，至少有一邊差一半",
-            "en": "One of the two errors must reach one half"
-          }
-        },
-        {
-          "start": 525,
-          "title": {
-            "zh": "如果可以多影一張……",
-            "en": "If you could take one more snapshot…"
-          }
-        }
-      ]
-    },
-    {
-      "id": "melt-pond",
-      "kind": "research",
-      "title": {
-        "zh": "一格像素，如何接通兩個融池？",
-        "en": "One Pixel Can Connect Two Melt Ponds"
-      },
-      "summary": {
-        "zh": "在同一幅合成融池圖上改變解析度，再把水域邊界推開一格。比較影像何時首次出現橫向和縱向的貫通路徑。",
-        "en": "Change the resolution of a simulated melt pond, then expand its boundary by one pixel. Compare when the image first shows paths across both directions."
-      },
-      "topic": {
-        "zh": "拓撲",
-        "en": "Topology"
-      },
-      "keywords": [
-        "連通性",
-        "影像",
-        "北極",
-        "像素",
-        "connectivity",
-        "resolution",
-        "Arctic"
-      ],
-      "articleDate": "2026-08-24",
-      "src": "/research-blog/media/melt-pond-topology.mp4",
-      "seconds": 420,
-      "audio": "silent",
-      "source": {
-        "zh": "/research-blog/zh/writing/topology-at-the-edge-of-resolution/#research-film",
-        "en": "/research-blog/writing/topology-at-the-edge-of-resolution/#research-film"
-      },
-      "poster": "/research-blog/media/melt-pond-topology.jpg",
-      "tracks": {
-        "zh": "/research-blog/media/melt-pond-topology.zh-Hant.vtt",
-        "en": "/research-blog/media/melt-pond-topology.en.vtt"
-      },
-      "transcript": "/research-blog/media/melt-pond-topology.transcript.txt",
-      "chapters": [
-        {
-          "start": 0,
-          "title": {
-            "zh": "一格接通四條分支",
-            "en": "One pixel joins four branches"
-          }
-        },
-        {
-          "start": 73,
-          "title": {
-            "zh": "同一個場，三種觀測",
-            "en": "Three views of the same field"
-          }
-        },
-        {
-          "start": 114,
-          "title": {
-            "zh": "何時會看錯連通性？",
-            "en": "When does an image reverse the verdict?"
-          }
-        },
-        {
-          "start": 158,
-          "title": {
-            "zh": "首次雙向貫通的面積比例",
-            "en": "Water fraction at the first crossing in both directions"
-          }
-        },
-        {
-          "start": 199,
-          "title": {
-            "zh": "把邊界推開一格",
-            "en": "Expanding the boundary by one pixel"
-          }
-        },
-        {
-          "start": 278,
-          "title": {
-            "zh": "用合成影像檢驗誤差",
-            "en": "Measuring error on synthetic images"
-          }
-        },
-        {
-          "start": 363,
-          "title": {
-            "zh": "哪些方法通過檢驗？",
-            "en": "Which methods pass the tests?"
-          }
-        }
-      ]
-    },
-    {
-      "id": "turing",
-      "kind": "research",
-      "title": {
-        "zh": "刪邊為何引發失穩警報？",
-        "en": "How Can Removing Edges Trigger an Instability Alarm?"
-      },
-      "summary": {
-        "zh": "比較合成網絡在抽樣前後的特徵值，追查一次圖靈失穩誤報，再看哪些譜區間足以判定原網絡的狀態。",
-        "en": "Follow an eigenvalue into the Turing instability band after sampling a synthetic network. Which spectral bounds can settle the verdict for the original network?"
+        "zh": "兩組水槽的染料總量時刻相同，警報會同時響嗎？換一個接駁方式，跟着染料流向感測器。",
+        "en": "Two tank systems hold the same total dye at every instant. Change the connections and see which sensor sounds the alarm first."
       },
       "topic": {
         "zh": "網絡動力學",
         "en": "Network dynamics"
       },
       "keywords": [
+        "兩個網絡，同一組特徵值，不同警報",
+        "Network dynamics",
+        "Positive systems",
+        "Transient response",
+        "Decision robustness",
+        "Mathematical modeling"
+      ],
+      "seconds": 568.75,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/two-networks-one-spectrum-different-alarms/#research-film",
+        "en": "/research-blog/writing/two-networks-one-spectrum-different-alarms/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/02/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/02/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/02/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/02/en.html"
+      },
+      "articleDate": "2026-10-11",
+      "references": "/research-blog/films/ivory-kc-v3/02/sources.html"
+    },
+    {
+      "id": "melt-pond",
+      "kind": "research",
+      "episode": "03",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "一格像素，兩個融池",
+        "en": "One pixel, two ponds"
+      },
+      "summary": {
+        "zh": "在海冰圖上改動一格像素，看看兩個融池何時接通。再改變解析度，測試哪一條水路仍然看得見。",
+        "en": "Change one pixel in a map of sea ice. When do two ponds join, and which channels survive a change of resolution?"
+      },
+      "topic": {
+        "zh": "影像拓撲",
+        "en": "Image topology"
+      },
+      "keywords": [
+        "解析度邊緣的拓撲：哪些融池訊號經得起觀測？",
+        "連通性",
+        "影像",
+        "北極",
+        "像素",
+        "connectivity",
+        "resolution",
+        "Arctic",
+        "一格像素，如何接通兩個融池？",
+        "One Pixel Can Connect Two Melt Ponds",
+        "Arctic sea ice",
+        "melt ponds",
+        "topological data analysis",
+        "percolation",
+        "observation error",
+        "mathematical modeling",
+        "北極海冰",
+        "融池",
+        "拓撲資料分析",
+        "滲流",
+        "觀測誤差",
+        "數學建模"
+      ],
+      "seconds": 539.3666666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/topology-at-the-edge-of-resolution/#research-film",
+        "en": "/research-blog/writing/topology-at-the-edge-of-resolution/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/03/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/03/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/03/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/03/en.html"
+      },
+      "articleDate": "2026-08-24",
+      "references": "/research-blog/films/ivory-kc-v3/03/sources.html",
+      "alternate": {
+        "id": "melt-pond",
+        "kind": "research",
+        "title": {
+          "zh": "一格像素，如何接通兩個融池？",
+          "en": "One Pixel Can Connect Two Melt Ponds"
+        },
+        "summary": {
+          "zh": "在同一幅合成融池圖上改變解析度，再把水域邊界推開一格。比較影像何時首次出現橫向和縱向的貫通路徑。",
+          "en": "Change the resolution of a simulated melt pond, then expand its boundary by one pixel. Compare when the image first shows paths across both directions."
+        },
+        "topic": {
+          "zh": "拓撲",
+          "en": "Topology"
+        },
+        "keywords": [
+          "連通性",
+          "影像",
+          "北極",
+          "像素",
+          "connectivity",
+          "resolution",
+          "Arctic"
+        ],
+        "articleDate": "2026-08-24",
+        "src": "/research-blog/media/melt-pond-topology.mp4",
+        "seconds": 420,
+        "audio": "silent",
+        "source": {
+          "zh": "/research-blog/zh/writing/topology-at-the-edge-of-resolution/#research-film",
+          "en": "/research-blog/writing/topology-at-the-edge-of-resolution/#research-film"
+        },
+        "poster": "/research-blog/media/melt-pond-topology.jpg",
+        "tracks": {
+          "zh": "/research-blog/media/melt-pond-topology.zh-Hant.vtt",
+          "en": "/research-blog/media/melt-pond-topology.en.vtt"
+        },
+        "transcript": "/research-blog/media/melt-pond-topology.transcript.txt",
+        "chapters": [
+          {
+            "start": 0,
+            "title": {
+              "zh": "一格接通四條分支",
+              "en": "One pixel joins four branches"
+            }
+          },
+          {
+            "start": 73,
+            "title": {
+              "zh": "同一個場，三種觀測",
+              "en": "Three views of the same field"
+            }
+          },
+          {
+            "start": 114,
+            "title": {
+              "zh": "何時會看錯連通性？",
+              "en": "When does an image reverse the verdict?"
+            }
+          },
+          {
+            "start": 158,
+            "title": {
+              "zh": "首次雙向貫通的面積比例",
+              "en": "Water fraction at the first crossing in both directions"
+            }
+          },
+          {
+            "start": 199,
+            "title": {
+              "zh": "把邊界推開一格",
+              "en": "Expanding the boundary by one pixel"
+            }
+          },
+          {
+            "start": 278,
+            "title": {
+              "zh": "用合成影像檢驗誤差",
+              "en": "Measuring error on synthetic images"
+            }
+          },
+          {
+            "start": 363,
+            "title": {
+              "zh": "哪些方法通過檢驗？",
+              "en": "Which methods pass the tests?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "heat-source",
+      "kind": "research",
+      "episode": "04",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "熱源喺邊一邊？",
+        "en": "Which side was heated?"
+      },
+      "summary": {
+        "zh": "兩個鏡像熱源在棒的中點留下相同的溫度紀錄。移動探頭，試試能否用八次讀數分辨兩者。",
+        "en": "Two mirror-image heat sources give the same reading at the centre of a rod. Move the probe and see what eight readings can reveal."
+      },
+      "topic": {
+        "zh": "反問題",
+        "en": "Inverse problems"
+      },
+      "keywords": [
+        "局部很精準，為甚麼仍會找錯熱源？",
+        "熱傳導",
+        "熱擴散",
+        "對稱",
+        "感測器",
+        "heat equation",
+        "symmetry",
+        "sensors",
+        "兩個熱源，一條溫度曲線",
+        "Two Heat Sources, One Temperature Trace",
+        "Inverse problems",
+        "Heat equation",
+        "Identifiability",
+        "Experimental design",
+        "Uncertainty",
+        "反問題",
+        "熱方程",
+        "可識別性",
+        "實驗設計",
+        "不確定性"
+      ],
+      "seconds": 479.48333333333335,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-local-precision-hides-the-wrong-source/#research-film",
+        "en": "/research-blog/writing/when-local-precision-hides-the-wrong-source/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/04/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/04/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/04/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/04/en.html"
+      },
+      "articleDate": "2026-10-25",
+      "references": "/research-blog/films/ivory-kc-v3/04/sources.html",
+      "alternate": {
+        "id": "heat-source",
+        "kind": "research",
+        "title": {
+          "zh": "兩個熱源，一條溫度曲線",
+          "en": "Two Heat Sources, One Temperature Trace"
+        },
+        "summary": {
+          "zh": "兩個鏡像熱源在棒的中點留下相同的溫度紀錄。把探頭移開一點，再比較八次讀數能否分辨兩者。",
+          "en": "Two heat pulses at mirror locations leave identical traces at the centre of a rod. Move the probe slightly and compare eight readings from each experiment."
+        },
+        "topic": {
+          "zh": "反問題",
+          "en": "Inverse problems"
+        },
+        "keywords": [
+          "熱傳導",
+          "熱擴散",
+          "對稱",
+          "感測器",
+          "heat equation",
+          "symmetry",
+          "sensors"
+        ],
+        "articleDate": "2026-10-25",
+        "src": "/research-blog/media/heat-source-aliasing.mp4",
+        "seconds": 440,
+        "audio": "silent",
+        "source": {
+          "zh": "/research-blog/zh/writing/when-local-precision-hides-the-wrong-source/#research-film",
+          "en": "/research-blog/writing/when-local-precision-hides-the-wrong-source/#research-film"
+        },
+        "poster": "/research-blog/media/heat-source-aliasing.jpg",
+        "tracks": {
+          "zh": "/research-blog/media/heat-source-aliasing.zh-Hant.vtt",
+          "en": "/research-blog/media/heat-source-aliasing.en.vtt"
+        },
+        "transcript": "/research-blog/media/heat-source-aliasing.transcript.txt",
+        "chapters": [
+          {
+            "start": 0,
+            "title": {
+              "zh": "兩個起點，同一紀錄",
+              "en": "Two starting points, one trace"
+            }
+          },
+          {
+            "start": 45,
+            "title": {
+              "zh": "熱量擴散時，探頭讀到甚麼？",
+              "en": "What does the probe see as heat spreads?"
+            }
+          },
+          {
+            "start": 115,
+            "title": {
+              "zh": "哪些模態分辨左右？",
+              "en": "Which modes distinguish left from right?"
+            }
+          },
+          {
+            "start": 175,
+            "title": {
+              "zh": "兩處同樣吻合的解",
+              "en": "Two equally good fits"
+            }
+          },
+          {
+            "start": 245,
+            "title": {
+              "zh": "把溫度計移離中點",
+              "en": "Moving the probe off centre"
+            }
+          },
+          {
+            "start": 320,
+            "title": {
+              "zh": "延遲量度的代價",
+              "en": "The cost of waiting"
+            }
+          },
+          {
+            "start": 375,
+            "title": {
+              "zh": "六種量度設計",
+              "en": "Six measurement designs"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hotspot",
+      "kind": "research",
+      "episode": "05",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "熱點移動了，還是長大了？",
+        "en": "Did the hotspot move or grow?"
+      },
+      "summary": {
+        "zh": "同樣兩張快照，既可能是熱點移動，也可能是一邊消退、另一邊長大。多拍一張，應該選哪個時刻？",
+        "en": "The same two snapshots could show a peak moving, or one fading as another grows. When would a third picture tell the two stories apart?"
+      },
+      "topic": {
+        "zh": "反問題",
+        "en": "Inverse problems"
+      },
+      "keywords": [
+        "熱點移動了，還是在原地長大？",
+        "非平衡",
+        "熱點",
+        "密度",
+        "unbalanced optimal transport",
+        "density",
+        "Did the Hotspot Move, or Did It Grow?",
+        "Optimal transport",
+        "Inverse problems",
+        "Identifiability",
+        "Uncertainty",
+        "Mathematical modeling"
+      ],
+      "seconds": 473.8666666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/did-the-hotspot-move-or-did-it-grow/#research-film",
+        "en": "/research-blog/writing/did-the-hotspot-move-or-did-it-grow/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/05/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/05/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/05/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/05/en.html"
+      },
+      "articleDate": "2026-09-19",
+      "references": "/research-blog/films/ivory-kc-v3/05/sources.html",
+      "alternate": {
+        "id": "hotspot",
+        "kind": "research",
+        "title": {
+          "zh": "熱點移動了，還是在原地長大？",
+          "en": "Did the Hotspot Move, or Did It Grow?"
+        },
+        "summary": {
+          "zh": "相同的兩張合成快照，可以來自搬運，也可以來自原地增減。若能多拍一張，何時最容易分辨這兩段歷史？",
+          "en": "The same two synthetic snapshots can result from movement or local growth and loss. When would a third snapshot help us tell the two histories apart?"
+        },
+        "topic": {
+          "zh": "最優傳輸",
+          "en": "Optimal transport"
+        },
+        "keywords": [
+          "非平衡",
+          "熱點",
+          "密度",
+          "unbalanced optimal transport",
+          "density"
+        ],
+        "articleDate": "2026-09-19",
+        "src": "/research-blog/media/hotspot-move-or-grow.mp4",
+        "seconds": 600,
+        "audio": "music",
+        "source": {
+          "zh": "/research-blog/zh/writing/did-the-hotspot-move-or-did-it-grow/#hotspot-film",
+          "en": "/research-blog/writing/did-the-hotspot-move-or-did-it-grow/#hotspot-film"
+        },
+        "poster": "/research-blog/media/hotspot-move-or-grow.jpg",
+        "srt": "/research-blog/media/hotspot-move-or-grow.srt",
+        "chapters": [
+          {
+            "start": 0,
+            "title": {
+              "zh": "熱點移動了，還是在原地長大？",
+              "en": "Did the Hotspot Move, or Did It Grow?"
+            }
+          },
+          {
+            "start": 45,
+            "title": {
+              "zh": "一格裡有甚麼變化？",
+              "en": "What changes inside one cell?"
+            }
+          },
+          {
+            "start": 115,
+            "title": {
+              "zh": "兩峰相遇",
+              "en": "Two peaks trade places"
+            }
+          },
+          {
+            "start": 185,
+            "title": {
+              "zh": "原位增減",
+              "en": "Growth in place"
+            }
+          },
+          {
+            "start": 260,
+            "title": {
+              "zh": "把歷史畫成一張圖",
+              "en": "Drawing the missing middle"
+            }
+          },
+          {
+            "start": 330,
+            "title": {
+              "zh": "端點之間，怎樣配對？",
+              "en": "How does a coupling match the endpoints?"
+            }
+          },
+          {
+            "start": 430,
+            "title": {
+              "zh": "估得再好，至少有一邊差一半",
+              "en": "One of the two errors must reach one half"
+            }
+          },
+          {
+            "start": 525,
+            "title": {
+              "zh": "如果可以多影一張……",
+              "en": "If you could take one more snapshot…"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "turing",
+      "kind": "research",
+      "episode": "06",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "少一條邊，多一個警報",
+        "en": "One fewer edge, one more alarm"
+      },
+      "summary": {
+        "zh": "拆掉一條管道，把流量權重分到其餘兩條。比較網絡的特徵值，找出圖靈失穩警報從何而來。",
+        "en": "Remove one pipe and redistribute its weight across two others. Follow the eigenvalues to see where a Turing instability alarm comes from."
+      },
+      "topic": {
+        "zh": "網絡動力學",
+        "en": "Network dynamics"
+      },
+      "keywords": [
+        "當網絡稀疏化製造出 Turing 不穩定：一次譜證書的實用性審核",
         "圖靈不穩定",
         "稀疏化",
         "反應擴散",
@@ -378,104 +637,162 @@
         "Turing",
         "sparsification",
         "reaction diffusion",
-        "eigenvalues"
+        "eigenvalues",
+        "刪邊為何引發失穩警報？",
+        "How Can Removing Edges Trigger an Instability Alarm?",
+        "Turing instability",
+        "graph sparsification",
+        "effective resistance",
+        "spectral certificates",
+        "negative results",
+        "reproducibility",
+        "Turing 不穩定",
+        "圖稀疏化",
+        "有效電阻",
+        "負面結果",
+        "可重現計算"
       ],
-      "articleDate": "2026-11-11",
-      "src": "/research-blog/media/turing-certificate-audit.mp4",
-      "seconds": 400,
-      "audio": "silent",
+      "seconds": 474.31666666666666,
+      "audio": "narrated",
       "source": {
         "zh": "/research-blog/zh/writing/when-sparsification-invents-a-turing-instability/#research-film",
         "en": "/research-blog/writing/when-sparsification-invents-a-turing-instability/#research-film"
       },
-      "poster": "/research-blog/media/turing-certificate-audit.jpg",
       "tracks": {
-        "zh": "/research-blog/media/turing-certificate-audit.zh-Hant.vtt",
-        "en": "/research-blog/media/turing-certificate-audit.en.vtt"
+        "zh": "/research-blog/films/ivory-kc-v3/06/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/06/en.vtt"
       },
-      "transcript": "/research-blog/media/turing-certificate-audit.transcript.txt",
-      "chapters": [
-        {
-          "start": 0,
-          "title": {
-            "zh": "一次失穩誤報",
-            "en": "A false instability alarm"
-          }
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/06/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/06/en.html"
+      },
+      "articleDate": "2026-11-11",
+      "references": "/research-blog/films/ivory-kc-v3/06/sources.html",
+      "alternate": {
+        "id": "turing",
+        "kind": "research",
+        "title": {
+          "zh": "刪邊為何引發失穩警報？",
+          "en": "How Can Removing Edges Trigger an Instability Alarm?"
         },
-        {
-          "start": 57,
-          "title": {
-            "zh": "哪個模態會增長？",
-            "en": "Which mode will grow?"
-          }
+        "summary": {
+          "zh": "比較合成網絡在抽樣前後的特徵值，追查一次圖靈失穩誤報，再看哪些譜區間足以判定原網絡的狀態。",
+          "en": "Follow an eigenvalue into the Turing instability band after sampling a synthetic network. Which spectral bounds can settle the verdict for the original network?"
         },
-        {
-          "start": 120,
-          "title": {
-            "zh": "按有效電阻抽樣",
-            "en": "Sampling by effective resistance"
-          }
+        "topic": {
+          "zh": "網絡動力學",
+          "en": "Network dynamics"
         },
-        {
-          "start": 158,
-          "title": {
-            "zh": "跨越失穩帶的邊界",
-            "en": "Crossing the instability threshold"
-          }
+        "keywords": [
+          "圖靈不穩定",
+          "稀疏化",
+          "反應擴散",
+          "譜證書",
+          "Turing",
+          "sparsification",
+          "reaction diffusion",
+          "eigenvalues"
+        ],
+        "articleDate": "2026-11-11",
+        "src": "/research-blog/media/turing-certificate-audit.mp4",
+        "seconds": 400,
+        "audio": "silent",
+        "source": {
+          "zh": "/research-blog/zh/writing/when-sparsification-invents-a-turing-instability/#research-film",
+          "en": "/research-blog/writing/when-sparsification-invents-a-turing-instability/#research-film"
         },
-        {
-          "start": 184,
-          "title": {
-            "zh": "用區間夾住特徵值",
-            "en": "Bounding an eigenvalue"
-          }
+        "poster": "/research-blog/media/turing-certificate-audit.jpg",
+        "tracks": {
+          "zh": "/research-blog/media/turing-certificate-audit.zh-Hant.vtt",
+          "en": "/research-blog/media/turing-certificate-audit.en.vtt"
         },
-        {
-          "start": 231,
-          "title": {
-            "zh": "何時可以下結論？",
-            "en": "When is a verdict conclusive?"
+        "transcript": "/research-blog/media/turing-certificate-audit.transcript.txt",
+        "chapters": [
+          {
+            "start": 0,
+            "title": {
+              "zh": "一次失穩誤報",
+              "en": "A false instability alarm"
+            }
+          },
+          {
+            "start": 57,
+            "title": {
+              "zh": "哪個模態會增長？",
+              "en": "Which mode will grow?"
+            }
+          },
+          {
+            "start": 120,
+            "title": {
+              "zh": "按有效電阻抽樣",
+              "en": "Sampling by effective resistance"
+            }
+          },
+          {
+            "start": 158,
+            "title": {
+              "zh": "跨越失穩帶的邊界",
+              "en": "Crossing the instability threshold"
+            }
+          },
+          {
+            "start": 184,
+            "title": {
+              "zh": "用區間夾住特徵值",
+              "en": "Bounding an eigenvalue"
+            }
+          },
+          {
+            "start": 231,
+            "title": {
+              "zh": "何時可以下結論？",
+              "en": "When is a verdict conclusive?"
+            }
+          },
+          {
+            "start": 262,
+            "title": {
+              "zh": "比較兩種抽樣方法",
+              "en": "Comparing two sampling methods"
+            }
+          },
+          {
+            "start": 311,
+            "title": {
+              "zh": "重複使用樣本的影響",
+              "en": "How samples are reused"
+            }
+          },
+          {
+            "start": 364,
+            "title": {
+              "zh": "譜證書的三種結果",
+              "en": "Three outcomes of the spectral test"
+            }
           }
-        },
-        {
-          "start": 262,
-          "title": {
-            "zh": "比較兩種抽樣方法",
-            "en": "Comparing two sampling methods"
-          }
-        },
-        {
-          "start": 311,
-          "title": {
-            "zh": "重複使用樣本的影響",
-            "en": "How samples are reused"
-          }
-        },
-        {
-          "start": 364,
-          "title": {
-            "zh": "譜證書的三種結果",
-            "en": "Three outcomes of the spectral test"
-          }
-        }
-      ]
+        ]
+      }
     },
     {
       "id": "solar",
       "kind": "research",
+      "episode": "07",
+      "edition": "ivory-kc-v3",
       "title": {
-        "zh": "當太陽能發電急升急跌",
-        "en": "When Solar Power Changes Fast"
+        "zh": "九成覆蓋，漏咗邊啲？",
+        "en": "What does 90% coverage miss?"
       },
       "summary": {
-        "zh": "這段 ADMA 2026 海報動畫比較五個站點的預測區間。當功率急變或感測數據缺失時，校準後的區間能否達到目標覆蓋率？",
-        "en": "This ADMA 2026 poster film compares prediction intervals at five solar stations. During rapid changes or missing sensor readings, does calibration bring coverage up to its target?"
+        "zh": "太陽能發電量急升急跌時，哪些讀數最容易落在預測區間以外？逐段拆開總覆蓋率。",
+        "en": "Which readings fall outside the forecast interval when solar output changes quickly? Break the overall coverage down by conditions."
       },
       "topic": {
-        "zh": "預測區間",
-        "en": "Prediction intervals"
+        "zh": "預測與不確定性",
+        "en": "Forecast uncertainty"
       },
       "keywords": [
+        "當太陽能發電急升急跌：預測區間改善了，為甚麼仍不夠可靠？",
         "太陽能",
         "校準",
         "覆蓋率",
@@ -483,78 +800,403 @@
         "ADMA 2026",
         "forecasting",
         "calibration",
-        "coverage"
+        "coverage",
+        "當太陽能發電急升急跌",
+        "When Solar Power Changes Fast",
+        "Solar forecasting",
+        "Uncertainty quantification",
+        "Conformal prediction",
+        "Conditional reliability",
+        "Student research",
+        "太陽能預測",
+        "不確定性量化",
+        "共形預測",
+        "條件可靠性",
+        "學生研究"
       ],
-      "articleDate": "2026-09-09",
-      "src": "/research-blog/media/adma2026-solar-presentation.mp4",
-      "seconds": 270.15,
-      "audio": "silent",
+      "seconds": 463.76666666666665,
+      "audio": "narrated",
       "source": {
-        "zh": "/research-blog/zh/writing/when-solar-power-changes-fast/#海報報告動畫",
-        "en": "/research-blog/writing/when-solar-power-changes-fast/#poster-presentation-animation"
+        "zh": "/research-blog/zh/writing/when-solar-power-changes-fast/#research-film",
+        "en": "/research-blog/writing/when-solar-power-changes-fast/#research-film"
       },
-      "paper": "https://link.springer.com/chapter/10.1007/978-981-92-7741-4_26",
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/07/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/07/en.vtt"
+      },
       "transcript": {
-        "en": "/research-blog/media/adma2026-solar-english-script.txt"
+        "zh": "/research-blog/films/ivory-kc-v3/07/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/07/en.html"
       },
-      "chapters": [
-        {
-          "start": 0,
-          "title": {
-            "zh": "功率急變時的預測",
-            "en": "Forecasting rapid changes"
-          }
+      "articleDate": "2026-09-09",
+      "references": "/research-blog/films/ivory-kc-v3/07/sources.html",
+      "alternate": {
+        "id": "solar",
+        "kind": "research",
+        "title": {
+          "zh": "當太陽能發電急升急跌",
+          "en": "When Solar Power Changes Fast"
         },
-        {
-          "start": 25,
-          "title": {
-            "zh": "預測區間與分組",
-            "en": "Prediction intervals and groups"
-          }
+        "summary": {
+          "zh": "這段 ADMA 2026 海報動畫比較五個站點的預測區間。當功率急變或感測數據缺失時，校準後的區間能否達到目標覆蓋率？",
+          "en": "This ADMA 2026 poster film compares prediction intervals at five solar stations. During rapid changes or missing sensor readings, does calibration bring coverage up to its target?"
         },
-        {
-          "start": 60,
-          "title": {
-            "zh": "功率急變與感測器退化",
-            "en": "Ramps and sensor degradation"
-          }
+        "topic": {
+          "zh": "預測區間",
+          "en": "Prediction intervals"
         },
-        {
-          "start": 95,
-          "title": {
-            "zh": "五個站點的評估設計",
-            "en": "The five-station evaluation"
-          }
+        "keywords": [
+          "太陽能",
+          "校準",
+          "覆蓋率",
+          "光伏",
+          "ADMA 2026",
+          "forecasting",
+          "calibration",
+          "coverage"
+        ],
+        "articleDate": "2026-09-09",
+        "src": "/research-blog/media/adma2026-solar-presentation.mp4",
+        "seconds": 270.15,
+        "audio": "silent",
+        "source": {
+          "zh": "/research-blog/zh/writing/when-solar-power-changes-fast/#海報報告動畫",
+          "en": "/research-blog/writing/when-solar-power-changes-fast/#poster-presentation-animation"
         },
-        {
-          "start": 135,
-          "title": {
-            "zh": "比較預測方法",
-            "en": "Comparing methods"
-          }
+        "paper": "https://link.springer.com/chapter/10.1007/978-981-92-7741-4_26",
+        "transcript": {
+          "en": "/research-blog/media/adma2026-solar-english-script.txt"
         },
-        {
-          "start": 180,
-          "title": {
-            "zh": "改善後是否達標？",
-            "en": "Does the improvement meet the target?"
+        "chapters": [
+          {
+            "start": 0,
+            "title": {
+              "zh": "功率急變時的預測",
+              "en": "Forecasting rapid changes"
+            }
+          },
+          {
+            "start": 25,
+            "title": {
+              "zh": "預測區間與分組",
+              "en": "Prediction intervals and groups"
+            }
+          },
+          {
+            "start": 60,
+            "title": {
+              "zh": "功率急變與感測器退化",
+              "en": "Ramps and sensor degradation"
+            }
+          },
+          {
+            "start": 95,
+            "title": {
+              "zh": "五個站點的評估設計",
+              "en": "The five-station evaluation"
+            }
+          },
+          {
+            "start": 135,
+            "title": {
+              "zh": "比較預測方法",
+              "en": "Comparing methods"
+            }
+          },
+          {
+            "start": 180,
+            "title": {
+              "zh": "改善後是否達標？",
+              "en": "Does the improvement meet the target?"
+            }
+          },
+          {
+            "start": 215,
+            "title": {
+              "zh": "區間寬度與覆蓋率",
+              "en": "Interval width and coverage"
+            }
+          },
+          {
+            "start": 240,
+            "title": {
+              "zh": "結論與限制",
+              "en": "Takeaways and limits"
+            }
           }
-        },
-        {
-          "start": 215,
-          "title": {
-            "zh": "區間寬度與覆蓋率",
-            "en": "Interval width and coverage"
-          }
-        },
-        {
-          "start": 240,
-          "title": {
-            "zh": "結論與限制",
-            "en": "Takeaways and limits"
-          }
-        }
-      ]
+        ]
+      }
+    },
+    {
+      "id": "assimilating-what-you-can-observe",
+      "kind": "research",
+      "episode": "08",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "同化你真正觀察得到的量",
+        "en": "Assimilating what you can observe"
+      },
+      "summary": {
+        "zh": "只知道兩塊面積加起來是 100，能否推斷左邊佔多少？移動分界，看看哪些變化逃過了觀測。",
+        "en": "Two areas add up to 100. How much is on the left? Move the boundary to see which changes the measurement cannot detect."
+      },
+      "topic": {
+        "zh": "資料同化",
+        "en": "Data assimilation"
+      },
+      "keywords": [
+        "同化你真正觀察得到的量",
+        "Data assimilation",
+        "Ensemble Kalman filter",
+        "Spatial epidemics",
+        "Observation operators",
+        "Reproducibility",
+        "資料同化",
+        "集合卡爾曼濾波",
+        "空間流行病模型",
+        "觀察算子",
+        "可重現研究"
+      ],
+      "seconds": 467.06666666666666,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/assimilating-what-you-can-observe/#research-film",
+        "en": "/research-blog/writing/assimilating-what-you-can-observe/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/08/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/08/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/08/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/08/en.html"
+      },
+      "articleDate": "2026-08-30",
+      "references": "/research-blog/films/ivory-kc-v3/08/sources.html"
+    },
+    {
+      "id": "when-the-fit-is-not-the-model",
+      "kind": "research",
+      "episode": "09",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "一條曲線，幾多個答案？",
+        "en": "One curve, how many answers?"
+      },
+      "summary": {
+        "zh": "十二個觀測點可以同時支持幾條曲線。把視線移到下一點，看看貼合數據的模型會如何分岔。",
+        "en": "Several curves can agree with twelve observations. Look one step ahead to find where their predictions begin to separate."
+      },
+      "topic": {
+        "zh": "模型辨識",
+        "en": "Model identification"
+      },
+      "keywords": [
+        "當擬合不等於模型本身",
+        "identifiability",
+        "inverse problems",
+        "parameter estimation",
+        "experimental design",
+        "dynamical systems",
+        "可識別性",
+        "反問題",
+        "參數估計",
+        "實驗設計",
+        "動力系統"
+      ],
+      "seconds": 460.05,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-the-fit-is-not-the-model/#research-film",
+        "en": "/research-blog/writing/when-the-fit-is-not-the-model/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/09/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/09/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/09/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/09/en.html"
+      },
+      "articleDate": "2026-07-16",
+      "references": "/research-blog/films/ivory-kc-v3/09/sources.html"
+    },
+    {
+      "id": "sequential-nonlinear-model-discrimination",
+      "kind": "research",
+      "episode": "10",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "點推先分得開？",
+        "en": "Six pushes to tell models apart"
+      },
+      "summary": {
+        "zh": "只有六次機會推動振盪器。選擇力度和節奏，找出哪一次推動最能分辨候選模型。",
+        "en": "You have six chances to drive an oscillator. Which push makes competing models give the most distinct predictions?"
+      },
+      "topic": {
+        "zh": "實驗設計",
+        "en": "Experimental design"
+      },
+      "keywords": [
+        "向振盪器提出最能分開模型的實驗",
+        "experimental design",
+        "Bayesian model selection",
+        "nonlinear oscillators",
+        "實驗設計",
+        "Bayesian 模型選擇",
+        "非線性振盪"
+      ],
+      "seconds": 479.9,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/sequential-nonlinear-model-discrimination/#research-film",
+        "en": "/research-blog/writing/sequential-nonlinear-model-discrimination/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/10/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/10/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/10/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/10/en.html"
+      },
+      "articleDate": "2026-07-19",
+      "references": "/research-blog/films/ivory-kc-v3/10/sources.html"
+    },
+    {
+      "id": "designing-for-the-missing-sensor",
+      "kind": "research",
+      "episode": "11",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "少咗一個讀數，漏水喺邊？",
+        "en": "A missing reading. Where is the leak?"
+      },
+      "summary": {
+        "zh": "兩段水管都可能漏水。逐一移除感測器讀數，看看哪些配置仍能把兩個位置分開。",
+        "en": "A leak could be in either of two zones. Remove one sensor reading at a time and see which layouts can still tell them apart."
+      },
+      "topic": {
+        "zh": "感測器配置",
+        "en": "Sensor placement"
+      },
+      "keywords": [
+        "為缺失的感測器設計漏水定位",
+        "water networks",
+        "sensor placement",
+        "reliability",
+        "uncertainty",
+        "供水網絡",
+        "感測器配置",
+        "可靠度",
+        "不確定性"
+      ],
+      "seconds": 467.25,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/designing-for-the-missing-sensor/#research-film",
+        "en": "/research-blog/writing/designing-for-the-missing-sensor/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/11/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/11/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/11/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/11/en.html"
+      },
+      "articleDate": "2026-07-13",
+      "references": "/research-blog/films/ivory-kc-v3/11/sources.html"
+    },
+    {
+      "id": "can-a-mesh-preserve-the-event",
+      "kind": "research",
+      "episode": "12",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "三張網格，邊張最準？",
+        "en": "Three meshes, one switch"
+      },
+      "summary": {
+        "zh": "只准把十二個網格單元切成兩半。比較三種切法，量度它們預測波形交替時刻的誤差。",
+        "en": "You can split twelve cells in half. Compare three ways of placing those cuts and measure the timing error when the waves trade places."
+      },
+      "topic": {
+        "zh": "數值分析",
+        "en": "Numerical analysis"
+      },
+      "keywords": [
+        "網格能保留事件嗎？",
+        "Numerical analysis",
+        "Finite elements",
+        "Reaction–diffusion",
+        "Event detection",
+        "Goal-oriented adaptivity",
+        "數值分析",
+        "有限元素",
+        "反應擴散",
+        "事件偵測"
+      ],
+      "seconds": 443.1666666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/can-a-mesh-preserve-the-event/#research-film",
+        "en": "/research-blog/writing/can-a-mesh-preserve-the-event/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/12/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/12/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/12/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/12/en.html"
+      },
+      "articleDate": "2026-08-30",
+      "references": "/research-blog/films/ivory-kc-v3/12/sources.html"
+    },
+    {
+      "id": "positive-conservative-time-stepping",
+      "kind": "research",
+      "episode": "13",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "點解會有負半杯水？",
+        "en": "How can half a cup go negative?"
+      },
+      "summary": {
+        "zh": "打開兩杯水之間的閥門，為甚麼左杯會算出負半杯？改變步長，同時追蹤水量、總和與誤差。",
+        "en": "Open the valve between two cups. How could the calculation leave half a cup below zero? Change the step size and track both the total and the error."
+      },
+      "topic": {
+        "zh": "數值分析",
+        "en": "Numerical analysis"
+      },
+      "keywords": [
+        "當數值方法創造出負物質",
+        "numerical analysis",
+        "positivity",
+        "conservation",
+        "數值分析",
+        "正值",
+        "守恆"
+      ],
+      "seconds": 442.26666666666665,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/positive-conservative-time-stepping/#research-film",
+        "en": "/research-blog/writing/positive-conservative-time-stepping/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/13/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/13/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/13/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/13/en.html"
+      },
+      "articleDate": "2026-07-25",
+      "references": "/research-blog/films/ivory-kc-v3/13/sources.html"
     },
     {
       "id": "macau-2025-26-senior",

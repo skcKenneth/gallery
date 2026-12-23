@@ -17,6 +17,13 @@ const pi=Math.PI, tau=2*pi, cos=Math.cos, sin=Math.sin
 const fixed=n=>+n.toFixed(2)
 const seq=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i))
 const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2,solar:6,
+ 'two-networks-one-spectrum-different-alarms':5,
+ 'assimilating-what-you-can-observe':0,
+ 'when-the-fit-is-not-the-model':1,
+ 'sequential-nonlinear-model-discrimination':3,
+ 'designing-for-the-missing-sensor':7,
+ 'can-a-mesh-preserve-the-event':2,
+ 'positive-conservative-time-stepping':4,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -75,6 +82,146 @@ async function poster(v,wide=false){
    line([[.39*cos(a),.39*sin(a)],[r*cos(a),r*sin(a)]],i%4?4:2,.74,2.7)
   }
   ring(0,0,.33,.33,4,.9,3);ring(0,0,.96,.96,2,.35)
+ }else if(id==='two-networks-one-spectrum-different-alarms'){
+  // The same six tanks. Five direct routes to one sink, then a single chain.
+  for(const d of [-1,1]){
+   const span=wide?1.105:1.35,hue=d<0?2:3,at=i=>[span*(i*.4-1),d*.21]
+   for(let i=0;i<5;i++){
+    const [x,y]=at(i),end=at(d<0?5:i+1)[0],lift=d<0 ? .55-.096*i : .34
+    for(let j=0;j<=11;j++){
+     const h=lift*(.41+.59*j/11)
+     line(seq(92,t=>[x+(end-x)*t,y+d*h*4*t*(1-t)]),hue,.35+j*.046,j===11?2.7:1.55)
+    }
+    const t=.58,p=[x+(end-x)*t,y+d*lift*4*t*(1-t)]
+    dot(...p,4,4)
+   }
+   for(let i=0;i<=5;i++){
+    const p=at(i)
+    ring(...p,.057,.057,hue,1,2.6);dot(...p,8,i===0||i===5?4:hue)
+   }
+   for(let j=1;j<5;j++)ring(...at(5),.065+j*.05,.065+j*.05,4,.54-j*.09,2)
+  }
+ }else if(id==='assimilating-what-you-can-observe'){
+  // Six strands enter in pairs. The pairwise sums hide the internal split.
+  for(let j=-1;j<=1;j++){
+   const base=.54*j,scale=wide ? .943 : 1
+   for(const d of [-1,1])for(let i=0;i<=14;i++){
+    const f=i/14
+    const P=t=>{
+     const k=1-t*t*(3-2*t)
+     return [(-1.38+2.36*t)*scale,base*(.94+.14*cos(t*tau))+
+       d*.184*k*cos(1.84*tau*t+f*Math.min(1,9*t)*.83)+.075*sin(pi*t)*sin(t*tau+.71*j)]
+    }
+    line(seq(132,P),d<0?2:3,.42+.38*f,i===14?2.5:1.6)
+    if(!i)dot(...P(0),7,d<0?2:3)
+   }
+   const y=1.08*base
+   line([[.98*scale,y],[1.38*scale,y]],4,.95,3)
+   for(let k=0;k<5;k++)ring(1.18*scale,y,.053+k*.043,.053+k*.043,4,.91-.17*k,2.1)
+   dot(1.18*scale,y,8)
+  }
+ }else if(id==='when-the-fit-is-not-the-model'){
+  // Twelve observations on the narrow interval. A logarithmic horizontal
+  // transform makes the common fit and the opening fan legible.
+  const X=s=>(wide?1.31:1.45)*(2*Math.log1p(22*s)/Math.log(45)-1),Y=y=>.704-1.04*y
+  const rows=seq(11,(t,i)=>{
+   const s=.02+.1*t
+   return [s,1.2*s/(s+.35)+.03*(.62*sin((i+1)*2.31)+.38*cos((i+2)*1.17))]
+  })
+  const family=[]
+  for(let r=0;r<30;r++)for(let c=0;c<30;c++){
+   const k=.05+.95*(29-r)/29,v=.55+1.25*c/29
+   const value=s=>v*s/(s+k)
+   const loss=rows.reduce((n,[s,y])=>n+(value(s)-y)**2,0)/rows.length
+   family.push({loss,value})
+  }
+  family.sort((a,b)=>a.loss-b.loss)
+  const bundle=family.filter(m=>m.loss<=family[0].loss+.00081).sort((a,b)=>a.value(2)-b.value(2))
+  bundle.forEach(({value},j)=>{
+   const rim=!j||j===bundle.length-1,c=2+Math.floor(2*j/bundle.length)
+   const P=t=>[X(2*t*t),Y(value(2*t*t))]
+   line(seq(138,P),c,rim?1:.32,rim?4:1.48)
+   if(rim){dot(...P(1),8,c);ring(...P(1),.065,.065,c,.8,2)}
+  })
+  for(const [s,y] of rows){dot(X(s),Y(y),9,0);dot(X(s),Y(y),5.9)}
+ }else if(id==='sequential-nonlinear-model-discrimination'){
+  // Three phase-plane motifs. Each bundle departs from a common ellipse.
+  for(let j=0;j<3;j++)for(let i=0;i<=17;i++){
+   const p=i/17,a=j*tau/3
+   const P=t=>{
+    const f=t*tau+.33*p,r=.51+.29*p*cos(2*f-a)+.09*p*sin(4*f+a)
+    return [1.49*r*cos(f),r*sin(f)]
+   }
+   line(seq(208,P),2+j,.25+.59*p,i===17?3:1.5)
+   if(i===17)for(const t of [.08,.58])dot(...P(t+j/6),7.8,2+j)
+  }
+ }else if(id==='designing-for-the-missing-sensor'){
+  // The six by six synthetic network, including the eight cross-links.
+  // Rings mark the seven sensors. The crossed sensor is number 30.
+  const P=i=>[(i%6-Math.floor(i/6))*(wide ? .242 : .284),(i%6+Math.floor(i/6)-5)*.157]
+  const sensors=[3,4,15,21,24,30,33]
+  for(let i=0;i<36;i++){
+   if(i%6<5)line([P(i),P(i+1)],2,.77,2.35)
+   if(i<30)line([P(i),P(i+6)],3,.82,2.35)
+  }
+  for(const i of [1,8,15,13,20,10,17,24])line([P(i),P(i+7)],4,.63,2.4)
+  for(let i=0;i<36;i++){
+   const [x,y]=P(i),h=sensors.includes(i)
+   dot(x,y,h?18:9,0);dot(x,y,h?9:5,h?4:2)
+   if(!h)continue
+   for(let j=0;j<4;j++)ring(x,y,.064+.033*j,.064+.033*j,4,.97-.23*j,j?1.7:2.7)
+   if(i===30){
+    dot(x,y,27,0)
+    for(const d of [-1,1])line([[x-.062,y-.062*d],[x+.062,y+.062*d]],4,1,5)
+   }
+  }
+ }else if(id==='can-a-mesh-preserve-the-event'){
+  // The event mesh has 24 pilot cells, with twelve selected midpoints.
+  const cuts=[0,1,2,3,4,6,7,8,9,10,11,15]
+  const P=(t,f)=>[(wide?2.38:2.8)*(t-.5)+.35*(f-.5),
+   .89*(f-.5)-.41*((1-f)*cos(6*pi*t)+f*cos(7*pi*t))]
+  for(let j=0;j<=31;j++){
+   const f=j/31
+   line(seq(180,t=>P(t,f)),j<16?2:3,.37+.42*Math.abs(2*f-1),j&&j<31?1.55:3.9)
+  }
+  for(let j=0;j<=24;j++)line([P(j/24,0),P(j/24,1)],2,.48,1.6)
+  for(const j of cuts){
+   const t=(j+.5)/24
+   line([P(t,0),P(t,1)],4,.78,2.2);dot(...P(t,0),5.5)
+  }
+ }else if(id==='positive-conservative-time-stepping'){
+  // A three-component conserved state lives in a simplex. Follow its
+  // inward rotation as one equal fraction moves round the cycle per step.
+  const V=[[0,-.83],[1.31,.7],[-1.31,.7]]
+  const P=m=>[0,1].map(k=>m.reduce((s,a,i)=>s+a*V[i][k],0))
+  line([...V,V[0]],4,.92,3)
+  for(let i=0;i<3;i++){
+   for(let j=1;j<12;j++){
+    const t=j/12
+    const side=d=>P([0,1,2].map(k=>k===i?t:k===(i+d)%3?1-t:0))
+    line([side(1),side(2)],2,.26,1.4)
+   }
+   let m=[0,1,2].map(k=>+(k===i))
+   const pts=[P(m)]
+   for(let k=0;k<32;k++){
+    m=m.map((x,j)=>.17*x+.83*m[(j+2)%3])
+    pts.push(P(m))
+   }
+   line(pts,i+2,.89,2.15)
+   for(let j=0;j<13;j++)dot(...pts[j],9-.46*j,i+2)
+  }
+  dot(0,.19,6)
+ }else if(v.kind==='research'){
+  // A deterministic family of projected torus knots for future research.
+  // Keep research-blog URLs out of the logarithm filename matcher below.
+  const n=3+2*(seed%3)
+  for(let j=0;j<=27;j++){
+   const d=j/27
+   line(seq(240,t=>{
+    const f=t*tau,r=.592+(.168+.123*d)*cos(n*f+1.17*d)
+    return [1.47*r*cos(2*f),r*sin(2*f)]
+   }),2+Math.floor(2.98*d),.29+.54*d,1.7)
+  }
  }else if(id==='macau-2025-26-senior'||/square-tile/.test(v.src)){
   for(let i=0;i<28;i++){const r=.85-.018*i;line(seq(4,t=>[r*1.34*cos(t*tau+.033*i),r*sin(t*tau+.033*i)]),2+i%3,.85,2)}
  }else if(id==='macau-2024-25-senior'||/chord/.test(v.src)){

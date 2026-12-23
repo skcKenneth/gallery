@@ -101,6 +101,10 @@ input,select{padding:.8rem .9rem;border:1px solid #9bac9f;border-radius:6px;min-
 .year-block .film-grid{margin-top:.8rem}
 body:not([data-mode="browse"]) .context{display:none}
 #player{scroll-margin-top:4px}
+#native:empty{display:none}
+#research-player{display:block;border:0;width:100%;height:clamp(390px,52vw,650px);background:#fbf6e9;border-radius:8px}
+#research-player.expanded{position:fixed;inset:0;z-index:1000;height:100dvh!important;border-radius:0}
+body:has(#research-player.expanded){overflow:hidden}
 .player-top{justify-content:space-between;color:var(--green);min-height:64px;font-size:.94rem;gap:1.6rem}
 #return{display:flex;align-items:center;min-height:44px;flex-shrink:0}
 #crumb{text-align:right;overflow-wrap:anywhere;color:var(--sub)}

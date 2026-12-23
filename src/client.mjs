@@ -1,4 +1,5 @@
 import {base, watch, art, duration, tag, sections, videos, byID, series, normal, keywords} from './gallery.mjs'
+import {mountFilm} from './research.mjs'
 
 const $=id=>document.getElementById(id)
 const zh=document.documentElement.lang.startsWith('zh'),lang=zh?'zh':'en',other=zh?'en':'zh'
@@ -12,6 +13,13 @@ const absolute=path=>new URL(path,location.origin).href
 const forms=$('filters'), index=videos.map(v=>({v,text:keywords(v)}))
 const cards=[...document.querySelectorAll('.film-grid .card')]
 let active=null,edition=false,waiting=null,copyTimer
+let research=null
+const focusMedia=()=>research?research.focus():movie.focus({preventScroll:true})
+function removeResearch(){
+ research?.close()
+ research=null
+ movie.parentElement.hidden=false
+}
 const entry=()=>history.state?.gallery||{}
 function push(data,url,replace=false){
  history[replace?'replaceState':'pushState']({...history.state,gallery:data},'',url)
@@ -108,16 +116,34 @@ function jump(time,autoplay=true){
 movie.addEventListener('loadedmetadata',()=>{
  if(waiting!==null){movie.currentTime=waiting;waiting=null}
 })
-movie.addEventListener('error',()=>{if(active&&movie.error)$('problem').hidden=false})
+movie.addEventListener('error',()=>{if(active&&!research&&movie.error)$('problem').hidden=false})
 movie.addEventListener('canplay',()=>{$('problem').hidden=true})
 $('retry').onclick=()=>{
  $('problem').hidden=true
+ if(research){
+  removeResearch()
+  configureMedia(active,false,true,0)
+  return
+ }
  const time=movie.currentTime||waiting||0
  movie.load();jump(time)
 }
 function configureMedia(v,alternate,play,time){
  const changed=active!==v||edition!==alternate
  active=v;edition=alternate
+ if(changed)removeResearch()
+ if(chosenSource().episode){
+  if(research)return
+  waiting=null
+  $('problem').hidden=true
+  movie.pause()
+  movie.removeAttribute('src')
+  movie.replaceChildren()
+  movie.load()
+  movie.parentElement.hidden=true
+  research=mountFilm($('native'),v,lang,{play,time,onError:()=>{$('problem').hidden=false}})
+  return
+ }
  const src=chosenSource().src
  if(changed||movie.getAttribute('src')!==src){
   movie.pause()
@@ -125,8 +151,8 @@ function configureMedia(v,alternate,play,time){
   $('problem').hidden=true
   movie.replaceChildren()
   movie.poster=art(v)
-  if(!edition&&v.tracks){
-   for(const [language,file] of Object.entries(v.tracks)){
+  if(chosenSource().tracks){
+   for(const [language,file] of Object.entries(chosenSource().tracks)){
     const track=document.createElement('track')
     track.kind='captions';track.label=language==='zh'?'繁體中文':'English'
     track.srclang=language==='zh'?'zh-Hant':'en';track.src=file
@@ -140,10 +166,11 @@ function configureMedia(v,alternate,play,time){
 }
 function renderChapters(){
  const root=$('chapters');root.replaceChildren()
- if(edition||!active.chapters?.length)return
+ const chapters=chosenSource().chapters
+ if(!chapters?.length)return
  root.append(node('h2',t('影片章節','Chapters')))
  const list=node('ol')
- for(const c of active.chapters){
+ for(const c of chapters){
   const li=node('li')
   const seek=control('',()=>{jump(c.start);player.scrollIntoView({block:'start'});movie.focus({preventScroll:true})})
   seek.dataset.start=c.start;seek.append(node('time',duration(c.start)),node('span',c.title[lang]))
@@ -170,25 +197,27 @@ function renderResources(v){
  }
  const isResearch=v.kind==='research'
  add(isResearch?t('閱讀原文','Read article'):v.question?t('返回原題','Original problem'):t('試卷與題解','Exam and solutions'),v.source[lang])
- add(t('相關論文','Related paper'),v.paper)
+ add(t('相關論文','Related paper'),media.paper)
+ add(t('參考文獻','References'),media.references)
  add(t('下載雙語字幕','Bilingual SRT'),media.srt,true)
- if(v.tracks)for(const [key,file] of Object.entries(v.tracks))add(key==='zh'?t('繁中字幕','Chinese VTT'):t('英文字幕','English VTT'),file,true)
- if(v.transcript){
-  const paired=typeof v.transcript==='string',file=paired?v.transcript:v.transcript[lang]||v.transcript.en
-  add(paired?t('雙語文字稿','Transcript'):t('英文文字稿','English script'),file)
+ if(media.tracks)for(const [key,file] of Object.entries(media.tracks))add(key==='zh'?t('繁中字幕','Chinese VTT'):t('英文字幕','English VTT'),file,true)
+ if(media.transcript){
+  const paired=typeof media.transcript==='string',file=paired?media.transcript:media.transcript[lang]||media.transcript.en
+  add(media.episode?t('完整文字稿','Transcript'):paired?t('雙語文字稿','Transcript'):t('英文文字稿','English script'),file)
  }
  if(v.kind==='clip'){
   const parent=series.find(s=>s.year===v.year)
   add(t('觀看合輯','Full film')+' · '+duration(v.start),watch(lang,parent)+'?t='+v.start)
  }
  if(v.alternate){
-  const btn=control(edition?t('切換至回顧版','Play recap edition'):t('切換至初版','Play original edition'),()=>{
+  const newer=v.episode?t('播放新版動畫','Play narrated edition'):t('切換至回顧版','Play recap edition')
+  const btn=control(edition?newer:t('切換至初版','Play original edition'),()=>{
    configureMedia(v,!edition,true,0)
    const url=new URL(location.href)
    url.searchParams.delete('t')
    if(edition)url.searchParams.set('edition','original');else url.searchParams.delete('edition')
    push({...entry(),edition},url,true);paint()
-   movie.focus({preventScroll:true})
+   focusMedia()
   })
   r.append(btn)
  }
@@ -220,12 +249,14 @@ function playlist(v){
 function paint(){
  const v=active,full=document.body.dataset.mode==='watch'
  const media=chosenSource()
- $('movie-title').textContent=v.title[lang]
+ const currentTitle=(media.title||v.title)[lang]
+ $('movie-title').textContent=currentTitle
  $('crumb').textContent=tag(v,lang)
- const sound=v.audio==='music'?t('配樂','Music'):t('無聲','Silent')
- const captions=v.tracks?t('繁中及英文字幕可選','Chinese and English captions'):media.srt?t('雙語字幕檔','Bilingual subtitles'):t('英文文字稿','English script')
- $('movie-info').textContent=[duration(media.seconds),sound,captions,v.alternate?(edition?t('初版','Original cut'):t('回顧版','Recap cut')):''].filter(Boolean).join('　·　')
- $('story').textContent=v.summary[lang]
+ const sound=media.episode?t('英語 AI 旁白及配樂','English AI narration and music'):(media.audio||v.audio)==='music'?t('配樂','Music'):t('無聲','Silent')
+ const captions=media.tracks?t('繁中及英文字幕可選','Chinese and English captions'):media.srt?t('雙語字幕檔','Bilingual subtitles'):t('英文文字稿','English script')
+ const cut=media.episode?t('互動實驗','Interactive experiment'):v.alternate?(edition?t('初版','Original cut'):t('回顧版','Recap cut')):''
+ $('movie-info').textContent=[media.episode?'№ '+media.episode:'',duration(media.seconds),sound,captions,cut].filter(Boolean).join('　·　')
+ $('story').textContent=(media.summary||v.summary)[lang]
  $('fallback').href=v.source[lang]
  $('expand').hidden=full
  $('expand').href=linkFor()
@@ -234,7 +265,7 @@ function paint(){
  if(direct)$('return').href=base(lang)+(v.kind==='research'?'research':v.teaching?'teaching':'competitions')+'/'
  $('copy').hidden=false;$('copied').textContent=''
  renderResources(v);renderChapters();playlist(v);languageLink()
- document.title=full?v.title[lang]+' · ManimGX Gallery · Kenneth Cheng':initialTitle
+ document.title=full?currentTitle+' · ManimGX Gallery · Kenneth Cheng':initialTitle
  document.querySelector('link[rel=canonical]').href=full?watch(lang,v):initialPath
 }
 function show(v,{full=false,play=true,alt=false,start=0,scroll=true}={}){
@@ -245,10 +276,11 @@ function show(v,{full=false,play=true,alt=false,start=0,scroll=true}={}){
  paint()
  if(scroll){
   player.scrollIntoView({block:'start'})
-  movie.focus({preventScroll:true})
+  focusMedia()
  }
 }
 function closePlayer(){
+ removeResearch()
  player.hidden=true;movie.pause();movie.removeAttribute('src');movie.replaceChildren();movie.load()
  active=null;waiting=null
  document.body.dataset.mode='browse'
@@ -309,7 +341,7 @@ function restore(){
   const v=byID.get(section.split('/')[1])
   const start=queryStart()
   show(v,{full:true,play:start>0,start,alt:new URLSearchParams(location.search).get('edition')==='original',scroll:false})
-  if(start>0&&movie.paused)movie.preload='metadata'
+  if(!research&&start>0&&movie.paused)movie.preload='metadata'
   return
  }
  const state=entry(),v=byID.get(state.id)

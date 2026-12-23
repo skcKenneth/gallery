@@ -4,6 +4,7 @@ import {videos,featured,byID,series} from '../src/gallery.mjs'
 assert.equal(byID.size,videos.length,'Duplicate film ID')
 assert.ok(byID.has(featured),'Unknown featured film')
 const sources=new Set()
+const episodes=new Set()
 const asset=(url,ext)=>{
  assert.ok(/^\/(?:math-olympiad|research-blog|gallery)\/media\/[\w./-]+$/.test(url)&&!url.includes('..')&&url.endsWith(ext),String(url))
  if(url.startsWith('/gallery/'))assert.ok(existsSync('public/'+url.slice(9)),url)
@@ -14,7 +15,27 @@ for(const v of videos){
  for(const field of [v.title,v.summary,v.topic,v.source])for(const lang of ['zh','en'])assert.ok(field?.[lang]?.trim(),v.id)
  for(const lang of ['zh','en'])assert.match(v.source[lang],/^\/(research-blog|math-olympiad)\//)
  if(v.paper)assert.match(v.paper,/^https:\/\//)
+ if(v.episode){
+  assert.equal(v.kind,'research')
+  assert.equal(v.edition,'ivory-kc-v3')
+  assert.match(v.episode,/^\d\d$/)
+  assert.ok(!episodes.has(v.episode),v.id)
+  episodes.add(v.episode)
+  assert.equal(v.audio,'narrated')
+  assert.equal(v.src,undefined)
+  const path='/research-blog/films/ivory-kc-v3/'+v.episode+'/'
+  for(const [lang,file] of [['zh','zh-Hant'],['en','en']]){
+   assert.equal(v.tracks[lang],path+file+'.vtt')
+   assert.equal(v.transcript[lang],path+file+'.html')
+   assert.ok(v.source[lang].endsWith('/#research-film'))
+  }
+  if(v.references)assert.equal(v.references,path+'sources.html')
+  if(v.alternate)assert.equal(v.alternate.id,v.id)
+  assert.ok(Number.isFinite(v.seconds)&&v.seconds>1)
+  sources.add(path)
+ }
  for(const version of [v,v.alternate].filter(Boolean)){
+  if(version===v&&v.episode)continue
   asset(version.src,'.mp4')
   assert.ok(!sources.has(version.src),version.src);sources.add(version.src)
   assert.ok(Number.isFinite(version.seconds)&&version.seconds>1,v.id)
@@ -22,8 +43,9 @@ for(const v of videos){
   if(version.tracks)for(const lang of ['zh','en'])asset(version.tracks[lang],'.vtt')
  }
  let previous=-1
- for(const c of v.chapters||[]){
-  assert.ok(c.start>previous&&c.start<v.seconds&&c.title.zh&&c.title.en,v.id)
+ const chapterSource=v.episode?v.alternate:v
+ for(const c of chapterSource?.chapters||[]){
+  assert.ok(c.start>previous&&c.start<chapterSource.seconds&&c.title.zh&&c.title.en,v.id)
   if(c.id)assert.ok(byID.get(c.id)?.year===v.year&&byID.get(c.id).start===c.start,c.id)
   previous=c.start
  }

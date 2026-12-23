@@ -81,9 +81,10 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
    </div>
    <div class="watch-layout">
     <div class="screen">
-     <div class="video-surface">
+     <div id="native"></div>
+     <div class="video-surface" hidden={!!chosen?.episode}>
       <video id="movie" controls playsinline preload="none" aria-labelledby="movie-title" poster={chosen?art(chosen):undefined} src={chosen?.src}>
-       {chosen?.tracks&&Object.entries(chosen.tracks).map(([key,url])=><track kind="captions" srclang={key==='zh'?'zh-Hant':'en'} label={key==='zh'?'繁體中文':'English'} src={String(url)}/>)}
+       {!chosen?.episode&&chosen?.tracks&&Object.entries(chosen.tracks).map(([key,url])=><track kind="captions" srclang={key==='zh'?'zh-Hant':'en'} label={key==='zh'?'繁體中文':'English'} src={String(url)}/>)}
       </video>
      </div>
      <div id="problem" hidden role="alert">{t('暫時未能播放影片。','Playback is unavailable.')} <button id="retry">{t('重試','Try again')}</button> <a id="fallback" href={chosen?.source[lang]}>{t('前往來源頁','Open source page')}</a></div>
