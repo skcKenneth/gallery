@@ -26,6 +26,10 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  'positive-conservative-time-stepping':4,
  'one-integrator-across-the-fast-slow-boundary':0,
  'when-effective-diffusivity-stops-being-effective':3,
+ 'when-polynomial-chaos-crosses-a-fold':4,
+ 'do-more-test-time-steps-make-better-forecasts':2,
+ 'how-many-equilibria-did-the-optimizer-miss':5,
+ 'from-simulation-to-certificate':1,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -265,6 +269,99 @@ async function poster(v,wide=false){
    line(seq(148,t=>profile(t,d)),edge?4:2,edge?1:.7,edge?3.5:1.7)
    if(!(i%4))for(const t of [0,1])dot(...P(t,d),4,4)
   }
+ }else if(id==='when-polynomial-chaos-crosses-a-fold'){
+  // Odd-degree partial sums of the archived Legendre expansion.
+  // Only the last curve goes through all sixteen Gauss samples.
+  const a=[.5240021685,.6251718181,-.0144373173,-.3523282688,.0079090512,.2815518445,
+   -.0052377041,-.2485074893,.0036674405,.2317711446,-.0025567292,-.2248176259,
+   .0016566082,.2252467339,-.0008356997,-.2324473280]
+  const nodes=[.095012509838,.281603550779,.458016777657,.617876244403,.755404408355,.865631202388,.944575023073,.989400934992]
+  const point=(x,n)=>{
+   let u=1,v=x,y=a[0]+a[1]*x
+   for(let k=2;k<=n;k++){
+    const z=((2*k-1)*x*v-(k-1)*u)/k
+    y+=a[k]*z;u=v;v=z
+   }
+   return [(wide?1.14:1.32)*x+.022*(8-n),1.11*(.525-y)+.023*(n-8)]
+  }
+  for(let j=-24;j<=24;j++)line(seq(7,(_,i)=>point(j/24,2*i+1)),2,.32,1.3)
+  for(let n=1;n<=15;n+=2)line(seq(360,t=>point(2*t-1,n)),n===15?4:2,.45+.035*n,n===15?4:2)
+  for(const x of nodes)for(const sign of [-1,1]){
+   const p=point(sign*x,15),r=x>.90?4.6:6
+   dot(...p,r+2.5,0);dot(...p,r,3)
+   if(x===nodes[0])ring(...p,.068,.068,3,.98,2.7)
+  }
+ }else if(id==='do-more-test-time-steps-make-better-forecasts'){
+  // The two phase markers turn at 20 and 84 cycles per unit time.
+  // Their helices meet at every 1/64 sample, one extra turn apart.
+  const X=u=>(wide?2.23:2.64)*(u-.5)
+  const phase=(u,c,r=1)=>[X(u)+.19*r*cos(tau*c*u/16),-.74*r*sin(tau*c*u/16)]
+  for(let j=0;j<=4;j++)ring(X(j/4),0,.19,.74,4,.44,1.8)
+  for(const c of [84,20]){
+   const color=c===20?2:3
+   for(let j=0;j<=11;j++)line(seq(384,t=>phase(t,c,.76+.24*j/11)),color,.29+.06*j,j===11?3.8:1.5)
+  }
+  for(let j=0;j<=4;j++){
+   const p=phase(j/4,20)
+   line([[X(j/4),0],p],4,.78,2)
+   dot(...p,13,0);dot(...p,8);ring(...p,.066,.066,4,.98,2.8)
+  }
+ }else if(id==='how-many-equilibria-did-the-optimizer-miss'){
+  // Zero phase, N=80. Four minima, four saddles and the stationary
+  // origin on the quartic energy map of the two-mode strip.
+  const k=pi*pi,a=(k*k+480-80*k)/2,d=(.94*16*k*k+480-320*k*1.09)/2
+  const u=.375*(4+k*k),v=.375*(4+16*k*k),w=.75*(4+4*k*k)
+  const P=(x,y)=>[(wide ? .53 : .61)*x,.526*y]
+  const A=w*w-u*v,B=d*w-a*v
+  // Below the saddle the deep wells form separate closed contours.
+  for(let j=0;j<13;j++){
+   const E=-236+13*j,R=Math.sqrt((-B-Math.sqrt(B*B-A*(d*d+4*v*E)))/A)
+   for(const sign of [-1,1])line(seq(192,t=>{
+    const x=R*cos(tau*t),z=x*x,b=d+w*z
+    const root=Math.sqrt(Math.max(0,b*b-v*(u*z*z+2*a*z-4*E)))
+    return P(x,sign*Math.sqrt((-b+Math.sign(sin(tau*t))*root)/v))
+   }),3,.86-.027*j,1.9)
+  }
+  for(let j=0;j<13;j++)for(const side of [-1,1])line(seq(256,t=>{
+   const x=cos(tau*t),y=sin(tau*t),h=a*x*x+d*y*y,g=u*x**4+2*w*x*x*y*y+v*y**4
+   const r=Math.sqrt((-h+side*Math.sqrt(h*h+4*g*(-72+5.9*j)))/g)
+   return P(r*x,r*y)
+  }),2,.49+.018*j,1.7)
+  const cross=([x,y],z)=>{
+   dot(x,y,12,0)
+   for(const t of [z,z+pi/2])line([-1,1].map(s=>[x+.031*s*cos(t),y+.031*s*sin(t)]),4,1,3.6)
+  }
+  for(const s of [-1,1]){
+   for(const p of [P(s*Math.sqrt(-a/u),0),P(0,s*Math.sqrt(-d/v))]){
+    dot(...p,12,0);dot(...p,7);ring(...p,.058,.058,4,.94,2.4)
+   }
+   for(const t of [-1,1])cross(P(s*Math.sqrt((a*v-w*d)/A),t*Math.sqrt((u*d-w*a)/A)),pi/4)
+  }
+  cross([0,0],0)
+ }else if(id==='from-simulation-to-certificate'){
+  // The shared full P at stress one. At time t the ellipse has energy
+  // V(0) exp(-2 alpha t). Follow the two endpoint matrix exponentials.
+  const p=.43213333333333337,q=.39332592672538413,r=.5678666666666666,rate=.26765852035607457
+  const x0=.72,y0=.98,R=Math.sqrt(p*x0*x0+2*q*x0*y0+r*y0*y0)
+  const P=(t,x,y)=>[(wide ? .88 : 1)*(-.73+.344*t+.24*x),-.025*t-.315*y]
+  const shell=(t,h)=>{
+   const s=R*Math.exp(-rate*t),y=s*sin(h)/Math.sqrt(r-q*q/p)
+   return P(t,s*cos(h)/Math.sqrt(p)-q*y/p,y)
+  }
+  for(let j=0;j<18;j++)line(seq(96,t=>shell(6*t,j*tau/18)),3,.43,1.4)
+  for(let j=0;j<=24;j++)line(seq(136,t=>shell(j/4,t*tau)),3,j%6 ? .52 : .95,j%6?1.7:3.3)
+  const ends=[[-.8475623018,2.6493424810,.5643881501,-2.8522367453],[-2.3332940367,.0228349675,2.2068349885,-.9298425301]]
+  ends.forEach(([a,b,c,d],j)=>{
+   const m=(a+d)/2,k=Math.sqrt((a-d)**2/4+b*c),u=m-k,v=m+k
+   const path=t=>{
+    const e=Math.exp(u*t),f=(Math.exp(v*t)-e)/(v-u)
+    return P(t,e*x0+f*((a-u)*x0+b*y0),e*y0+f*(c*x0+(d-u)*y0))
+   }
+   line(seq(190,t=>path(6*t)),j?4:2,1,4.4)
+   for(let i=1;i<=11;i++)dot(...path(i/2),5.6,j?4:2)
+  })
+  const start=P(0,x0,y0)
+  dot(...start,13,0);dot(...start,8);ring(...start,.073,.073,4,1,2.4)
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.

@@ -1292,6 +1292,52 @@
       "references": "/research-blog/films/ivory-kc-v3/15/sources.html"
     },
     {
+      "id": "when-polynomial-chaos-crosses-a-fold",
+      "kind": "research",
+      "episode": "16",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "十六個點之間的懸崖",
+        "en": "The cliff between 16 points"
+      },
+      "summary": {
+        "zh": "多項式曲線緊貼十六個取樣點，卻把突跳畫成斜坡。在折疊點兩旁分開擬合，會怎樣改變達到門檻的機率估計？",
+        "en": "A polynomial fits sixteen points but turns a jump into a ramp. How does splitting the fit at the fold change the estimated chance of reaching the threshold?"
+      },
+      "topic": {
+        "zh": "不確定性傳播",
+        "en": "Uncertainty propagation"
+      },
+      "keywords": [
+        "當多項式混沌跨過折疊點",
+        "Uncertainty quantification",
+        "Polynomial chaos",
+        "Bifurcations",
+        "CSTR",
+        "Reproducibility",
+        "不確定性量化",
+        "多項式混沌",
+        "分岔",
+        "可重現研究"
+      ],
+      "seconds": 498.53333333333336,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-polynomial-chaos-crosses-a-fold/#research-film",
+        "en": "/research-blog/writing/when-polynomial-chaos-crosses-a-fold/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/16/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/16/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/16/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/16/en.html"
+      },
+      "articleDate": "2026-08-29",
+      "references": "/research-blog/films/ivory-kc-v3/16/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
