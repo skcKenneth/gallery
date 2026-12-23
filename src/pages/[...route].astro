@@ -57,7 +57,7 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
   <div class="wrap bar">
    <a class="brand" href={home} aria-label={t('Kenneth Cheng 數學動畫館首頁','Kenneth Cheng gallery home')}>
     <img src="/gallery/images/kc-fold.svg" alt="" width="40" height="40"/>
-    <span>Kenneth Cheng</span>
+    <span>ManimGX Gallery<small>Kenneth Cheng</small></span>
    </a>
    <nav id="nav" aria-label={t('主選單','Main navigation')}>
     <a href={zh?'/zh/':'/'}>{t('主站','Main site')}</a>
@@ -70,7 +70,7 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
    </div>
   </div>
  </header>
- <main class="wrap" id="main">
+ <main class="wrap" id="main" tabindex="-1">
   <div class="context"><a href={home} class="wordmark" lang="en">ManimGX <i>Gallery</i></a><span class="context-line"></span>
    <a href={home+'search/'} class="all">{t('全部影片','All films')} <span aria-hidden="true">↗</span></a>
   </div>
@@ -93,7 +93,11 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
      <div class="resources" id="resources">
       {chosen&&<a href={chosen.source[lang]}>{t('來源頁','Source page')}</a>}
      </div>
-     <div class="share-zone"><button id="copy" hidden>{t('複製影片連結','Copy film link')}</button><span id="copied" role="status"></span></div>
+     <div class="share-zone">
+      <button id="copy" hidden>{t('複製影片連結','Copy film link')}</button>
+      <button id="copy-time" hidden>{t('由目前時間分享','Share from current time')}</button>
+      <span id="copied" role="status"></span>
+     </div>
      <div id="chapters"></div>
     </div>
     <aside id="playlist" aria-label={t('播放清單','Playlist')} hidden>
@@ -104,7 +108,7 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
   {!chosen&&<div id="catalogue">
    {landing?<div class="front">
     <a id="feature" href={watch(lang,feature)} data-play={featured}>
-     <img src={cardImage} fetchpriority="high" width="1760" height="632" alt=""/>
+     <img src={cardImage} srcset={cardImage.replace('.webp','-sm.webp')+' 800w, '+cardImage+' 1760w'} sizes="(max-width: 700px) 760px, (max-width: 990px) 900px, 1160px" fetchpriority="high" width="1760" height="632" alt=""/>
      <div class="hero-copy">
       <span class="eyebrow">{t('精選研究動畫','Featured research film')}</span>
       <h1>{feature.title[lang]}</h1>
@@ -139,7 +143,9 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
       {path!=='research'&&<label>{t('學年','Year')}<select name="year"><option value="">{t('全部學年','All years')}</option>{series.map(v=><option value={v.year}>{v.year.replace('-','/')}</option>)}</select></label>}
       <button type="reset">{t('清除條件','Reset filters')}</button>
      </form>
-     <p id="results" role="status"></p>
+     <div class="search-actions"><p id="results" role="status"></p>
+      <a id="all-sites" href={zh?'/zh/search/':'/search/'}>{t('搜尋所有分站','Search all sites')} →</a>
+     </div>
      <div class="film-grid">{films.map((v,i)=><Card v={v} lang={lang} eager={i<3}/>)}</div>
     </>}
    </div>}
