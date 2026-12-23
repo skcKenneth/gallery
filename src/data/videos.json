@@ -1338,6 +1338,48 @@
       "references": "/research-blog/films/ivory-kc-v3/16/sources.html"
     },
     {
+      "id": "do-more-test-time-steps-make-better-forecasts",
+      "kind": "research",
+      "episode": "17",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "多算幾步，會估得更準嗎？",
+        "en": "Do extra steps help?"
+      },
+      "summary": {
+        "zh": "用同一段波形更新模型八次，再加至一百二十八次。為甚麼模型愈貼近觀測，預測反而可能愈差？",
+        "en": "Compare eight model updates with 128 on the same stretch of a wave. How can a closer fit lead to a worse forecast?"
+      },
+      "topic": {
+        "zh": "預測誤差",
+        "en": "Forecast error"
+      },
+      "keywords": [
+        "多算幾步，就會預測得更準嗎？",
+        "Test-time forecasting",
+        "Dynamic mode decomposition",
+        "Linear attention",
+        "Fourier models",
+        "Inverse problems"
+      ],
+      "seconds": 546.9,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/do-more-test-time-steps-make-better-forecasts/#research-film",
+        "en": "/research-blog/writing/do-more-test-time-steps-make-better-forecasts/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/17/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/17/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/17/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/17/en.html"
+      },
+      "articleDate": "2026-10-16",
+      "references": "/research-blog/films/ivory-kc-v3/17/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
