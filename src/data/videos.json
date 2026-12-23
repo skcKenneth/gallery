@@ -1558,6 +1558,94 @@
       "references": "/research-blog/films/ivory-kc-v3/21/sources.html"
     },
     {
+      "id": "intervention-calibrated-neural-odes",
+      "kind": "research",
+      "episode": "22",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "六個預測，一致就準嗎？",
+        "en": "When six forecasts agree"
+      },
+      "summary": {
+        "zh": "六個預測值靠得很近，卻全都偏向同一邊。保留原來的預測，把區間擴闊，能多涵蓋多少個真值？",
+        "en": "Six forecasts cluster together and all miss on the same side. Keep the forecasts fixed and see how many more true values a wider interval covers."
+      },
+      "topic": {
+        "zh": "預測與不確定性",
+        "en": "Forecast uncertainty"
+      },
+      "keywords": [
+        "Neural ODE 可以符合物理，卻仍然沒有校準",
+        "neural ODE",
+        "interventions",
+        "uncertainty calibration",
+        "Neural ODE",
+        "介入",
+        "不確定性校準"
+      ],
+      "seconds": 519.2666666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/intervention-calibrated-neural-odes/#research-film",
+        "en": "/research-blog/writing/intervention-calibrated-neural-odes/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/22/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/22/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/22/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/22/en.html"
+      },
+      "articleDate": "2026-07-22",
+      "references": "/research-blog/films/ivory-kc-v3/22/sources.html"
+    },
+    {
+      "id": "when-a-reduced-ventilation-model-leaves-its-training-regime",
+      "kind": "research",
+      "episode": "23",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "通風改變之前",
+        "en": "Before the flow changes"
+      },
+      "summary": {
+        "zh": "用六個數字描述 864 格的濃度分佈。先保持氣流不變，看看兩區的平均濃度各有多少秒達到或超過門檻。",
+        "en": "Can six numbers stand in for 864 concentrations? Before the airflow changes, check how long each zone’s average stays at or above the threshold."
+      },
+      "topic": {
+        "zh": "模型降階",
+        "en": "Model reduction"
+      },
+      "keywords": [
+        "當降階通風模型離開訓練範圍",
+        "Reduced-order modeling",
+        "POD",
+        "DEIM",
+        "Passive-scalar transport",
+        "Reliability",
+        "降階模型",
+        "被動標量傳輸",
+        "數值可靠性"
+      ],
+      "seconds": 452.45,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-a-reduced-ventilation-model-leaves-its-training-regime/#research-film",
+        "en": "/research-blog/writing/when-a-reduced-ventilation-model-leaves-its-training-regime/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/23/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/23/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/23/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/23/en.html"
+      },
+      "articleDate": "2026-08-30",
+      "references": "/research-blog/films/ivory-kc-v3/23/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
