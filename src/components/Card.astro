@@ -1,5 +1,5 @@
 ---
-import {art,duration,watch,shortTitle,tag} from '../gallery.mjs'
+import {art,filmDuration,watch,shortTitle,tag} from '../gallery.mjs'
 const {v,lang,eager=false}=Astro.props
 const zh=lang==='zh',title=shortTitle(v,lang)
 ---
@@ -8,7 +8,7 @@ const zh=lang==='zh',title=shortTitle(v,lang)
   <div class="thumbnail">
    <img src={art(v)} srcset={art(v).replace('.webp','-sm.webp')+' 432w, '+art(v)+' 960w'} sizes="(max-width: 560px) 90vw, (max-width: 880px) 44vw, (max-width: 1250px) 29vw, 370px" width="960" height="492" alt="" loading={eager?'eager':'lazy'}/>
    <span class="play-symbol" aria-hidden="true"></span>
-   <time datetime={'PT'+v.seconds+'S'}>{duration(v.seconds)}</time>
+   <time datetime={'PT'+v.seconds+'S'}>{filmDuration(v)}</time>
   </div>
   <h3>{title}</h3>
  </a>

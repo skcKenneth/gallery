@@ -24,6 +24,8 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  'designing-for-the-missing-sensor':7,
  'can-a-mesh-preserve-the-event':2,
  'positive-conservative-time-stepping':4,
+ 'one-integrator-across-the-fast-slow-boundary':0,
+ 'when-effective-diffusivity-stops-being-effective':3,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -211,6 +213,58 @@ async function poster(v,wide=false){
    for(let j=0;j<13;j++)dot(...pts[j],9-.46*j,i+2)
   }
   dot(0,.19,6)
+ }else if(id==='one-integrator-across-the-fast-slow-boundary'){
+  // Stack the mass triangles along time. Each path uses the AP step
+  // with h = .025 and barycentric weights (s, epsilon*c, p).
+  const scale=wide ? .89 : 1
+  const P=(t,s,c,p)=>[scale*(1.9*(t-.5)+.15*s-.56*c+.47*p),.16*(t-.5)-.75*s+.30*c+.65*p]
+  const corner=(i,t)=>P(t,+(i===0),+(i===1),+(i===2))
+  for(let i=0;i<3;i++)line([corner(i,0),corner(i,1)],3,.59,1.8)
+  for(let j=0;j<=20;j++){
+   const rim=j===0||j===20
+   line([0,1,2,0].map(i=>corner(i,j/20)),3,rim ? .87 : .19,rim?3:1.4)
+  }
+  const h=.025
+  for(let j=0;j<=30;j++){
+   const e=.01+.99*j/30
+   let s=1,c=0,p=0
+   const path=[P(0,s,c,p)]
+   for(let i=1;i<=160;i++){
+    const z=(e*c*(1+h)+h*s)/(e+h*(s+1+e)+.6*h*h)
+    s+=e*c-(e+.6*h)*z;c=z;p+=.6*h*c
+    path.push(P(i/160,s,e*c,p))
+   }
+   const edge=!j||j===30,hue=j<16?2:4
+   line(path,hue,edge?1:.44,edge?3.7:1.5)
+   if(edge)for(let i=16;i<=160;i+=16)dot(...path[i],i===160?8:5,hue)
+  }
+  for(const i of [0,1,2])for(const t of [0,1])dot(...corner(i,t),6,3)
+  ring(...corner(0,0),.063,.063,4,1,2.7);dot(...corner(0,0),8)
+ }else if(id==='when-effective-diffusivity-stops-being-effective'){
+  // Four slow–fast–slow periods below the harmonic comparator.
+  // Its odd sine modes vanish at both absorbing faces.
+  const P=(t,d,y=0)=>[(wide?2.24:2.66)*(t-.5)+.46*(d-.5),.53-.31*d-y]
+  for(let j=0;j<16;j++){
+   const a=j/16,b=(j+1)/16,c=j%4===0||j%4===3?3:4
+   for(let k=0;k<6;k++){
+    const t=a+(b-a)*k/6
+    line([P(t,0,-.22),P(t,0),P(t,1)],c,.48,2)
+   }
+   line([P(a,0),P(a,0,-.22),P(b,0,-.22),P(b,0),P(a,0),P(a,1)],c,.97,2.7)
+  }
+  line([P(1,0,-.22),P(1,1,-.22),P(1,1),P(1,0)],3,.94,2.6)
+  const profile=(t,d)=>{
+   const time=.002+.22*(1-d)**2
+   let y=0
+   for(let n=1;n<=21;n+=2)y+=4*sin(n*pi*t)*Math.exp(-n*n*pi*pi*time)/(pi*n)
+   return P(t,d,.99*y)
+  }
+  for(let i=1;i<16;i++)line(seq(52,d=>profile(i/16,d)),2,.49,1.4)
+  for(let i=32;i>=0;i--){
+   const d=i/32,edge=i===32||i===0
+   line(seq(148,t=>profile(t,d)),edge?4:2,edge?1:.7,edge?3.5:1.7)
+   if(!(i%4))for(const t of [0,1])dot(...P(t,d),4,4)
+  }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.

@@ -1,6 +1,6 @@
 ---
 import Card from '../components/Card.astro'
-import {base,watch,sections,videos,featured,byID,series,art,duration} from '../gallery.mjs'
+import {base,watch,sections,videos,featured,byID,series,art,filmDuration} from '../gallery.mjs'
 import '../styles/gallery.css'
 export function getStaticPaths(){
  return ['en','zh'].flatMap(lang=>['',...Object.keys(sections),'search',...videos.map(v=>'watch/'+v.id)].map(path=>({
@@ -89,7 +89,7 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
      </div>
      <div id="problem" hidden role="alert">{t('暫時未能播放影片。','Playback is unavailable.')} <button id="retry">{t('重試','Try again')}</button> <a id="fallback" href={chosen?.source[lang]}>{t('前往來源頁','Open source page')}</a></div>
      <div class="film-title"><h1 id="movie-title" tabindex="-1">{chosen?.title[lang]}</h1><a id="expand" hidden href={chosen?watch(lang,chosen):home}>{t('影片專頁','Film page')} <span aria-hidden="true">→</span></a></div>
-     <p class="byline" id="movie-info">{chosen?duration(chosen.seconds):''}</p>
+     <p class="byline" id="movie-info">{chosen?filmDuration(chosen):''}</p>
      <p id="story">{chosen?.summary[lang]}</p>
      <div class="resources" id="resources">
       {chosen&&<a href={chosen.source[lang]}>{t('來源頁','Source page')}</a>}
@@ -114,7 +114,7 @@ const primary=chosen?.kind==='research'?'research':chosen?.kind==='clip'&&chosen
       <span class="eyebrow">{t('精選研究動畫','Featured research film')}</span>
       <h1>{feature.title[lang]}</h1>
       <p>{featured==='window-bias'?t('模擬愈精細，平均值為甚麼反而偏離真值？','Why can a finer simulation give a worse average?'):feature.summary[lang]}</p>
-      <div class="cue"><span class="play-symbol" aria-hidden="true"></span>{t('播放','Play')}<span>{duration(feature.seconds)}</span><span>{feature.tracks?t('繁中及英文字幕','中文 · EN'):feature.topic[lang]}</span></div>
+      <div class="cue"><span class="play-symbol" aria-hidden="true"></span>{t('播放','Play')}<span>{filmDuration(feature)}</span><span>{feature.tracks?t('繁中及英文字幕','中文 · EN'):feature.topic[lang]}</span></div>
      </div>
     </a>
     <div class="shelves">

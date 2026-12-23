@@ -1199,6 +1199,99 @@
       "references": "/research-blog/films/ivory-kc-v3/13/sources.html"
     },
     {
+      "id": "one-integrator-across-the-fast-slow-boundary",
+      "kind": "research",
+      "episode": "14",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "守恆，點解仲會輸？",
+        "en": "Conservation without an accuracy win"
+      },
+      "summary": {
+        "zh": "兩個點都留在守恆三角形內，哪一個更接近參考解？追蹤快慢尺度上累積的最大誤差。",
+        "en": "Both dots stay inside the conservation triangle. Which one tracks the reference more closely as the time scales change?"
+      },
+      "topic": {
+        "zh": "數值分析",
+        "en": "Numerical analysis"
+      },
+      "keywords": [
+        "同一個積分器跨越快慢尺度邊界",
+        "Enzyme kinetics",
+        "Singular perturbations",
+        "Numerical analysis",
+        "Reproducibility",
+        "Null results",
+        "酵素動力學",
+        "奇異攝動",
+        "數值分析",
+        "可重現研究"
+      ],
+      "seconds": 473.03333333333336,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/one-integrator-across-the-fast-slow-boundary/#research-film",
+        "en": "/research-blog/writing/one-integrator-across-the-fast-slow-boundary/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/14/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/14/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/14/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/14/en.html"
+      },
+      "articleDate": "2026-08-30",
+      "references": "/research-blog/films/ivory-kc-v3/14/sources.html"
+    },
+    {
+      "id": "when-effective-diffusivity-stops-being-effective",
+      "kind": "research",
+      "episode": "15",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "一個平均數，兩個時鐘",
+        "en": "One average, two clocks"
+      },
+      "summary": {
+        "zh": "兩塊材料的長度、比例相同，快慢層的排列卻不同。哪一塊會先釋放九成？",
+        "en": "Two slabs contain equal shares of fast and slow material in different arrangements. Which one reaches ninety percent release first?"
+      },
+      "topic": {
+        "zh": "擴散模型",
+        "en": "Diffusion models"
+      },
+      "keywords": [
+        "當有效擴散係數不再足夠有效",
+        "Homogenization",
+        "Diffusion",
+        "Drug release",
+        "Multiscale modeling",
+        "Reproducibility",
+        "均質化",
+        "擴散",
+        "藥物釋放",
+        "多尺度建模",
+        "可重現研究"
+      ],
+      "seconds": 446.18333333333334,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-effective-diffusivity-stops-being-effective/#research-film",
+        "en": "/research-blog/writing/when-effective-diffusivity-stops-being-effective/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/15/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/15/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/15/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/15/en.html"
+      },
+      "articleDate": "2026-08-29",
+      "references": "/research-blog/films/ivory-kc-v3/15/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {

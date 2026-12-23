@@ -1,4 +1,4 @@
-import {base, watch, art, duration, tag, sections, videos, byID, series, normal, keywords} from './gallery.mjs'
+import {base, watch, art, duration, filmDuration, tag, sections, videos, byID, series, normal, keywords} from './gallery.mjs'
 import {mountFilm} from './research.mjs'
 
 const $=id=>document.getElementById(id)
@@ -244,7 +244,7 @@ function playlist(v){
   const a=anchor('',watch(lang,next),'next-clip')
   a.dataset.play=next.id
   const img=node('img');img.src=art(next);img.alt='';img.width=160;img.height=90
-  const info=node('span');info.append(node('b',next.title[lang]),node('small',duration(next.seconds)+' · '+next.topic[lang]))
+  const info=node('span');info.append(node('b',next.title[lang]),node('small',filmDuration(next)+' · '+next.topic[lang]))
   a.append(img,info);root.append(a)
  }
  $('playlist').hidden=!root.childElementCount
@@ -258,7 +258,7 @@ function paint(){
  const sound=media.episode?t('英語 AI 旁白及配樂','English AI narration and music'):(media.audio||v.audio)==='music'?t('配樂','Music'):t('無聲','Silent')
  const captions=media.tracks?t('繁中及英文字幕可選','Chinese and English captions'):media.srt?t('雙語字幕檔','Bilingual subtitles'):t('英文文字稿','English script')
  const cut=media.episode?t('互動實驗','Interactive experiment'):v.alternate?(edition?t('初版','Original cut'):t('回顧版','Recap cut')):''
- $('movie-info').textContent=[media.episode?'№ '+media.episode:'',duration(media.seconds),sound,captions,cut].filter(Boolean).join('　·　')
+ $('movie-info').textContent=[media.episode?'№ '+media.episode:'',filmDuration(media),sound,captions,cut].filter(Boolean).join('　·　')
  $('story').textContent=(media.summary||v.summary)[lang]
  $('fallback').href=v.source[lang]
  $('expand').hidden=full

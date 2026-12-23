@@ -14,6 +14,8 @@ export function duration(value){
  const seconds=Math.round(value)
  return [Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
 }
+// The Blog clock displays whole elapsed seconds, including its final timestamp.
+export const filmDuration=v=>duration(v.episode?Math.floor(v.seconds):v.seconds)
 export function tag(v,lang){
  const zh=lang==='zh',yr=v.year?.replace('-',zh?'／':'/')
  if(v.kind==='collection')return zh?'澳門學界數學比賽 · '+v.chapters.filter(c=>c.id).length+' 題':'Macau · '+v.chapters.filter(c=>c.id).length+' problems'
