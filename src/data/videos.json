@@ -1380,6 +1380,95 @@
       "references": "/research-blog/films/ivory-kc-v3/17/sources.html"
     },
     {
+      "id": "how-many-equilibria-did-the-optimizer-miss",
+      "kind": "research",
+      "episode": "18",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "優化器漏了幾個平衡？",
+        "en": "How many equilibria were missed?"
+      },
+      "summary": {
+        "zh": "在這個載荷下，受壓薄片有兩個能量最低的形狀。你能在雙模態模型的等高線圖上找出其餘七個平衡態嗎？",
+        "en": "At this load, two shapes of a compressed strip share the lowest energy. Can you find the other seven equilibria on the two-mode model’s contour map?"
+      },
+      "topic": {
+        "zh": "平衡態與穩定性",
+        "en": "Equilibria and stability"
+      },
+      "keywords": [
+        "優化器漏掉了多少個平衡態？",
+        "Nonlinear mechanics",
+        "Equilibrium branches",
+        "Numerical continuation",
+        "Metastability",
+        "Mathematical modeling"
+      ],
+      "seconds": 507.45,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/how-many-equilibria-did-the-optimizer-miss/#research-film",
+        "en": "/research-blog/writing/how-many-equilibria-did-the-optimizer-miss/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/18/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/18/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/18/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/18/en.html"
+      },
+      "articleDate": "2026-10-03",
+      "references": "/research-blog/films/ivory-kc-v3/18/sources.html"
+    },
+    {
+      "id": "from-simulation-to-certificate",
+      "kind": "research",
+      "episode": "19",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "由模擬走向證書",
+        "en": "From simulation to certificate"
+      },
+      "summary": {
+        "zh": "抽查的二十五個系統都穩定。為甚麼在兩端驗證同一條矩陣不等式，就能為整段區間的衰減率定出下界？",
+        "en": "All 25 sampled systems are stable. How can checking the same matrix inequality at both ends bound the decay rate everywhere in between?"
+      },
+      "topic": {
+        "zh": "系統穩定性",
+        "en": "System stability"
+      },
+      "keywords": [
+        "由模擬走向證書",
+        "Positive systems",
+        "Robust control",
+        "Lyapunov certificates",
+        "Polytopic uncertainty",
+        "Reproducibility",
+        "正系統",
+        "魯棒控制",
+        "Lyapunov 證書",
+        "數值驗證",
+        "可重現研究"
+      ],
+      "seconds": 454.25,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/from-simulation-to-certificate/#research-film",
+        "en": "/research-blog/writing/from-simulation-to-certificate/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/19/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/19/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/19/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/19/en.html"
+      },
+      "articleDate": "2026-08-30",
+      "references": "/research-blog/films/ivory-kc-v3/19/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
