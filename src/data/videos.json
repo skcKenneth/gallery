@@ -1830,6 +1830,49 @@
       "references": "/research-blog/films/ivory-kc-v3/27/sources.html"
     },
     {
+      "id": "robust-cstr-safety-envelope",
+      "kind": "research",
+      "episode": "28",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "八個名額的代價",
+        "en": "The Price of Eight Places"
+      },
+      "summary": {
+        "zh": "160 個模擬情境中，5% 只容得下 8 個。逐個數出觸及門檻的情境，看看這項限制如何改變模型的選擇。",
+        "en": "Five percent of 160 simulated scenarios leaves room for eight. Count which scenarios trip the threshold and see how the limit changes the model’s choice."
+      },
+      "topic": {
+        "zh": "穩健優化",
+        "en": "Robust optimization"
+      },
+      "keywords": [
+        "在穩健 CSTR 安全包絡內生產",
+        "chemical reactor",
+        "robust optimization",
+        "nonlinear dynamics",
+        "化學反應器",
+        "穩健最佳化",
+        "非線性動力學"
+      ],
+      "seconds": 507.78333333333336,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/robust-cstr-safety-envelope/#research-film",
+        "en": "/research-blog/writing/robust-cstr-safety-envelope/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/28/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/28/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/28/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/28/en.html"
+      },
+      "articleDate": "2026-07-26",
+      "references": "/research-blog/films/ivory-kc-v3/28/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
