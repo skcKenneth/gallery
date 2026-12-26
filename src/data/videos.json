@@ -2762,6 +2762,52 @@
       "references": "/research-blog/films/ivory-kc-v3/47/sources.html"
     },
     {
+      "id": "how-much-tail-risk-a-gaussian-model-hides",
+      "kind": "research",
+      "episode": "48",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "鐘形曲線漏看了甚麼？",
+        "en": "What slips past the bell curve?"
+      },
+      "summary": {
+        "zh": "把兩條曲線最後 1% 的面積剪下來，找出各自的重心。再追蹤 3,600 個合成觀測，看看越線次數和越線後的平均損失各自告訴我們甚麼。",
+        "en": "Cut away the last 1% of each curve and find where it balances. Then follow 3,600 synthetic observations to compare how often values cross the line and how far they go."
+      },
+      "topic": {
+        "zh": "尾部機率",
+        "en": "Tail probabilities"
+      },
+      "keywords": [
+        "高斯模型隱藏了多少尾部風險？",
+        "Tail risk",
+        "value at risk",
+        "expected shortfall",
+        "GARCH",
+        "extreme value theory",
+        "尾部風險",
+        "風險值",
+        "預期損失",
+        "極值理論"
+      ],
+      "seconds": 507.0,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/how-much-tail-risk-a-gaussian-model-hides/#research-film",
+        "en": "/research-blog/writing/how-much-tail-risk-a-gaussian-model-hides/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/48/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/48/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/48/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/48/en.html"
+      },
+      "articleDate": "2026-08-02",
+      "references": "/research-blog/films/ivory-kc-v3/48/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
