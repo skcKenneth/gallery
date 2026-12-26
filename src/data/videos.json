@@ -2808,6 +2808,53 @@
       "references": "/research-blog/films/ivory-kc-v3/48/sources.html"
     },
     {
+      "id": "when-an-american-put-should-be-exercised",
+      "kind": "research",
+      "episode": "49",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "美式認沽期權應在何時行使？",
+        "en": "When Should an American Put Be Exercised?"
+      },
+      "summary": {
+        "zh": "兩條曲線在金點旁分開。放大相鄰的網格點，看看不足 0.006 的差距如何改變模型裏立即行使和繼續等待的比較。再調高波動率，追蹤價格和分界的位置。",
+        "en": "Zoom in where the two curves part. A gap smaller than 0.006 separates immediate exercise from waiting in this numerical model. Shift volatility and follow both the price and the boundary."
+      },
+      "topic": {
+        "zh": "最優停止",
+        "en": "Optimal stopping"
+      },
+      "keywords": [
+        "美式認沽期權應在何時行使？",
+        "American options",
+        "optimal stopping",
+        "variational inequalities",
+        "numerical analysis",
+        "quantitative finance",
+        "美式期權",
+        "最佳停止",
+        "變分不等式",
+        "數值分析",
+        "量化金融"
+      ],
+      "seconds": 552.1,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-an-american-put-should-be-exercised/#research-film",
+        "en": "/research-blog/writing/when-an-american-put-should-be-exercised/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/49/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/49/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/49/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/49/en.html"
+      },
+      "articleDate": "2026-08-02",
+      "references": "/research-blog/films/ivory-kc-v3/49/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
