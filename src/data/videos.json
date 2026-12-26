@@ -2987,6 +2987,53 @@
       "references": "/research-blog/films/ivory-kc-v3/52/sources.html"
     },
     {
+      "id": "when-treatment-spills-over",
+      "kind": "research",
+      "episode": "53",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "當處理效應向外溢出",
+        "en": "When Treatment Spills Over"
+      },
+      "summary": {
+        "zh": "一號沒拿到工具，兩位鄰居卻拿到了。追蹤這四條連線，再把同樣六份工具換一種派法，看看兩組差距為何從 1.12 分變成 4.73 分。",
+        "en": "Person 1 never got a tool, but two neighbors did. Follow four links and move the same six tools. Why does the gap between groups rise from 1.12 to 4.73 points?"
+      },
+      "topic": {
+        "zh": "網絡干擾",
+        "en": "Network interference"
+      },
+      "keywords": [
+        "當處理效應向外溢出",
+        "causal inference",
+        "network interference",
+        "experiments",
+        "spillovers",
+        "exposure mapping",
+        "因果推論",
+        "網絡干擾",
+        "實驗",
+        "外溢效應",
+        "暴露映射"
+      ],
+      "seconds": 482.7,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-treatment-spills-over/#research-film",
+        "en": "/research-blog/writing/when-treatment-spills-over/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/53/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/53/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/53/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/53/en.html"
+      },
+      "articleDate": "2026-07-16",
+      "references": "/research-blog/films/ivory-kc-v3/53/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
