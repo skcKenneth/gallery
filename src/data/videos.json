@@ -1967,6 +1967,135 @@
       "references": "/research-blog/films/ivory-kc-v3/30/sources.html"
     },
     {
+      "id": "growing-domain-turing-topology",
+      "kind": "research",
+      "episode": "31",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "拉長一條波，該數幾個峰？",
+        "en": "How many peaks on a growing strip?"
+      },
+      "summary": {
+        "zh": "沿着伸長的區間追蹤金點下的小峰，看看 5、9、13 各自量度甚麼。調高突出度門檻，波形不變，峰數為甚麼會變？",
+        "en": "Follow a small peak as the strip stretches. What do 5, 9 and 13 measure? Raise the prominence threshold and watch the count change while the profile stays still."
+      },
+      "topic": {
+        "zh": "圖樣形成",
+        "en": "Pattern formation"
+      },
+      "keywords": [
+        "當 Turing 圖樣必須跟隨區域一起生長",
+        "reaction–diffusion",
+        "pattern formation",
+        "numerical verification",
+        "反應—擴散",
+        "圖樣形成",
+        "數值驗證"
+      ],
+      "seconds": 493.0,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/growing-domain-turing-topology/#research-film",
+        "en": "/research-blog/writing/growing-domain-turing-topology/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/31/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/31/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/31/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/31/en.html"
+      },
+      "articleDate": "2026-07-28",
+      "references": "/research-blog/films/ivory-kc-v3/31/sources.html"
+    },
+    {
+      "id": "heterogeneous-morphoelastic-folding",
+      "kind": "research",
+      "episode": "32",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "摺痕移了，分數為何不變？",
+        "en": "Why did the fold move but the score stay put?"
+      },
+      "summary": {
+        "zh": "把壓縮波移四分之一個波長，兩道摺都向左移，最大彎曲幅度減少過半。為甚麼四個目標量出的平均距離仍是 0.125？",
+        "en": "Shift the compression pattern by a quarter wavelength. Both folds move left and peak bending falls by more than half. Why does the mean distance to four targets stay at 0.125?"
+      },
+      "topic": {
+        "zh": "摺疊力學",
+        "en": "Folding mechanics"
+      },
+      "keywords": [
+        "用微弱力學異質性引導摺疊",
+        "morphoelasticity",
+        "nonlinear mechanics",
+        "optimization",
+        "形態彈性",
+        "非線性力學",
+        "最佳化"
+      ],
+      "seconds": 453.71666666666664,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/heterogeneous-morphoelastic-folding/#research-film",
+        "en": "/research-blog/writing/heterogeneous-morphoelastic-folding/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/32/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/32/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/32/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/32/en.html"
+      },
+      "articleDate": "2026-07-27",
+      "references": "/research-blog/films/ivory-kc-v3/32/sources.html"
+    },
+    {
+      "id": "sparse-wave-blocking-excitable-media",
+      "kind": "research",
+      "episode": "33",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "一個局部脈衝能否阻止行進中的激發波？",
+        "en": "Can One Local Pulse Stop a Travelling Excitation Wave?"
+      },
+      "summary": {
+        "zh": "監測點到第 85 個時間單位仍然平靜，波就一定停下來了嗎？在同一個模擬例子中延長觀察，看看第 90 個時間單位發生甚麼事。",
+        "en": "One sensor stays quiet through time 85. Has the wave stopped? Follow the same simulated wave a little longer and see what the sensor records at time 90."
+      },
+      "topic": {
+        "zh": "行波與觀測",
+        "en": "Travelling waves"
+      },
+      "keywords": [
+        "一個局部脈衝能否阻止行進中的激發波？",
+        "excitable media",
+        "reaction–diffusion control",
+        "robust intervention",
+        "可激發介質",
+        "反應—擴散控制",
+        "穩健介入"
+      ],
+      "seconds": 485.5,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/sparse-wave-blocking-excitable-media/#research-film",
+        "en": "/research-blog/writing/sparse-wave-blocking-excitable-media/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/33/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/33/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/33/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/33/en.html"
+      },
+      "articleDate": "2026-07-20",
+      "references": "/research-blog/films/ivory-kc-v3/33/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
