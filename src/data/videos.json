@@ -2619,6 +2619,100 @@
       "references": "/research-blog/films/ivory-kc-v3/44/sources.html"
     },
     {
+      "id": "from-pixels-to-patrols",
+      "kind": "research",
+      "episode": "45",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "分數不換位，資源會換位嗎？",
+        "en": "Can a plan change while scores keep their order?"
+      },
+      "summary": {
+        "zh": "四個分數的排名沒變，分到較多資源的網格卻換了。把圓點和菱形的機率分別相加，看看哪一步讓預算分界越過中線。",
+        "en": "Four scores keep their order, yet the larger share of a fixed budget changes hands. Follow the circles and diamonds through the sums and watch the divider cross halfway."
+      },
+      "topic": {
+        "zh": "機率校準",
+        "en": "Probability calibration"
+      },
+      "keywords": [
+        "從像素到巡邏：校準如何改變合成巡邏規劃",
+        "camera traps",
+        "probability calibration",
+        "conservation technology",
+        "resource allocation",
+        "synthetic experiments",
+        "camera trap",
+        "機率校準",
+        "保育科技",
+        "資源配置",
+        "合成實驗"
+      ],
+      "seconds": 496.98333333333335,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/from-pixels-to-patrols/#research-film",
+        "en": "/research-blog/writing/from-pixels-to-patrols/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/45/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/45/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/45/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/45/en.html"
+      },
+      "articleDate": "2026-08-29",
+      "references": "/research-blog/films/ivory-kc-v3/45/sources.html"
+    },
+    {
+      "id": "how-rare-is-a-flip",
+      "kind": "research",
+      "episode": "46",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "一次翻轉究竟有多罕見？",
+        "en": "How Rare Is a Flip?"
+      },
+      "summary": {
+        "zh": "兩個機率記號幾乎疊在一起。放大之後，一個來自 6,000 次抽樣，另一個來自格點上的計算。跟着小點走進目標區，再找出 32 個區間中碰不到金線的兩個。",
+        "en": "Two marks almost touch on a probability scale. One comes from 6,000 draws, the other from a calculation on a lattice. Follow a dot to its first hit, then find the two intervals that fall short of the gold line."
+      },
+      "topic": {
+        "zh": "機率估計",
+        "en": "Probability estimation"
+      },
+      "keywords": [
+        "一次翻轉究竟有多罕見？",
+        "Rare events",
+        "Stochastic reaction networks",
+        "Genetic toggles",
+        "Finite-state projection",
+        "Uncertainty",
+        "罕見事件",
+        "隨機反應網絡",
+        "基因開關",
+        "有限狀態投影",
+        "不確定性"
+      ],
+      "seconds": 530.65,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/how-rare-is-a-flip/#research-film",
+        "en": "/research-blog/writing/how-rare-is-a-flip/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/46/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/46/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/46/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/46/en.html"
+      },
+      "articleDate": "2026-08-29",
+      "references": "/research-blog/films/ivory-kc-v3/46/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
