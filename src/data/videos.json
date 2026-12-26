@@ -2237,6 +2237,53 @@
       "references": "/research-blog/films/ivory-kc-v3/36/sources.html"
     },
     {
+      "id": "when-simple-drug-release-laws-stop-being-enough",
+      "kind": "research",
+      "episode": "37",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "釋放曲線何時失準？",
+        "en": "When does the square root stop working?"
+      },
+      "summary": {
+        "zh": "時間增至四倍，離開球體的份量也會加倍嗎？把兩條曲線釘在同一個金點，看看哪一條會越過平衡上限。",
+        "en": "At four times the elapsed time, should twice as much have left the sphere? Pin both curves to the same gold point and see which one crosses the equilibrium limit."
+      },
+      "topic": {
+        "zh": "擴散模型",
+        "en": "Diffusion models"
+      },
+      "keywords": [
+        "簡單藥物釋放定律何時不再足夠？",
+        "Drug dissolution",
+        "diffusion",
+        "model selection",
+        "inverse problems",
+        "transport phenomena",
+        "藥物溶出",
+        "擴散",
+        "模型選擇",
+        "逆問題",
+        "傳輸現象"
+      ],
+      "seconds": 443.4,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-simple-drug-release-laws-stop-being-enough/#research-film",
+        "en": "/research-blog/writing/when-simple-drug-release-laws-stop-being-enough/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/37/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/37/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/37/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/37/en.html"
+      },
+      "articleDate": "2026-08-02",
+      "references": "/research-blog/films/ivory-kc-v3/37/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
