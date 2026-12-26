@@ -2944,6 +2944,49 @@
       "references": "/research-blog/films/ivory-kc-v3/51/sources.html"
     },
     {
+      "id": "rough-volatility-robust-hedging",
+      "kind": "research",
+      "episode": "52",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "面對粗糙波動與交易成本的無交易帶",
+        "en": "A No-Trade Band for Rough Volatility and Transaction Costs"
+      },
+      "summary": {
+        "zh": "酒紅點移到 0.62，金點仍然不動。再多 0.01，金點和兩條界線一起移動。試試改變帶寬，看看為甚麼五組合成測試都減少交易，卻有兩組的尾端損失反而上升。",
+        "en": "The target reaches 0.62 while the gold point stays still. One more hundredth moves the gold point and both boundaries. Why did this rule cut turnover in all five tests yet increase tail losses in two?"
+      },
+      "topic": {
+        "zh": "隨機波動",
+        "en": "Stochastic volatility"
+      },
+      "keywords": [
+        "面對粗糙波動與交易成本的無交易帶",
+        "rough volatility",
+        "robust hedging",
+        "tail risk",
+        "粗糙波動",
+        "穩健對沖",
+        "尾部風險"
+      ],
+      "seconds": 528.7,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/rough-volatility-robust-hedging/#research-film",
+        "en": "/research-blog/writing/rough-volatility-robust-hedging/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/52/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/52/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/52/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/52/en.html"
+      },
+      "articleDate": "2026-07-23",
+      "references": "/research-blog/films/ivory-kc-v3/52/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
