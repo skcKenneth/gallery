@@ -2284,6 +2284,53 @@
       "references": "/research-blog/films/ivory-kc-v3/37/sources.html"
     },
     {
+      "id": "how-noise-flips-a-genetic-switch",
+      "kind": "research",
+      "episode": "38",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "兩個穩定點，一段未知的等待",
+        "en": "Two stable points and an unfinished wait"
+      },
+      "summary": {
+        "zh": "曲線穿過零，開關就已翻轉嗎？沿金點追蹤一個雙穩態模型，再拆開 20 次模擬的平均值，看看三次未到達的等候如何改變答案。",
+        "en": "Does crossing zero count as a switch? Follow the gold dot through a bistable model and see how three unfinished waits change the average across twenty runs."
+      },
+      "topic": {
+        "zh": "隨機過程",
+        "en": "Stochastic processes"
+      },
+      "keywords": [
+        "噪聲如何翻轉一個基因開關",
+        "stochastic processes",
+        "synthetic biology",
+        "bistability",
+        "Gillespie simulation",
+        "first-passage time",
+        "隨機過程",
+        "合成生物學",
+        "雙穩態",
+        "Gillespie 模擬",
+        "首達時間"
+      ],
+      "seconds": 488.35,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/how-noise-flips-a-genetic-switch/#research-film",
+        "en": "/research-blog/writing/how-noise-flips-a-genetic-switch/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/38/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/38/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/38/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/38/en.html"
+      },
+      "articleDate": "2026-07-30",
+      "references": "/research-blog/films/ivory-kc-v3/38/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
