@@ -2901,6 +2901,49 @@
       "references": "/research-blog/films/ivory-kc-v3/50/sources.html"
     },
     {
+      "id": "scientific-incentives-reliability",
+      "kind": "research",
+      "episode": "51",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "科學領域能否獎勵新穎性而不失去可靠性？",
+        "en": "Can a Scientific Field Reward Novelty Without Losing Reliability?"
+      },
+      "summary": {
+        "zh": "把六枚砝碼分給新穎、嚴謹和重複研究，三角形的平衡點會落在哪裏？移動平衡點，追蹤 90 所模擬實驗室在 28 種計分方式下的發現率和可靠性。",
+        "en": "Distribute six weights among novelty, rigor and replication. Move the balance point inside the triangle and compare discovery and reliability across 28 scoring rules for 90 simulated labs."
+      },
+      "topic": {
+        "zh": "科學研究誘因",
+        "en": "Incentives in science"
+      },
+      "keywords": [
+        "科學領域能否獎勵新穎性而不失去可靠性？",
+        "agent-based model",
+        "metascience",
+        "institutional design",
+        "個體為本模型",
+        "元科學",
+        "制度設計"
+      ],
+      "seconds": 504.45,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/scientific-incentives-reliability/#research-film",
+        "en": "/research-blog/writing/scientific-incentives-reliability/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/51/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/51/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/51/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/51/en.html"
+      },
+      "articleDate": "2026-07-24",
+      "references": "/research-blog/films/ivory-kc-v3/51/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
