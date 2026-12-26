@@ -52,6 +52,11 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  'tracking-mains-noise-without-losing-the-muscle-signal':7,
  'when-michaelis-menten-stops-being-valid':1,
  'when-sustainable-harvesting-becomes-a-trap':6,
+ 'when-more-dna-makes-the-wrong-tree-more-certain':3,
+ 'when-randomness-defeats-natural-selection':0,
+ 'when-starting-over-finds-the-target-faster':1,
+ 'from-pixels-to-patrols':5,
+ 'how-rare-is-a-flip':2,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -908,6 +913,149 @@ async function poster(v,wide=false){
    dot(...series[j],9,0);dot(...series[j],6.2,j===0?4:series===q?3:2)
   }
   for(const p of [q[0],q[23],r[23]])ring(...p,.08,.08,4,.97,2.8)
+ }else if(id==='when-more-dna-makes-the-wrong-tree-more-certain'){
+  // One selected quartet, two splits, 250 resamples on each side.
+  const ends=[[-306,-174],[-190,119],[306,-174],[190,119]],joints=[[-90,0],[90,0]],total=250
+  const d=wide?.735:.91,r=wide?.658:.809
+  for(const j of [0,1]){
+   const center=j?d:-d,col=j?3:4
+   const scale=([a,b])=>[center+a*r/514,b*r/514]
+   const nodes=joints.map(([a,b])=>scale(j?[b,a]:[a,b]))
+   for(let i=0;i<total;i++){
+    const k=i%5,a=tau*(Math.floor(i/5)+.25*k)/50,b=r*(.773+.055*k)
+    dot(center+b*sin(a),-b*cos(a),wide?2.55:3.15,col,.48+.125*k)
+   }
+   for(const [i,t] of ends.entries()){
+    const p=scale(t),z=nodes[j?i%2:i>>1]
+    line([p,z],2,.14,15);line([p,z],2,.98,4.6)
+    dot(...p,13,0);dot(...p,8.5,2)
+    if(!(i%2))ring(...p,.069,.069,3,.89,2.7)
+   }
+   line(nodes,col,.19,22);line(nodes,col,1,8)
+   for(const p of nodes){dot(...p,11,0);dot(...p,6.5,col)}
+  }
+ }else if(id==='when-randomness-defeats-natural-selection'){
+  // One gold ticket out of 40. The 32 teaching paths stop at absorption.
+  const paths=[[1,2,1,2,0],[1,1,0],[1,2,1,1,1,0],[1,2,2,3,2,1,0],[1,0],[1,2,3,5,3,1,1,1,0],[1,2,1,1,1,2,3,12,11,9,8,9,14,14,13,9,8,9,10,9,16,15,18,17,19,18,19,20,22,20,18,17,16,17,11,12,9,5,8,12,14,15,25,25,28,27,28,28,31,28,23,24,22,23,23,26,32,27,28,26,33,29,31,34,35,34,38,37,37,40],[1,2,3,4,5,6,6,8,8,4,7,4,3,2,3,5,10,10,8,10,11,10,4,7,7,6,10,9,4,4,4,5,4,4,3,4,3,4,3,2,2,0],[1,0],[1,4,2,3,3,2,1,0],[1,3,5,2,5,6,7,5,5,6,8,7,10,12,17,17,20,25,27,25,29,33,36,37,38,38,39,40],[1,2,3,2,6,6,8,6,2,0],[1,0],[1,0],[1,1,0],[1,3,3,2,2,3,2,3,5,8,8,8,7,4,4,3,4,2,2,3,8,8,6,6,3,5,7,11,9,7,6,7,4,4,6,5,4,5,5,3,1,0],[1,2,2,3,3,4,3,2,1,2,1,1,2,2,1,0],[1,1,2,0],[1,0],[1,1,4,3,4,3,5,7,4,5,4,4,1,0],[1,1,2,3,2,1,0],[1,2,4,5,7,10,3,3,4,4,4,4,1,1,1,2,1,0],[1,2,1,1,0],[1,1,0],[1,1,1,1,5,4,4,2,2,0],[1,0],[1,2,2,1,2,2,1,1,3,3,2,2,1,1,0],[1,2,1,1,3,4,5,5,7,8,8,8,8,5,6,6,6,10,9,5,7,7,6,8,6,8,6,8,13,10,13,10,8,6,4,4,5,8,7,6,7,7,10,14,19,20,19,13,12,16,13,13,16,14,17,19,18,24,28,28,27,23,22,20,22,29,33,31,33,35,34,36,39,38,38,39,40],[1,3,5,6,5,1,1,1,0],[1,1,0],[1,1,1,1,2,4,9,9,9,4,4,3,4,3,3,1,1,1,2,2,4,4,3,0],[1,2,0]]
+  const cx=wide?-.887:-1.05,r=wide?.467:.593
+  const P=(i,v)=>[(wide?-.234:-.25)+(wide?1.53:1.86)*i/100,.69-.0345*v]
+  ring(cx,0,r,r,2,.42,2.4)
+  const curve=seq(84,t=>[cx+(P(0,1)[0]-cx)*t,-r+(.6555+r)*t**5])
+  line(curve,4,.3,9);line(curve,4,.88,2.5)
+  for(let i=0;i<40;i++){
+   const a=tau*i/40,p=[cx+r*sin(a),-r*cos(a)]
+   dot(...p,i?(wide?9:11):14,0);dot(...p,i?(wide?6.5:8.6):10,i?2:4)
+   if(!i)ring(...p,r*.098,r*.098,4,1,2.3)
+  }
+  for(const v of [0,10,20,30,40])line([P(0,v),P(100,v)],3,v%40?.19:.52,1.8)
+  for(const v of [0,40])for(const a of paths)if(a.at(-1)===v){
+   const path=a.map((c,i)=>P(i,c))
+   path.push(P(100,v))
+   line(path,v?4:3,v?.95:.58,v?3.7:2.3)
+   dot(...path.at(-2),v?5.5:3.6,v?4:3)
+  }
+  for(const v of [0,40]){
+   const p=P(100,v)
+   dot(...p,11,0);dot(...p,7,v?4:3)
+  }
+  dot(...P(0,1),7,4)
+ }else if(id==='when-starting-over-finds-the-target-faster'){
+  // First and last teaching traces. Only horizontal position has a scale.
+  const strokes=[[1000000,1051124,1119740,1117836,1240538,1211763,1198009,1136030,1308463,1256711,1255136,1266399,1358515,1211398,1109303,1181303,1257215,1258099,1315569,1569989,1655518,1704804,1723037,1914679,1833639,1879028,1935271,2219501,2205325,2392373,2497472,2702598,2466994,2458607,2382984,2411883,2229263,2355547,2396090,2412170,2251514,2292767,2219458,2076415,1960441,2114716,2228628,2233223,2359835,2489140,2532832,2396582,2495988,2522973,2585673,2537715,2812314,2873883,2953591,2870658,3056460,2923693,2823363,2682106,2832369,2702615,2757892,2843882,3044706,2934301,2951246,3006102,3119027,3087281,3236355,3437570,3524772,3556807,3623704,3701434,3760000],[1000000,1070801,1090526,1095926,1159037,1222396,1234312,1303911,1451864,1360283,1253833,1143304,1200359,1006344,999294,1065765,1338349,1286931,1446605,1496776,1621475,1444168,1580329,1644697,1797207,1757087,1968814,1961755,1904339,1710331,1735969,1639256,1515028,1465326,1580204,1594478,1494798,1525583,1558750,1506710,1346177,1461873,1485940,1488564,1360620,1511465,1384238,1283372,1063470,1113437,871422,859135,870509,1117423,1041465,1108950,1114826,1198031,1001058,1002473,951409,911000,739586,739160,757930,619764,417782,381311,456048,351473,402206,517187,706368,626046,732990,734374,624301,359373,266580,132781,0]]
+  const f=wide?.62:.789,X=x=>f*(x-1.88),y=.076
+  const back=t=>[X(3.76-2.76*t),y-.887*sin(pi*t)]
+  line([[X(0),y],[X(3.76),y]],4,.25,2)
+  for(const [k,s] of strokes.entries()){
+   const path=s.map((z,i)=>{
+    const u=i/(s.length-1),w=(k?.71:.273)*sin(pi*u)**(k?.708:1.1)*(1+.056*sin(32*u)+.024*cos(61*u+k))
+    return [X(z*1e-6),y+w]
+   })
+   line(path,k?2:3,.14,13);line(path,k?2:3,.98,4.2)
+  }
+  for(let i=0;i<28;i++)line(seq(6,t=>back((i+.59*t)/28)),4,.95,3.2)
+  for(const t of [.34,.73]){
+   const [a,b]=back(t),angle=Math.atan2(.887*pi*cos(pi*t),f*2.76)
+   const wing=h=>[a+.076*cos(angle+h),b+.076*sin(angle+h)]
+   line([wing(.51),[a,b],wing(-.51)],4,1,3.4)
+  }
+  const start=X(1),goal=X(0),turn=X(3.76)
+  for(const r of [.18,.122,.06])ring(goal,y,r,r,2,r===.18?.53:1,3.2)
+  dot(goal,y,6,2);dot(start,y,14,0);ring(start,y,.06,.06,4,1,4)
+  dot(turn,y,11,0);dot(turn,y,7.4,3)
+  dot(...back(.51),29,4,.13);dot(...back(.51),11,4)
+ }else if(id==='from-pixels-to-patrols'){
+  // Transform the individual scores before summing. Budget stays at two.
+  const raw=[0.8,0.2,0.55,0.55],q=[0.5000000000000001,0.058823529411764705,0.23404255319148942,0.23404255319148942],shares=[0.9523449100978375,1.088591801451011]
+  const w=wide?1.31:1.62,X=i=>w*(-.93+i*.214),Y=x=>.274-1.29*x
+  const pin=(p,i,ghost=false)=>{
+   const k=i<2?2:3,r=ghost?.039:.046
+   dot(...p,r*245,0)
+   if(i<2)ring(...p,r,r,k,ghost?.58:1,ghost?2.2:4.6)
+   else line(seq(4,t=>[p[0]+r*cos(tau*t),p[1]+r*sin(tau*t)]),k,ghost?.58:1,ghost?2.2:4.6)
+  }
+  line([[-w,Y(0)],[-.225*w,Y(0)]],2,.66,2)
+  for(let i=0;i<4;i++){
+   const p=[X(i),Y(raw[i])],z=[X(i),Y(q[i])],b=[X(i),Y(0)],c=i<2?2:3
+   line([b,p],c,.16,16);line([b,p],c,.41,3.6);line([b,z],c,1,7)
+   pin(p,i,true);pin(z,i)
+  }
+  const P=(j,t,old=0)=>[w*(t*.884-.053),-.645+.584*j+.136*old]
+  for(const j of [0,1]){
+   const i=2*j,c=j?3:2
+   for(const old of [1,0]){
+    const a=old?raw:q,p=P(j,0,old),z=P(j,a[i]+a[i+1],old)
+    line([p,z],c,old?.11:.19,18)
+    line([p,z],c,old?.52:1,old?2.8:6)
+    const seam=P(j,a[i],old)
+    if(!j){
+     line([[seam[0],seam[1]-.044],[seam[0],seam[1]+.044]],0,1,6)
+     line([[seam[0],seam[1]-.044],[seam[0],seam[1]+.044]],2,old?.63:1,2.8)
+    }else pin(seam,i,old)
+    pin(z,i,old)
+   }
+  }
+  const T=t=>[w*(t-1),.692],a=T(shares[0]),b=T(shares[1])
+  for(const [p,c] of [[T(0),2],[T(2),3]]){
+   line([p,b],c,.2,30);line([p,b],c,1,5)
+  }
+  for(let i=0;i<=20;i++){
+   const x=T(i/10)[0],h=i%5?.057:.117
+   line([[x,.692-h],[x,.692+h]],4,i===10?1:i%5?.34:.71,2.1)
+  }
+  for(const [p,j] of [[a,-1],[b,1]]){
+   const d=[p[0],.692+j*.098]
+   line([p,d],4,.91,2.7)
+   dot(...d,10,0)
+   if(j<0)ring(...d,.038,.038,4,.93,2.8)
+   else{dot(...d,9,4);ring(...d,.072,.072,4,.95,2.2)}
+  }
+ }else if(id==='how-rare-is-a-flip'){
+  // The 32 recorded batches in order. Two Wilson intervals miss below.
+  const counts=[80,73,84,70,75,72,71,84,79,89,80,81,75,65,66,79,92,87,65,77,76,85,90,66,74,60,86,71,54,82,82,77],ref=0.25759463869142796
+  const P=(i,t)=>[(wide?1.317:1.66)*(2*i/31-1),7.18*(.25-t)]
+  const rows=counts.map(k=>{
+   const n=300,z=1.959963984540054,p=k/n,s=z*z/n
+   const a=(p+s/2)/(1+s),h=z*Math.sqrt((p*(1-p)+s/4)/n)/(1+s)
+   return [a-h,p,a+h]
+  })
+  const tick=([x,y],r,c)=>line([[x-r,y],[x+r,y]],c,.88,2.2)
+  const w=wide?1.402:1.756,y=P(0,ref)[1]
+  for(const [i,[l,m,h]] of rows.entries()){
+   const col=h<ref?4:2,a=P(i,l),b=P(i,h)
+   line([a,b],col,.145,wide?9:13);line([a,b],col,.88,wide?2.6:3.2)
+   tick(a,.021,col)
+   if(h>=ref)tick(b,.021,col)
+  }
+  line([[-w,y],[w,y]],3,.18,17);line([[-w,y],[w,y]],3,1,4.6)
+  for(const [i,[l,m,h]] of rows.entries()){
+   const col=h<ref?4:2,p=P(i,m)
+   dot(...p,wide?7.7:9.3,0);dot(...p,wide?5.3:6.8,col)
+   if(h<ref){
+    const [x,b]=P(i,h),r=.024
+    for(const s of [-1,1])line([[x-r,b-s*r],[x+r,b+s*r]],4,1,3.8)
+    for(let u=b-.056;u>y+.028;u-=.045)line([[x,u],[x,u-.021]],3,.96,2.5)
+   }
+  }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.

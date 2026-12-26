@@ -2476,6 +2476,53 @@
       "references": "/research-blog/films/ivory-kc-v3/41/sources.html"
     },
     {
+      "id": "when-more-dna-makes-the-wrong-tree-more-certain",
+      "kind": "research",
+      "episode": "42",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "為何錯樹也有百分百支持？",
+        "en": "How can a wrong tree have perfect support?"
+      },
+      "summary": {
+        "zh": "切開金色短枝，記住兩邊各留下哪一對端點。同一份合成樣本重抽 250 次，為甚麼兩種互相矛盾的配對都能得到百分百支持？",
+        "en": "Cut the gold edge and look at the pair of tips on each side. How can two incompatible trees each win all 250 resamples of the same synthetic example?"
+      },
+      "topic": {
+        "zh": "統計推斷",
+        "en": "Statistical inference"
+      },
+      "keywords": [
+        "當更多 DNA 令錯誤的演化樹更確定",
+        "phylogenetics",
+        "model misspecification",
+        "Neighbor Joining",
+        "bootstrap support",
+        "compositional convergence",
+        "系統發育學",
+        "模型錯置",
+        "鄰接法",
+        "bootstrap 支持度",
+        "組成趨同"
+      ],
+      "seconds": 495.26666666666665,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-more-dna-makes-the-wrong-tree-more-certain/#research-film",
+        "en": "/research-blog/writing/when-more-dna-makes-the-wrong-tree-more-certain/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/42/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/42/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/42/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/42/en.html"
+      },
+      "articleDate": "2026-07-22",
+      "references": "/research-blog/films/ivory-kc-v3/42/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
