@@ -2427,6 +2427,55 @@
       "references": "/research-blog/films/ivory-kc-v3/40/sources.html"
     },
     {
+      "id": "when-sustainable-harvesting-becomes-a-trap",
+      "kind": "research",
+      "episode": "41",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "同樣採收八個單位，結局一樣嗎？",
+        "en": "Same first request, same outcome?"
+      },
+      "summary": {
+        "zh": "族群起初有 70 個單位，兩條規則都要求採收 8。讓它們經歷相同的低谷，看看何時分岔，再數數 150 條模擬路徑中有多少越過崩潰界線。",
+        "en": "Two rules both ask for 8 from a population of 70. Follow them through the same dip, then count how many of 150 simulated paths cross the collapse cutoff."
+      },
+      "topic": {
+        "zh": "族群動力學",
+        "en": "Population dynamics"
+      },
+      "keywords": [
+        "當永續採收變成陷阱",
+        "population dynamics",
+        "Allee effect",
+        "stochastic simulation",
+        "harvesting",
+        "risk",
+        "feedback control",
+        "族群動力學",
+        "Allee 效應",
+        "隨機模擬",
+        "採收政策",
+        "風險",
+        "回饋控制"
+      ],
+      "seconds": 472.8666666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-sustainable-harvesting-becomes-a-trap/#research-film",
+        "en": "/research-blog/writing/when-sustainable-harvesting-becomes-a-trap/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/41/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/41/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/41/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/41/en.html"
+      },
+      "articleDate": "2026-07-24",
+      "references": "/research-blog/films/ivory-kc-v3/41/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
