@@ -2855,6 +2855,52 @@
       "references": "/research-blog/films/ivory-kc-v3/49/sources.html"
     },
     {
+      "id": "when-publication-count-selects-the-method",
+      "kind": "research",
+      "episode": "50",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "當發表數量開始選擇研究方法",
+        "en": "When Publication Count Selects the Method"
+      },
+      "summary": {
+        "zh": "先把 2,000 次檢驗按真假分開，再換個分母，只數陽性結果。跟着 200 所模擬實驗室走過 180 代，觀察計分方式如何改變下一代沿用的方法。",
+        "en": "Sort 2,000 tests by what is true, then count only the positive results. Follow 200 simulated labs for 180 generations as scoring rules shape which methods get copied."
+      },
+      "topic": {
+        "zh": "研究方法與誘因",
+        "en": "Research incentives"
+      },
+      "keywords": [
+        "當發表數量開始選擇研究方法",
+        "metascience",
+        "agent-based modelling",
+        "publication bias",
+        "replication",
+        "institutional incentives",
+        "後設科學",
+        "發表偏差",
+        "重複驗證",
+        "制度誘因"
+      ],
+      "seconds": 500.71666666666664,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-publication-count-selects-the-method/#research-film",
+        "en": "/research-blog/writing/when-publication-count-selects-the-method/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/50/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/50/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/50/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/50/en.html"
+      },
+      "articleDate": "2026-07-30",
+      "references": "/research-blog/films/ivory-kc-v3/50/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
