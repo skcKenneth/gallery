@@ -2572,6 +2572,53 @@
       "references": "/research-blog/films/ivory-kc-v3/43/sources.html"
     },
     {
+      "id": "when-starting-over-finds-the-target-faster",
+      "kind": "research",
+      "episode": "44",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "為甚麼重新開始，反而更快找到目標？",
+        "en": "When Starting Over Finds the Target Faster"
+      },
+      "summary": {
+        "zh": "目標在左，金點卻越走越遠。把它送回起點，既可能截斷漫長的繞路，也可能打斷快要成功的搜尋。改變重啟率和準備時間，看看哪一段等候縮短得最多。",
+        "en": "The target is on the left, but the gold dot keeps wandering right. A restart can cut a long detour short or spoil a near success. Change the restart rate and setup delay to see who saves time."
+      },
+      "topic": {
+        "zh": "首次到達時間",
+        "en": "First passage"
+      },
+      "keywords": [
+        "為甚麼重新開始，反而更快找到目標？",
+        "Stochastic dynamics",
+        "First passage",
+        "Reliability",
+        "Mathematical modeling",
+        "Decision making",
+        "隨機動力學",
+        "首次到達",
+        "可靠性",
+        "數學建模",
+        "決策分析"
+      ],
+      "seconds": 482.23333333333335,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-starting-over-finds-the-target-faster/#research-film",
+        "en": "/research-blog/writing/when-starting-over-finds-the-target-faster/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/44/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/44/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/44/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/44/en.html"
+      },
+      "articleDate": "2026-09-09",
+      "references": "/research-blog/films/ivory-kc-v3/44/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
