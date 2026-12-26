@@ -2523,6 +2523,55 @@
       "references": "/research-blog/films/ivory-kc-v3/42/sources.html"
     },
     {
+      "id": "when-randomness-defeats-natural-selection",
+      "kind": "research",
+      "episode": "43",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "當隨機性戰勝自然選擇",
+        "en": "When Randomness Defeats Natural Selection"
+      },
+      "summary": {
+        "zh": "四十顆珠裡，只有一顆金色。把它的抽樣權重提高 5%，為甚麼第一輪仍有約三分之一機會完全落空？跟着幾條抽樣路徑，比較平均趨勢與單次結局。",
+        "en": "One gold bead starts among forty, with a 5% edge in its weight. Why can it disappear in the very first round? Compare a single path with the odds across 2,500 histories."
+      },
+      "topic": {
+        "zh": "隨機過程",
+        "en": "Stochastic processes"
+      },
+      "keywords": [
+        "當隨機性戰勝自然選擇",
+        "population genetics",
+        "Wright–Fisher model",
+        "genetic drift",
+        "selection",
+        "migration",
+        "bottlenecks",
+        "族群遺傳學",
+        "Wright–Fisher 模型",
+        "遺傳漂變",
+        "自然選擇",
+        "遷移",
+        "族群瓶頸"
+      ],
+      "seconds": 502.6333333333333,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-randomness-defeats-natural-selection/#research-film",
+        "en": "/research-blog/writing/when-randomness-defeats-natural-selection/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/43/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/43/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/43/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/43/en.html"
+      },
+      "articleDate": "2026-07-20",
+      "references": "/research-blog/films/ivory-kc-v3/43/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
