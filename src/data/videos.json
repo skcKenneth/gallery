@@ -2713,6 +2713,55 @@
       "references": "/research-blog/films/ivory-kc-v3/46/sources.html"
     },
     {
+      "id": "when-entanglement-expires",
+      "kind": "research",
+      "episode": "47",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "當糾纏會過期",
+        "en": "When Entanglement Expires"
+      },
+      "summary": {
+        "zh": "五個節點之間，第一道弧已經亮起，旁邊的一段卻遲遲未到。用同一串事件試兩次，看看為甚麼晚一步接通，品質反而更高。",
+        "en": "Five stations wait for four links. The first arch lights up long before its neighbor. Replay the same arrivals twice to see how a later connection can deliver higher fidelity."
+      },
+      "topic": {
+        "zh": "量子網絡排程",
+        "en": "Quantum network scheduling"
+      },
+      "keywords": [
+        "當糾纏會過期：量子中繼鏈的風險敏感排程",
+        "quantum networks",
+        "stochastic scheduling",
+        "quantum repeaters",
+        "tail risk",
+        "robust optimization",
+        "Monte Carlo",
+        "量子網絡",
+        "隨機排程",
+        "量子中繼器",
+        "長尾風險",
+        "穩健最佳化",
+        "蒙地卡羅模擬"
+      ],
+      "seconds": 550.0666666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-entanglement-expires/#research-film",
+        "en": "/research-blog/writing/when-entanglement-expires/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/47/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/47/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/47/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/47/en.html"
+      },
+      "articleDate": "2026-08-09",
+      "references": "/research-blog/films/ivory-kc-v3/47/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {

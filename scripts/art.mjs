@@ -57,6 +57,10 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  'when-starting-over-finds-the-target-faster':1,
  'from-pixels-to-patrols':5,
  'how-rare-is-a-flip':2,
+ 'when-entanglement-expires':0,
+ 'how-much-tail-risk-a-gaussian-model-hides':3,
+ 'when-an-american-put-should-be-exercised':1,
+ 'when-publication-count-selects-the-method':2,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -1056,6 +1060,117 @@ async function poster(v,wide=false){
     for(let u=b-.056;u>y+.028;u-=.045)line([[x,u],[x,u-.021]],3,.96,2.5)
    }
   }
+ }else if(id==='when-entanglement-expires'){
+  // Two disjoint joins. Both intermediate links have to wait one slot.
+  const span=wide?1.302:1.655,y=.602,keep=0.8824969025845955,F=0.7727541984265212
+  const station=i=>[span*(i/2-1),y],outer=t=>[-span*cos(pi*t),y-1.436*sin(pi*t)]
+  line([station(0),station(4)],3,.29,1.7)
+  for(let i=0;i<4;i++){
+   const link=t=>[span*((i+t)/2-1),y-.333*sin(pi*t)]
+   line(seq(52,link),3,.12,10)
+   line(seq(52,link),3,.69,2.7)
+  }
+  for(let i=0;i<44;i++)line(seq(5,t=>outer((i+.62*t)/44)),4,.50,2.6)
+  for(const s of [-1,1]){
+   const half=t=>[s*span*(1-t),y-.875*sin(pi*t)]
+   const run=seq(96,t=>half(t*keep))
+   line(run,2,.11,24);line(run,2,.26,11);line(run,2,1,4.8)
+   dot(...half(keep),7,2)
+   for(let i=1;i<=4;i++)dot(...half(keep+(1-keep)*i/5),5.3-.41*i,4,1-.065*i)
+  }
+  for(let i=0;i<=4;i++){
+   const [x,y]=station(i),joined=i%2===0,r=joined?20:13,c=joined?2:3
+   dot(x,y,r,0)
+   ring(x,y,r/250,r/250,c,.9,3.1)
+   dot(x,y,r*.48,i===2?4:c)
+  }
+  const [x,top]=outer(.5),a=top+7.7*(.8-F)
+  line([[-.117,top],[.117,top]],4,.91,3.5)
+  line([[0,top],[0,a]],4,.8,2.4)
+  dot(x,a,32,4,.12);ring(x,a,.081,.081,4,.58,2)
+  dot(x,a,11.7,4)
+ }else if(id==='how-much-tail-risk-a-gaussian-model-hides'){
+  // Variance-matched densities. Each of the enlarged tails carries one percent.
+  const w=wide?1.348:1.69,q=[2.326347874040863,2.6064635693842604],m=[2.6652142203456664,3.4488367600480845]
+  const ds=[x=>Math.exp(-x*x/2)/Math.sqrt(2*pi),x=>8/(3*pi*Math.sqrt(3)*(1+x*x/3)**3)]
+  const X=z=>w*(-.493+.154*z),Y=(d,z)=>.618-2.93*d(z)
+  line([[X(-3.24),.618],[X(3.24),.618]],4,.57,2)
+  for(const [j,d]of ds.entries()){
+   const c=j+2
+   const curve=seq(176,t=>[X(6.48*t-3.24),Y(d,6.48*t-3.24)])
+   line(curve,c,.13,15);line(curve,c,1,4.8)
+   const x=X(q[j])
+   line([[x,.618],[x,.23+j*.16]],j?3:4,.88,3.1)
+   if(j)line([[x-.04,.618],[x,.578],[x+.04,.618],[x,.658],[x-.04,.618]],3,1,3.2)
+   else dot(x,.618,7.3,4)
+  }
+  const at=x=>w*(.117+.872*(x-2.20)/2.65),scale=.693/ds[0](2.20)
+  for(const [i,d]of ds.entries()){
+   const c=i+2,y=-.15+.804*i,z=q[i],f=m[i],P=z=>[at(z),y-scale*d(z)]
+   const x=at(z),a=at(f)
+   line([[at(2.2),y],[at(4.85),y]],4,.50,2)
+   for(let k=0;k<45;k++){
+    const t=z+(4.85-z)*(k+.5)/45
+    line([[at(t),y],P(t)],c,.44,4.4)
+   }
+   const v=seq(141,t=>P(2.2+2.65*t))
+   line(v,c,.14,11);line(v,c,1,3.9)
+   line([[x,y],P(z)],4,.95,3.1)
+   line([[a,y],P(f)],4,.84,2.4)
+   dot(x,y,6.1,4)
+   line([[a,y+.01],[a-.059,y+.103],[a+.059,y+.103],[a,y+.01]],c,1,4.8)
+   dot(a,y+.068,5,c)
+  }
+ }else if(id==='when-an-american-put-should-be-exercised'){
+  // At contact the two strokes meet. At the kink their gap is the full value.
+  const w=wide?1.345:1.686,contact=71.7972,price=8.56494
+  const U=[[64,36],[71.7972,28.2028],[72,28.001848],[73,27.01892],[74,26.060869],[75,25.123734],[76,24.208034],[77,23.313924],[78,22.441626],[79,21.591293],[80,20.76288],[81,19.956328],[82,19.171464],[83,18.40818],[84,17.666348],[85,16.945644],[86,16.24572],[87,15.568268],[88,14.912111],[89,14.275814],[90,13.659028],[91,13.064302],[92,12.489005],[93,11.931991],[94,11.396662],[95,10.878755],[96,10.380434],[97,9.899925],[98,9.437713],[99,8.992932],[100,8.56494],[101,8.154697],[102,7.760419],[103,7.382058],[104,7.019233],[105,6.671775],[106,6.338372],[107,6.020215],[108,5.714711],[109,5.423583],[110,5.145247],[111,4.87874],[112,4.624841],[113,4.383047],[114,4.152082],[115,3.931723],[116,3.721661],[117,3.521592],[118,3.331778],[119,3.151141],[120,2.979339],[121,2.815938],[122,2.660625],[123,2.513031],[124,2.373417],[125,2.241107],[126,2.115567]]
+  const P=(s,v)=>[w*(2*(s-64)/62-1),.747-.042*v],floor=s=>P(s,Math.max(100-s,0))
+  const knee=floor(100),above=P(100,price),touch=floor(contact)
+  const base=[floor(64),knee,floor(126)]
+  const curve=U.map(([s,v])=>P(s,v))
+  for(const [s,v] of U)if(s>contact)line([floor(s),P(s,v)],3,.45,3.9)
+  line(base,2,.11,15);line(base,2,.95,4)
+  line(curve,3,.13,18);line(curve,3,.98,5.3)
+  line([floor(64),touch],4,.94,5.3)
+  line([knee,above],4,.18,16);line([knee,above],4,1,4.3)
+  for(const p of [knee,above]){
+   dot(...p,11,0);dot(...p,6.6,4)
+  }
+  dot(...touch,35,4,.14)
+  ring(...touch,.092,.092,4,.77,2.1)
+  dot(...touch,16,0);dot(...touch,11,4)
+ }else if(id==='when-publication-count-selects-the-method'){
+  // Two effort traces leaving a single stamped paper. Equal-width final compositions.
+  const w=wide?1.342:1.681,ts=[0,3,6,10,14,18,25,32,40,50,65,80,100,120,140,162,179],paths=[[0.6,0.51,0.43,0.31,0.2,0.11,0.06,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05],[0.6,0.61,0.63,0.66,0.69,0.72,0.76,0.8,0.82,0.85,0.86,0.86,0.86,0.86,0.86,0.85,0.87]],fractions=[0.9302,0.4187]
+  const left=-w,right=-.543*w,fold=right-.147*w
+  const top=-.70,bottom=.48
+  const sheet=[[left,top],[fold,top],[right,top+.247],[right,bottom],[left,bottom],[left,top]]
+  line(sheet,4,.12,14);line(sheet,4,.92,3.5)
+  line([[fold,top],[fold,top+.247],[right,top+.247]],4,.84,3.1)
+  for(let i=0;i<3;i++){
+   const y=-.469+i*.124
+   line([[left+.078*w,y],[fold-.051*w+(i%2)*.07*w,y]],4,.65,2.9)
+  }
+  for(let i=0;i<5;i++){
+   const x=left+w*(.082+i*.073)
+   line([[x,.298],[x,.097]],i<3?2:4,i<3?.92:.23,10)
+  }
+  const P=(t,e)=>[w*(-.543+.777*t/179),-.095+1.39*(.60-e)]
+  for(const [i,row]of paths.entries()){
+   const curve=row.map((e,j)=>P(ts[j],e)),c=i?2:3
+   line(curve,c,.11,21);line(curve,c,.98,4.7)
+   const [end,y]=curve.at(-1)
+   dot(end,y,7.7,c)
+   const a=.334*w,b=w,h=a+(b-a)*fractions[i]
+   for(const [p,q,color]of [[a,h,3],[h,b,2]]){
+    svg.push(`<rect x="${fixed(p*250)}" y="${fixed(y*250-24)}" width="${fixed((q-p)*250)}" height="48" fill="#${pal[color]}" opacity=".95"/>`)
+   }
+   line([[h,y-.093],[h,y+.093]],0,1,3.6)
+  }
+  const seal=P(0,.6)
+  dot(...seal,27,0);ring(...seal,.104,.104,4,.95,3)
+  dot(...seal,15,4)
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.
