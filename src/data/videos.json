@@ -2096,6 +2096,100 @@
       "references": "/research-blog/films/ivory-kc-v3/33/sources.html"
     },
     {
+      "id": "can-aggregate-observations-bound-an-epidemic",
+      "kind": "research",
+      "episode": "34",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "總數 19，藏了多少種分布？",
+        "en": "How much can a total of nineteen hide?"
+      },
+      "summary": {
+        "zh": "三個地區共有 19 人受感染。移動兩點，讓總數維持不變。即使總數完全準確，這個模擬仍容許多少種地區分布？",
+        "en": "Three regions report a total of 19 infections in a simulation. Move two points while keeping the sum fixed. How much can each region’s count vary even with an exact total?"
+      },
+      "topic": {
+        "zh": "區間估計",
+        "en": "Interval estimation"
+      },
+      "keywords": [
+        "只見總數，能否框住看不見的疫情？",
+        "Dynamical systems",
+        "Set-membership estimation",
+        "Data assimilation",
+        "Uncertainty",
+        "Mathematical modeling",
+        "動力系統",
+        "集合成員估計",
+        "資料同化",
+        "不確定性",
+        "數學建模"
+      ],
+      "seconds": 565.7166666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/can-aggregate-observations-bound-an-epidemic/#research-film",
+        "en": "/research-blog/writing/can-aggregate-observations-bound-an-epidemic/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/34/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/34/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/34/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/34/en.html"
+      },
+      "articleDate": "2026-09-12",
+      "references": "/research-blog/films/ivory-kc-v3/34/sources.html"
+    },
+    {
+      "id": "when-early-warnings-cannot-tell-the-difference",
+      "kind": "research",
+      "episode": "35",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "湖泊的記憶，還是天氣的記憶？",
+        "en": "Whose memory is the lake showing?"
+      },
+      "summary": {
+        "zh": "湖泊恢復得慢，還是天氣的影響持續得久？交換兩個速率，模擬水質讀數的分布完全一樣。把感測器移到上游，看看哪條曲線先下降。",
+        "en": "Is the lake slow to recover, or does the weather linger? Swap two rates and the simulated water quality readings have the same distribution. Move the sensor upstream and see which curve drops first."
+      },
+      "topic": {
+        "zh": "生態預警",
+        "en": "Ecological warnings"
+      },
+      "keywords": [
+        "當預警訊號分不清：生態系統變脆弱，還是環境擾動變持久？",
+        "Environmental modeling",
+        "Stochastic dynamics",
+        "Early warning signals",
+        "Identifiability",
+        "AI for science",
+        "環境建模",
+        "隨機動力學",
+        "預警訊號",
+        "可識別性",
+        "科學人工智能"
+      ],
+      "seconds": 457.6333333333333,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-early-warnings-cannot-tell-the-difference/#research-film",
+        "en": "/research-blog/writing/when-early-warnings-cannot-tell-the-difference/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/35/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/35/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/35/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/35/en.html"
+      },
+      "articleDate": "2026-09-09",
+      "references": "/research-blog/films/ivory-kc-v3/35/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
