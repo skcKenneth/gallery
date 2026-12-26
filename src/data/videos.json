@@ -2190,6 +2190,53 @@
       "references": "/research-blog/films/ivory-kc-v3/35/sources.html"
     },
     {
+      "id": "can-adhesion-alone-sort-cells-into-tissues",
+      "kind": "research",
+      "episode": "36",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "單靠黏附力能把細胞整理成組織嗎？",
+        "en": "Can Adhesion Alone Sort Cells into Tissues?"
+      },
+      "summary": {
+        "zh": "兩幅風車拼圖都有十二條異類接邊。為甚麼圓點在其中一幅佔去的外圍邊長是另一幅的三倍？沿着邊界數一遍，再改變排列。",
+        "en": "Both pinwheels have twelve edges where unlike tiles meet. Why do circles cover three times as much of the rim in one picture? Trace the edges, then change the arrangement."
+      },
+      "topic": {
+        "zh": "格點模型",
+        "en": "Lattice models"
+      },
+      "keywords": [
+        "單靠黏附力能把細胞整理成組織嗎？",
+        "Cell sorting",
+        "differential adhesion",
+        "cellular Potts model",
+        "morphogenesis",
+        "computational biology",
+        "細胞分選",
+        "差異黏附",
+        "細胞 Potts 模型",
+        "形態發生",
+        "計算生物學"
+      ],
+      "seconds": 502.1666666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/can-adhesion-alone-sort-cells-into-tissues/#research-film",
+        "en": "/research-blog/writing/can-adhesion-alone-sort-cells-into-tissues/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/36/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/36/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/36/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/36/en.html"
+      },
+      "articleDate": "2026-08-02",
+      "references": "/research-blog/films/ivory-kc-v3/36/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
