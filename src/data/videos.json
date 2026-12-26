@@ -1920,6 +1920,53 @@
       "references": "/research-blog/films/ivory-kc-v3/29/sources.html"
     },
     {
+      "id": "the-alarm-before-the-heat",
+      "kind": "research",
+      "episode": "30",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "熱升高之前的警報",
+        "en": "The Alarm Before the Heat"
+      },
+      "summary": {
+        "zh": "讀數上升，是電芯升溫，還是感測器在漂移？在 16 個電芯的模擬中移動警報門檻，看看提早預警會帶來多少次誤報。",
+        "en": "Is a cell warming up, or is its sensor drifting? Adjust the alarm threshold in a simulation of 16 cells and compare early warnings with false alarms."
+      },
+      "topic": {
+        "zh": "異常偵測",
+        "en": "Change detection"
+      },
+      "keywords": [
+        "熱升高之前的警報",
+        "battery monitoring",
+        "change detection",
+        "graph signal processing",
+        "reliability",
+        "uncertainty",
+        "電池監測",
+        "變化偵測",
+        "圖訊號處理",
+        "可靠度",
+        "不確定性"
+      ],
+      "seconds": 490.8,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/the-alarm-before-the-heat/#research-film",
+        "en": "/research-blog/writing/the-alarm-before-the-heat/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/30/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/30/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/30/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/30/en.html"
+      },
+      "articleDate": "2026-07-13",
+      "references": "/research-blog/films/ivory-kc-v3/30/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {

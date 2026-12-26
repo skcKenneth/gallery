@@ -40,6 +40,12 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  'when-one-reactor-has-three-temperatures':4,
  'robust-cstr-safety-envelope':2,
  'when-the-timetable-lies':3,
+ 'the-alarm-before-the-heat':4,
+ 'growing-domain-turing-topology':0,
+ 'heterogeneous-morphoelastic-folding':5,
+ 'sparse-wave-blocking-excitable-media':1,
+ 'can-aggregate-observations-bound-an-epidemic':3,
+ 'when-early-warnings-cannot-tell-the-difference':7,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -603,6 +609,153 @@ async function poster(v,wide=false){
     const a=i*pi*(3-Math.sqrt(5)),m=.284*Math.sqrt((i+.45)/n)
     dot(x+m*cos(a),y+m*sin(a),9.2,c)
    }
+  }
+ }else if(id==='the-alarm-before-the-heat'){
+  // The centred positive readings of the 4 × 4 teaching example.
+  // The four direct neighbours feed the high central cell. Cell 12 is missing.
+  const r=wide?.397:.463,p=[0,0.8,0.3,0,0.6,2,1.4,0,0,1.2,0.15,0,0,0,0,0]
+  const base=i=>[r*(i%4-(i>>2)),.166+.207*(i%4+(i>>2)-3)]
+  const cap=i=>[base(i)[0],base(i)[1]-.191-.103*p[i]]
+  for(let i=0;i<16;i++)for(const j of [i+1,i+4]){
+   if(j>=16||j===i+1&&i%4===3)continue
+   const focus=i===5||j===5
+   line([base(i),base(j)],focus?3:2,focus?.97:.62,focus?4.3:2.3)
+  }
+  for(let i=0;i<16;i++){
+   const [x,y]=base(i),a=cap(i)[1],c=i===5?4:p[i]>0?3:2
+   const R=wide?.15:.175
+   ring(x,y,R,.083,c,.72,1.8)
+   for(let k=-1;k<=1;k+=2)line([[x+k*R,y],[x+k*R,a]],c,.83,2)
+   if(i===12){
+    line([[x-.074,a-.037],[x+.074,a+.037]],4,.77,2.7)
+    line([[x-.074,a+.037],[x+.074,a-.037]],4,.77,2.7)
+   }else{
+    const n=3+Math.round(4*p[i])
+    for(let j=1;j<n;j++)ring(x,y+(a-y)*j/n,R,.083,c,.29+.039*p[i],1.65)
+    dot(x,a,6+3.25*p[i],c)
+   }
+   ring(x,a,R,.083,c,1,3.4)
+  }
+  for(const i of [1,4,6,9]){
+   const [x,y]=cap(i),d=cap(5)[1]-y
+   line(seq(34,t=>[x*(1-t),y+t*d-.154*sin(pi*t)]),4,.87,2.1)
+  }
+  ring(...cap(5),.114,.054,4,1,2.6)
+ }else if(id==='growing-domain-turing-topology'){
+  // One terminal strip at 160 cell centres, swept in depth for readability.
+  // Nine marked peaks. The separate lower cosine is mode thirteen.
+  const u=[20371,24574,34608,53596,84841,127802,173077,204256,208682,185539,145231,102693,68710,46397,34121,29420,30980,39145,55742,83038,121195,164999,203635,225269,221872,192278,145390,97460,60849,37999,25544,19519,17313,17729,20672,26953,38133,55951,80689,108766,132561,145255,146341,141238,136724,137582,145682,159865,175523,184595,178123,152513,114685,77588,49861,32549,22924,18062,16050,15994,17836,22311,31046,46511,71028,103938,138508,164156,174703,172719,165627,160185,159967,164958,171539,172913,161750,135791,101481,69253,45449,30490,22026,17633,15708,15476,16849,20415,27560,40579,62149,93182,129365,160978,179720,185233,183394,180612,180219,181457,179772,168757,144738,111371,77859,51576,34279,24145,18690,16076,15292,16024,18587,24008,34174,51692,78591,113307,148442,174488,187416,190571,189949,189447,188894,184189,169590,142545,107754,74434,49097,32744,23280,18240,15883,15287,16211,19042,24890,35725,54155,81978,117130,151916,177317,190139,193970,194274,193960,191737,182835,162344,130504,94624,63637,41781,28371,20882,17051,15458]
+  const peaks=[8,23,42,49,68,75,95,121,147],width=wide?2.484:3.07
+  const P=(i,v)=>[width*((i+.5)/160-.5)+.28*(v-.5),.213-.45*u[i]/1e5+.294*v]
+  for(let j=0;j<=21;j++)line(u.map((_,i)=>P(i,j/21)),j===0?4:2,j===0?1:.31+.48*j/21,j===0?3.3:1.58)
+  for(let i=0;i<160;i+=4)line([P(i,0),P(i,1)],3,.39,1.5)
+  for(const i of peaks){
+   const a=P(i,0)
+   dot(...a,9.5,0);dot(...a,6.7,i===42?3:4)
+  }
+  ring(...P(42,0),.065,.065,3,1,2.9)
+  line(seq(260,t=>[width*(t-.5),.719-.117*cos(13*pi*t)]),3,.94,3.7)
+  for(let i=0;i<=13;i++)dot(width*(i/13-.5),.719-.117*cos(i*pi),5.5,4)
+ }else if(id==='heterogeneous-morphoelastic-folding'){
+  // Two independent equilibria. Depth is graphical. No interpolated solution.
+  const profiles=[[-55,45391316736,2,17,-7,-173191225,1,-1,1,3721876,0,0,0,-115499,0,0,0,4252,0,0,0,-172],[-13859522745,18304002313,128022182,18639862,-44922226,-166948038,31842492,-2960941,6017968,2945318,369782,-185096,317067,-210479,224867,-53613,110583,-24976,61675,-17579,37527,-11099]]
+  const w=wide?2.55:3.117,X=t=>w*(t-.5)
+  const y=(u,t)=>-.091-12.23*u.reduce((s,a,j)=>s+a*sin((j+1)*pi*t),0)/1e12
+  for(const [k,u] of profiles.entries()){
+   const p=(t,z)=>[X(t)+.187*z,y(u,t)-.197*z]
+   const c=k?2:3
+   for(let j=14;j>=0;j--)line(seq(300,t=>p(t,j/14)),c,j===0?1:.4+.2*j/14,j===0?4.15:1.55)
+   for(let j=0;j<=64;j++)line([p(j/64,0),p(j/64,1)],c,.51,1.45)
+   for(const index of (k?[61,214]:[75,225])){
+    const a=p(index/300,0)
+    dot(...a,11,0);dot(...a,7.3,k?4:3)
+    ring(...a,.057,.057,c,.95,2.2)
+   }
+  }
+  for(const [i,peak] of [61/300,214/300].entries()){
+   const x=X(peak),h=.772,t=.25+i*.5
+   line([[X(t),y(profiles[0],t)+.061],[X(t),h+.044]],3,.56,1.9)
+   line([[x,y(profiles[1],peak)+.061],[x,h]],4,.69,2.35)
+   for(const j of [0,1]){
+    const a=X(.125+j*.25+i*.5)
+    line([[a,h],[x,h]],j?2:3,1,6.3)
+    dot(a,h,7.8,4)
+   }
+   dot(x,h,10,0);dot(x,h,6.5,4)
+  }
+ }else if(id==='sparse-wave-blocking-excitable-media'){
+  // Last crossing at 0.10, 0.45 and 0.80 for the two reference runs.
+  // Sampled from model times 30 to 84. The rectangle marks the local pulse.
+  const edge=[
+   [2539024,2643871,2748574,2854124,2959934,3065565,3171027,3276329,3381478,3486483,3591349,3696084,3800912,3906798,4012508,4118049,4223430,4328657,4433737,4538676,4643481,4748159,4853563,4959368,5065002,5170470,5275781,5380942],
+   [2245817,2351073,2456403,2561693,2666949,2772179,2877390,2982590,3087786,3192985,3298195,3403491,3508793,3614060,3719298,3824515,3929718,4034913,4140108,4245310,4350538,4455863,4561148,4666401,4771628,4876838,4982036,5087231],
+   [1998411,2103390,2208143,2313013,2418005,2523124,2628377,2733772,2839317,2945019,3050697,3155419,3260246,3365185,3470244,3575430,3680752,3786217,3891834,3997611,4102788,4207557,4312434,4417426,4522541,4627787,4733172,4838703],
+   [2539024,2643871,2748574,2854124,2959934,3065565,3171027,3276329,3228899,3127595,3099770,3081732,3103928,3190886,3299482,3427298,3557733,3681819,3796529,3909838,4021909,4132292,4241196,4348836,4457170,4564781,4671568,4777739],
+   [2245817,2351073,2456403,2561693,2666949,2772179,2877390,2982590,3071156,3037048,3005004,2978954,2966491,2996122,3052655,3134349,3240053,3361531,3487796,3611113,3728314,3841020,3951047,4059500,4166734,4273215,4379230,4484954],
+   [1998411,2103390,2208143,2313013,2418005,2523124,2628377,2733772,2839295,2879942,2851283,2812380,2776176,2762095,2775408,2818062,2901466,3036731,3203852,3354400,3486359,3605941,3715185,3820825,3925347,4029717,4134282,4239143]
+  ]
+  const X=x=>(x-34.8)*(wide?.07:.083),Y=t=>(t-57)*.0316
+  const P=(j,t)=>[X(edge[j][t]/1e5),Y(30+2*t)]
+  for(const x of [24,34,48])line([[X(x),Y(30)],[X(x),Y(84)]],4,.44,1.9)
+  for(const [j,c] of [[0,2],[3,3]]){
+   for(let i=0;i<=27;i++)line([P(j,i),P(j+2,i)],c,.66,2.35)
+   for(const k of [0,2,1])line(edge[j].map((_,i)=>P(j+k,i)),c,k===1?1:.54,k===1?4.6:2.25)
+   for(let k=1;k<8;k++){
+    const d=k/8
+    line(seq(27,(_,i)=>[P(j,i)[0]*(1-d)+P(j+2,i)[0]*d,P(j,i)[1]]),c,.28,1.5)
+   }
+   for(let i=0;i<=27;i+=3){
+    const p=P(j+1,i)
+    dot(...p,8,0);dot(...p,5.7,j?4:2)
+   }
+  }
+  const R=(x,t)=>[X(x),Y(t)]
+  for(let i=1;i<16;i++)line([R(31.5+5*i/16,45.56),R(31.5+5*i/16,52.76)],4,.5,1.65)
+  line([R(31.5,45.56),R(36.5,45.56),R(36.5,52.76),R(31.5,52.76),R(31.5,45.56)],4,1,3.1)
+  for(const [x,t] of [[24,32.96],[48,78.56]]){
+   const p=R(x,t)
+   ring(...p,.081,.081,4,1,2.8);dot(...p,8.5,0);dot(...p,5.5,4)
+  }
+ }else if(id==='can-aggregate-observations-bound-an-epidemic'){
+  // The aggregate 19 cuts the ±2 box around (8,5,6). Integer slices of
+  // the box show which allocations keep this total fixed.
+  const a=wide?.324:.394
+  const P=(x,y,z)=>[a*(x-y)+.075*z,.14*x+.09*y-.179*z]
+  const I=[-2,-1,0,1,2]
+  for(const i of I)for(const j of I){
+   const c=Math.abs(i)===2&&Math.abs(j)===2
+   for(const H of [k=>P(k,i,j),k=>P(i,k,j),k=>P(i,j,k)])line([H(-2),H(2)],2,c?.84:.27,c?2.7:1.35)
+   for(const k of I)if(i+j+k!==0)dot(...P(i,j,k),3.4,2,.52)
+  }
+  for(const k of I){
+   const lo=Math.max(-2,-2-k),hi=Math.min(2,2-k)
+   for(const H of [i=>P(k,i,-k-i),i=>P(i,k,-k-i),i=>P(i,-k-i,k)])line([H(lo),H(hi)],3,.78,2.7)
+  }
+  line([P(0,0,0),P(2,-2,0)],4,1,6)
+  for(const x of I)for(const y of I)if(Math.abs(x+y)<=2){
+   const p=P(x,y,-x-y)
+   dot(...p,11,0);dot(...p,7.8,x+y===0?4:3)
+  }
+  for(const k of [0,2])ring(...P(k,-k,0),.072,.072,4,1,2.7)
+ }else if(id==='when-early-warnings-cannot-tell-the-difference'){
+  // Equal passive correlation via rate exchange. The two normalized
+  // responses to a lift of X alone split on the same scale.
+  const rho=t=>(Math.exp(-.1*t)-.1*Math.exp(-t))/.9
+  const c=rho(3),x=wide?-.72:-.84,r=wide?.59:.716
+  const ellipse=(u,z)=>[x+r*z*cos(tau*u),-r*z*(c*cos(tau*u)+Math.sqrt(1-c*c)*sin(tau*u))]
+  for(let j=1;j<=16;j++)line(seq(160,u=>ellipse(u,j/16)),j===16?4:2,.37+.57*j/16,j===16?3.65:1.82)
+  for(let j=0;j<12;j++)dot(...ellipse(j/12,1),5.9,4)
+  const w=wide?1.295:1.55
+  const P=(t,f)=>[.015+w*t/12,.755-1.51*f(t)]
+  const A=t=>Math.exp(-.1*t),B=t=>Math.exp(-t)
+  for(let i=1;i<=66;i++){
+   const t=i*12/66
+   line([P(t,A),P(t,B)],i<17?2:3,.56,1.9)
+  }
+  for(const [f,k] of [[A,2],[B,3],[rho,4]])line(seq(192,u=>P(12*u,f)),k,1,3.95)
+  line([P(3,rho),P(3,B)],4,.94,3)
+  for(const [f,k] of [[A,2],[B,3],[rho,4]]){
+   dot(...P(3,f),10,0);dot(...P(3,f),7.5,k)
   }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
