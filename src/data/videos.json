@@ -2331,6 +2331,102 @@
       "references": "/research-blog/films/ivory-kc-v3/38/sources.html"
     },
     {
+      "id": "tracking-mains-noise-without-losing-the-muscle-signal",
+      "kind": "research",
+      "episode": "39",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "追蹤市電噪聲，同時保留肌電訊號",
+        "en": "Tracking Mains Noise without Losing the Muscle Signal"
+      },
+      "summary": {
+        "zh": "把想保留的訊號從 128 Hz 移到 100 Hz，正好遇上市電噪聲的二次諧波。同一個濾波器在合成測試中表現良好，為甚麼連有用的訊號也消掉了？",
+        "en": "Move a tone from 128 to 100 Hz, right onto the second harmonic of the hum. Why does a filter that scores well on synthetic traces erase the tone you want?"
+      },
+      "topic": {
+        "zh": "訊號處理",
+        "en": "Signal processing"
+      },
+      "keywords": [
+        "追蹤市電噪聲，同時保留肌電訊號",
+        "surface EMG",
+        "biomedical signal processing",
+        "adaptive filtering",
+        "power-line interference",
+        "real-time systems",
+        "envelope estimation",
+        "表面肌電",
+        "生物醫學訊號處理",
+        "自適應濾波",
+        "市電干擾",
+        "即時系統",
+        "包絡估計"
+      ],
+      "seconds": 511.1333333333333,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/tracking-mains-noise-without-losing-the-muscle-signal/#research-film",
+        "en": "/research-blog/writing/tracking-mains-noise-without-losing-the-muscle-signal/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/39/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/39/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/39/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/39/en.html"
+      },
+      "articleDate": "2026-07-30",
+      "references": "/research-blog/films/ivory-kc-v3/39/sources.html"
+    },
+    {
+      "id": "when-michaelis-menten-stops-being-valid",
+      "kind": "research",
+      "episode": "40",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "Michaelis-Menten 何時不再有效",
+        "en": "When Michaelis-Menten Stops Being Valid"
+      },
+      "summary": {
+        "zh": "兩條曲線的終點很接近，哪一條先走到一半？把尺轉過來，看看為甚麼高度差合格，到達時間卻超限。",
+        "en": "Two curves finish side by side. Which one got halfway first? Turn the ruler to see how a close fit can miss the timing."
+      },
+      "topic": {
+        "zh": "模型近似",
+        "en": "Model approximation"
+      },
+      "keywords": [
+        "Michaelis-Menten 何時不再有效",
+        "enzyme kinetics",
+        "model reduction",
+        "quasi-steady-state approximation",
+        "singular perturbation",
+        "slow manifolds",
+        "酶動力學",
+        "模型降階",
+        "準穩態近似",
+        "奇異攝動",
+        "慢流形"
+      ],
+      "seconds": 489.45,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/when-michaelis-menten-stops-being-valid/#research-film",
+        "en": "/research-blog/writing/when-michaelis-menten-stops-being-valid/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/40/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/40/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/40/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/40/en.html"
+      },
+      "articleDate": "2026-07-30",
+      "references": "/research-blog/films/ivory-kc-v3/40/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
