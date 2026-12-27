@@ -73,6 +73,8 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  '2025-12-19-blog-post-4':5,
  '2025-11-22-blog-post-3':3,
  '2025-11-02-blog-post-2':0,
+ '2025-10-31-blog-post-8':1,
+ '2025-10-28-blog-post-7':6,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -1867,6 +1869,122 @@ async function poster(v,wide=false){
    line([row(-4),row(4)],3,.91,2.7)
    for(let k=0;k<=n;k++)mark(row(8*k/n-4),k===0||k===n)
   }
+ }else if(id==='2025-10-31-blog-post-8'){
+  // Exact two-mode heat profiles. Faint curves precede the final measurement.
+  const W=wide?1.341:1.693,T=0.35,k=0.1,B=0.75,n=14
+  const temp=(x,s,t)=>Math.exp(-k*pi*pi*t)*sin(pi*x)+s*B*Math.exp(-4*k*pi*pi*t)*sin(tau*x)
+  const P=(x,u)=>[W*(2*x-1),.373-.774*u]
+  const profile=(s,t)=>seq(256,x=>P(x,temp(x,s,t)))
+  for(let i=0;i<=16;i++){
+   const x=i/16
+   line([P(x,0),P(x,1.52)],2,i%4?.082:.16,1.45)
+  }
+  line([P(0,0),P(1,0)],4,.46,2.1)
+  for(let i=0;i<n;i++)for(const s of [1,-1]){
+   line(profile(s,i*T/n),s>0?2:3,.27+.26*i/n,i?1.74:2.73)
+  }
+  for(const s of [1,-1]){
+   const c=s>0?2:3,pts=profile(s,T)
+   line(pts,c,.19,14)
+   line(pts,c,1,5.1)
+  }
+  // Center probe, both predictions coincide. The gold bracket measures their separation at x=1/4.
+  const mid=P(.5,temp(.5,1,T))
+  const bulb=[0,.368],top=mid[1]+.169
+  line([[0,mid[1]],[0,top]],4,.96,2.7)
+  const glass=seq(40,t=>[-.043*cos(pi*t),top-.043*sin(pi*t)])
+  line([[-.043,.289],...glass,[.043,.289]],4,.98,3)
+  for(let j=0;j<5;j++){
+   const y=top+.037+.047*j
+   line([[.059,y],[j%2?.084:.106,y]],4,.85,2.1)
+  }
+  ring(...bulb,.087,.087,4,.99,3.5)
+  dot(...bulb,12.8,4,.98)
+  line([bulb,[0,top+.062]],4,.99,5.2)
+  dot(...mid,17,0,.88)
+  dot(...mid,8.8,4)
+  ring(...mid,.081,.081,4,.99,2.8)
+  const [a,b]=[1,-1].map(s=>P(.25,temp(.25,s,T))),x=a[0]-.085
+  line([[x+.042,a[1]],[x,a[1]],[x,b[1]],[x+.042,b[1]]],4,.98,3.9)
+  for(const [j,p] of [a,b].entries()){
+   dot(...p,13,0,.93)
+   dot(...p,8.7,j?3:2)
+  }
+  // Two heat strips on identical scales. Opacity encodes the final temperature.
+  for(const [j,s] of [1,-1].entries()){
+   const y=.632+j*.178,c=j?3:2
+   for(let i=0;i<112;i++){
+    const u=(i+.5)/112,x=W*(2*u-1)
+    line([[x,y-.052],[x,y+.052]],c,.12+temp(u,s,T),W*3.58)
+   }
+   line([[-W,y-.075],[W,y-.075],[W,y+.075],[-W,y+.075],[-W,y-.075]],c,.68,1.89)
+   for(const u of [.25,.5])line([[W*(2*u-1),y-.072],[W*(2*u-1),y+.072]],4,.97,3.7)
+  }
+ }else if(id==='2025-10-28-blog-post-7'){
+  // Empty resource well and a bead passing to the visitor under the model's accounting rule.
+  const W=wide?1.329:1.676
+  const world=([x,y])=>[W*x,y]
+  const draw=(pts,...style)=>line(pts.map(world),...style)
+  const cx=-.664,y=-.081,r=.337,h=.168
+  const lip=(a,dy=0,k=1)=>[cx+k*r*cos(a),y+dy+k*h*sin(a)]
+  for(let i=0;i<6;i++){
+   const u=i/5
+   draw(seq(80,t=>lip(t*pi,.615*u,.91)),3,.36+.4*u,i===5?3:1.91)
+  }
+  for(let i=0;i<=12;i++){
+   const a=i*pi/12
+   draw([lip(a,.045,.91),lip(a,.615,.91)],3,i%12?.41:.94,i%12?1.9:3.25)
+  }
+  for(const v of [0,.061])draw(seq(128,t=>lip(t*tau,v)),3,.94,3.3)
+  for(let i=1;i<=5;i++){
+   const k=1-i*.117
+   draw(seq(120,t=>lip(t*tau,0,k)),2,.86-.112*i,2.4)
+  }
+  for(let j=0;j<40;j++){
+   const a=tau*j/40
+   draw([lip(a,.001),lip(a,.036)],3,.83,1.64)
+  }
+  const courier=t=>[cx+.487*t,y-.036*t-.713*sin(pi*t)]
+  draw(seq(128,courier),4,.23,2.9)
+  for(let j=0;j<15;j++)draw(seq(5,t=>courier((j+.51*t)/15)),4,.87,2.8)
+  const bead=world(courier(.527))
+  for(const [v,o] of [[23,.14],[16,.34],[10,.99]])dot(...bead,v,4,o)
+  const visitor=world([-.126,y-.036])
+  const body=[[-.105,0],[.077,-.099],[.044,0],[.077,.099],[-.105,0]]
+  ring(...visitor,.146,.146,2,.29,2)
+  line(body.map(([a,b])=>[visitor[0]+a,visitor[1]+b]),2,.98,4.8)
+  dot(...visitor,4.2,4)
+  // Thirty-eight successive requests. Teal encodes n, gold is the unchanging extra half.
+  const start=5,steps=38
+  const chart=(j,v)=>[W*(.041+.941*j/(steps-1)),.236-.184*v]
+  const series=Array.from({length:steps},(_,i)=>Math.max(0,(start+.5)*.92**i-.5))
+  for(let j=0;j<=5;j++)line([chart(0,j),chart(steps-1,j)],2,.25,1.37)
+  for(const [i,v] of series.entries()){
+   if(v>0)line([chart(i,0),chart(i,v)],3,.64,4.65)
+   line([chart(i,v),chart(i,v+.5)],4,.91,4.65)
+  }
+  const stock=series.map((v,i)=>chart(i,v)),available=series.map((v,i)=>chart(i,v+.5))
+  line(stock,3,.99,3.1)
+  line(available,4,.99,3.1)
+  for(const i of [0,29,37]){
+   dot(...stock[i],6.25,3)
+   dot(...available[i],6.25,4)
+  }
+  // Enlarge the final half unit. The first 8 percent of that strip is 0.04.
+  const lo=.043,hi=.982,unit=t=>W*(lo+t*(hi-lo))
+  const row=t=>[unit(t),.659]
+  const half=chart(steps-1,.25),leader=half[0]+.046
+  line([[leader,stock.at(-1)[1]],[leader,available.at(-1)[1]]],4,.98,2.55)
+  line([[leader,half[1]],[leader+.038,half[1]],[leader+.038,.402],[unit(.5),.402],[unit(.5),.551]],4,.83,2.38)
+  svg.push('<g stroke-linecap="butt">')
+  line([row(0),row(1)],4,.29,27)
+  line([row(0),row(.08)],4,1,27)
+  svg.push('</g>')
+  for(let i=0;i<=25;i++){
+   const x=unit(i/25)
+   line([[x,.603],[x,.715]],0,.87,2.15)
+  }
+  line([[unit(0),.763],[unit(0),.827],[unit(.08),.827],[unit(.08),.763]],4,.99,3.4)
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.

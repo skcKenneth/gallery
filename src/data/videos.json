@@ -3468,6 +3468,52 @@
       "references": "/research-blog/films/ivory-kc-v3/62/sources.html"
     },
     {
+      "id": "2025-10-31-blog-post-8",
+      "kind": "research",
+      "episode": "63",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "一支溫度計看不見哪一道波？",
+        "en": "Which Wave Can a Thermometer Miss?"
+      },
+      "summary": {
+        "zh": "兩條熱分佈曲線左右相反，中央溫度計卻一直讀到同一個數。把感測器移到四分之一處，再改變網格與雜訊，看看原本隱藏的波何時現形。",
+        "en": "Two mirrored temperature profiles give the same reading at the center. Move a sensor to one quarter, change the grid and noise, and see what it takes to recover the hidden wave."
+      },
+      "topic": {
+        "zh": "神經算子與反問題",
+        "en": "Neural operators and inverse problems"
+      },
+      "keywords": [
+        "神經算子反問題：多保真學習、PDE 約束與不確定性",
+        "Neural Operators",
+        "Inverse Problems",
+        "Multi-Fidelity Learning",
+        "PDEs",
+        "Deep Learning",
+        "神經算子",
+        "反問題",
+        "偏微分方程",
+        "多保真學習"
+      ],
+      "seconds": 504.31666666666666,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-10-31-blog-post-8/#research-film",
+        "en": "/research-blog/writing/2025-10-31-blog-post-8/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/63/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/63/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/63/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/63/en.html"
+      },
+      "articleDate": "2025-10-31",
+      "references": "/research-blog/films/ivory-kc-v3/63/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
