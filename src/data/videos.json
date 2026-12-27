@@ -3178,6 +3178,55 @@
       "references": "/research-blog/films/ivory-kc-v3/56/sources.html"
     },
     {
+      "id": "2026-01-10-blog-post-2",
+      "kind": "research",
+      "episode": "57",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "車向前走，塞車為甚麼向後傳？",
+        "en": "Why Does a Traffic Jam Travel Backward?"
+      },
+      "summary": {
+        "zh": "金色車一直向前，後車的煞車燈卻往後亮起。把每架車最慢的一刻標在圖上，再換掉每五架車中的一架，看看減速波還剩多少。",
+        "en": "The gold car moves forward while brake lights sweep backward. Mark where each car slows most, then change one car in five and measure how much of the disturbance remains."
+      },
+      "topic": {
+        "zh": "交通動力學",
+        "en": "Traffic dynamics"
+      },
+      "keywords": [
+        "高速公路上的幽靈塞車：以 IDM 與 MOBIL 量化自動駕駛穩定效應",
+        "Agent-Based Modeling",
+        "Traffic Engineering",
+        "Python",
+        "Differential Equations",
+        "Autonomous Vehicles",
+        "Complex Systems",
+        "Numerical Simulation",
+        "代理模型",
+        "交通工程",
+        "微分方程",
+        "自動駕駛",
+        "複雜系統"
+      ],
+      "seconds": 526.3333333333334,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2026-01-10-blog-post-2/#research-film",
+        "en": "/research-blog/writing/2026-01-10-blog-post-2/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/57/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/57/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/57/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/57/en.html"
+      },
+      "articleDate": "2026-01-10",
+      "references": "/research-blog/films/ivory-kc-v3/57/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
