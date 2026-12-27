@@ -3128,6 +3128,56 @@
       "references": "/research-blog/films/ivory-kc-v3/55/sources.html"
     },
     {
+      "id": "2026-01-17-blog-post-1",
+      "kind": "research",
+      "episode": "56",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "凱斯勒臨界線：以平行化 Cowell 公式模擬軌道碎片級聯",
+        "en": "The Kessler Horizon: A Deep Dive into Modeling Orbital Debris Cascades with Parallelized Cowell’s Formulation"
+      },
+      "summary": {
+        "zh": "把同一百個點疊在一起，讓每個點用稍微不同的時間走完一圈。等到 24 格全亮，碎片多了多少？切換週期再數一次，看看原程式能否模擬下一次碰撞。",
+        "en": "Start 100 dots together and let their periods differ by a few minutes. Once all 24 sectors light up, how many fragments have appeared? Switch periods and count again to see what a single-breakup model can tell us."
+      },
+      "topic": {
+        "zh": "軌道力學",
+        "en": "Orbital mechanics"
+      },
+      "keywords": [
+        "凱斯勒臨界線：以平行化 Cowell 公式模擬軌道碎片級聯",
+        "Orbital Mechanics",
+        "Python",
+        "Differential Equations",
+        "Kessler Syndrome",
+        "High Performance Computing",
+        "Visualization",
+        "Space Safety",
+        "Astrodynamics",
+        "軌道力學",
+        "微分方程",
+        "凱斯勒效應",
+        "高效能計算",
+        "太空安全"
+      ],
+      "seconds": 551.35,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2026-01-17-blog-post-1/#research-film",
+        "en": "/research-blog/writing/2026-01-17-blog-post-1/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/56/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/56/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/56/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/56/en.html"
+      },
+      "articleDate": "2026-01-17",
+      "references": "/research-blog/films/ivory-kc-v3/56/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
