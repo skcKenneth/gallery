@@ -3421,6 +3421,53 @@
       "references": "/research-blog/films/ivory-kc-v3/61/sources.html"
     },
     {
+      "id": "2025-11-02-blog-post-2",
+      "kind": "research",
+      "episode": "62",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "自主衛星避碰：多代理軌道動力學與微分博弈",
+        "en": "Autonomous Satellite Collision Avoidance: A Differential Game Approach to Multi-Agent Orbital Dynamics and Strategic Maneuver Optimization"
+      },
+      "summary": {
+        "zh": "兩顆衛星只擦身而過一次，計數器為甚麼可以報零、一次或七次？沿着同一條弦改變取樣，再重播一對合成衛星，看看距離、記錄次數和碰撞概率各自回答甚麼問題。",
+        "en": "How can one pass register zero, one or seven times? Sample a chord, then replay two synthetic satellites to separate a distance measurement, a count of records and a probability."
+      },
+      "topic": {
+        "zh": "衛星交會與取樣",
+        "en": "Satellite encounters and sampling"
+      },
+      "keywords": [
+        "自主衛星避碰：多代理軌道動力學與微分博弈",
+        "Differential Game Theory",
+        "Orbital Dynamics",
+        "Multi-Agent Systems",
+        "Collision Avoidance",
+        "Nash Equilibrium",
+        "Riccati Equations",
+        "微分博弈",
+        "軌道動力學",
+        "多代理系統",
+        "避碰"
+      ],
+      "seconds": 491.8333333333333,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-11-02-blog-post-2/#research-film",
+        "en": "/research-blog/writing/2025-11-02-blog-post-2/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/62/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/62/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/62/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/62/en.html"
+      },
+      "articleDate": "2025-11-02",
+      "references": "/research-blog/films/ivory-kc-v3/62/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
