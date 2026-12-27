@@ -75,7 +75,10 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  '2025-11-02-blog-post-2':0,
  '2025-10-31-blog-post-8':1,
  '2025-10-28-blog-post-7':6,
+ '2025-10-25-blog-post-6':8,
+ '2025-10-05-blog-post-2':0,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
+shades.push([...shades[5],shades[6][2],shades[3][3]])
 async function poster(v,wide=false){
  const {id}=v
  const seed=[...id].reduce((n,l)=>(n*31+l.charCodeAt(0))%997,0)
@@ -1985,6 +1988,105 @@ async function poster(v,wide=false){
    line([[x,.603],[x,.715]],0,.87,2.15)
   }
   line([[unit(0),.763],[unit(0),.827],[unit(.08),.827],[unit(.08),.763]],4,.99,3.4)
+ }else if(id==='2025-10-25-blog-post-6'){
+  // The same eight people, with all eleven links from three layers drawn together.
+  const W=wide?1.316:1.676
+  const nodes=[[-.964,-.324],[-.58,-.324],[-.414,.089],[-.012,.238],[.372,.101],[.717,-.057],[.016,-.777],[.972,-.344]]
+  const point=i=>[W*nodes[i][0],nodes[i][1]]
+  const edges=[[[0,1],[1,2],[2,3],[3,4],[4,5],[5,7]],[[1,6],[2,6],[4,6]],[[6,7],[3,6]]],colors=[2,5,3]
+  for(const [k,group]of edges.entries())for(const [a,b]of group){
+   const p=point(a),q=point(b),lit=k===0||a===1||b===7
+   if(lit)line([p,q],colors[k],.17,15)
+   line([p,q],colors[k],lit?.99:.42,lit?4.6:2.1)
+  }
+  for(const [i,c]of [6,2,2,2,2,2,5,4].entries()){
+   const [x,y]=point(i),r=i===7?.096:i===0?.076:.056
+   if(i===1||i===6)ring(x,y,.105,.105,4,.76,2.25)
+   dot(x,y,250*(r+.015),0)
+   ring(x,y,r,r,c,.99,3.85)
+   dot(x,y,i===0?12:7.5,c)
+  }
+  const note=[W*(-.964-.58)/2,-.324]
+  const mail=pts=>line(pts.map(([x,y])=>[note[0]+x,note[1]+y]),4,.99,3.25)
+  line([[note[0]-.069,note[1]],[note[0]+.069,note[1]]],0,1,32)
+  mail([[-.094,-.062],[.094,-.062],[.094,.062],[-.094,.062],[-.094,-.062]])
+  mail([[-.094,-.062],[0,.016],[.094,-.062]])
+  // One slot per round. Four pause symbols show two waits at each of two layer changes.
+  const race=[[0,0,0,0,0,0],[0,-1,-1,1,-1,-1,2]]
+  const slot=(j,row)=>[W*(-.96+j*.26),.548+row*.238]
+  for(const [row,steps]of race.entries()){
+   for(const [j,k]of steps.entries()){
+    const [x,y]=slot(j,row),width=W*.222
+    const frame=[[x,y-.061],[x+width,y-.061],[x+width,y+.061],[x,y+.061],[x,y-.061]]
+    if(k<0){
+     line(frame,4,.73,2.1)
+     for(const sign of [-1,1]){
+      const u=x+width*(.5+sign*.074)
+      line([[u,y-.028],[u,y+.028]],4,.93,3.25)
+     }
+    }else{
+     line(frame,colors[k],.94,2.6)
+     const end=x+width*.776
+     line([[x+width*.224,y],[end,y]],colors[k],.98,3.9)
+     line([[end-.045,y-.031],[end,y],[end-.045,y+.031]],colors[k],.98,3.9)
+    }
+   }
+   const [a,y]=slot(steps.length,row)
+   ring(a+.044,y,.046,.046,4,.99,2.7)
+   dot(a+.044,y,5.5,4)
+  }
+ }else if(id==='2025-10-05-blog-post-2'){
+  // Rotate the drawing to put the base and wrist on a horizontal line. Lengths are unchanged.
+  const [a,b,c]=[1,0.8,0.6],[u,v,w]=[0.785,0.524,-0.524]
+  const D=Math.hypot(a+b*cos(v),b*sin(v)),phi=u+v+w-Math.atan2(a*sin(u)+b*sin(u+v),a*cos(u)+b*cos(u+v))
+  const X=(a*a-b*b+D*D)/(2*D),Y=Math.sqrt(a*a-X*X)
+  const scale=wide?.741:.848
+  const P=(x,y)=>[scale*(x-(D+b-a)/2),-scale*y]
+  const base=P(0,0),wrist=P(D,0),tip=P(D+c*cos(phi),c*sin(phi))
+  for(const [center,r,col]of [[base,a,2],[wrist,b,3]]){
+   const [x,y]=center
+   const arc=(angle,offset=0)=>[x+(r+offset)*scale*cos(angle),y+(r+offset)*scale*sin(angle)]
+   ring(x,y,r*scale,r*scale,col,.16,12)
+   ring(x,y,r*scale,r*scale,col,.96,3.55)
+   ring(x,y,(r-.071)*scale,(r-.071)*scale,col,.39,1.65)
+   for(let i=0;i<72;i++){
+    const angle=tau*i/72
+    line([arc(angle,.018),arc(angle,i%6?.046:.089)],col,i%6?.53:.98,i%6?1.47:2.96)
+   }
+  }
+  for(let j=0;j<14;j++)line([P(j*D/14,0),P((j+.58)*D/14,0)],4,.6,2.1)
+  line([P(X,Y),P(X,-Y)],4,.46,2.2)
+  function bar(p,q,col,r){
+   const [x,y]=p,dx=q[0]-x,dy=q[1]-y,len=Math.hypot(dx,dy)
+   const loc=(t,k)=>[x+t*dx-k*dy/len,y+t*dy+k*dx/len]
+   line([p,q],0,.98,2*r*250+4)
+   line([p,q],col,.25,2*r*250)
+   for(const s of [-1,1])line([loc(0,s*r),loc(1,s*r*.76)],col,.98,3.15)
+   line([loc(.21,0),loc(.79,0)],col,.81,2.1)
+   for(const k of [.23,.30,.70,.77])line([loc(k,-r*.46),loc(k,r*.46)],col,.83,1.55)
+  }
+  function bearing([x,y],r,col){
+   dot(x,y,250*r,0)
+   ring(x,y,r,r,col,.99,3.8)
+   ring(x,y,r*.69,r*.69,col,.6,1.85)
+   dot(x,y,r*81,4)
+  }
+  for(const [sign,col] of [[-1,2],[1,3]]){
+   const elbow=P(X,sign*Y)
+   bar(base,elbow,col,.055)
+   bar(elbow,wrist,col,.051)
+   bearing(elbow,.085,col)
+  }
+  bar(wrist,tip,4,.046)
+  bearing(base,.104,2);bearing(wrist,.095,3)
+  const [tx,ty]=tip
+  ring(tx,ty,.083,.083,4,.96,2.76)
+  dot(tx,ty,11,0);dot(tx,ty,6.55,4)
+  const aim=(t,z)=>[tx+t*cos(phi)+z*sin(phi),ty-t*sin(phi)+z*cos(phi)]
+  for(const [ink,width]of [[0,11.5],[4,4.42]]){
+   line([aim(.096,0),aim(.248,0)],ink,.99,width)
+   line([aim(.181,-.05),aim(.248,0),aim(.181,.05)],ink,.99,width)
+  }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.

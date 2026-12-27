@@ -3560,6 +3560,51 @@
       "references": "/research-blog/films/ivory-kc-v3/64/sources.html"
     },
     {
+      "id": "2025-10-25-blog-post-6",
+      "kind": "research",
+      "episode": "65",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "一張便條要轉手幾次？",
+        "en": "How Many Handoffs Does a Message Need?"
+      },
+      "summary": {
+        "zh": "一張便條由 A 傳到 H，沿藍線要轉手六次，換兩個圈子就只需三次。如果每次換層都要等，哪條路先到？再跟著五百個模擬人物，看看收到訊息和決定分享相差多遠。",
+        "en": "A note can reach H in six handoffs on blue or three across different circles. Which route wins if switching takes time? Follow 500 simulated agents to see the gap between receiving and sharing."
+      },
+      "topic": {
+        "zh": "多層網絡",
+        "en": "Multilayer networks"
+      },
+      "keywords": [
+        "多層社交網絡中的資訊動力學：代理模型與介入設計",
+        "Agent-Based Modeling",
+        "Network Science",
+        "Game Theory",
+        "Social Networks",
+        "代理模型",
+        "網絡科學",
+        "博弈論",
+        "錯誤資訊"
+      ],
+      "seconds": 522.3333333333334,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-10-25-blog-post-6/#research-film",
+        "en": "/research-blog/writing/2025-10-25-blog-post-6/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/65/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/65/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/65/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/65/en.html"
+      },
+      "articleDate": "2025-10-25",
+      "references": "/research-blog/films/ivory-kc-v3/65/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
