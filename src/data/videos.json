@@ -3227,6 +3227,55 @@
       "references": "/research-blog/films/ivory-kc-v3/57/sources.html"
     },
     {
+      "id": "2025-11-28-blog-post-5",
+      "kind": "research",
+      "episode": "58",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "智能微電網協作交易：能量動力學、博弈與價格穩定",
+        "en": "Cooperative Energy Trading in Smart Microgrids: Integrated Differential Equations, Game Theory, and Multi-Agent Optimization for Renewable Energy Markets"
+      },
+      "summary": {
+        "zh": "同樣需要 24 千瓦，屋頂供應 12 或 36 千瓦，為甚麼每度電都報 14 美仙？把缺口變成兩個正方形，再替商店和工場分電，看看一個報價藏起了甚麼。",
+        "en": "A neighborhood requests 24 kW. Why do solar supplies of 12 and 36 kW both get a 14-cent quote? Turn the two gaps into squares, then share five minutes of solar energy between a shop and a workshop."
+      },
+      "topic": {
+        "zh": "微電網交易",
+        "en": "Microgrid trading"
+      },
+      "keywords": [
+        "智能微電網協作交易：能量動力學、博弈與價格穩定",
+        "Smart Microgrids",
+        "Energy Trading",
+        "Game Theory",
+        "Differential Equations",
+        "Multi-Agent Systems",
+        "Renewable Energy",
+        "Pricing Mechanisms",
+        "Stability Analysis",
+        "智能微電網",
+        "能源交易",
+        "博弈論",
+        "多代理系統"
+      ],
+      "seconds": 570.7166666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-11-28-blog-post-5/#research-film",
+        "en": "/research-blog/writing/2025-11-28-blog-post-5/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/58/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/58/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/58/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/58/en.html"
+      },
+      "articleDate": "2025-11-28",
+      "references": "/research-blog/films/ivory-kc-v3/58/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
