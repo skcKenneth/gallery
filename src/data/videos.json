@@ -3691,6 +3691,49 @@
       "references": "/research-blog/films/ivory-kc-v3/67/sources.html"
     },
     {
+      "id": "2024-10-30-blog-post-2",
+      "kind": "research",
+      "episode": "68",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "隔離太空社群中的公平資源分配",
+        "en": "Fair Resource Distribution in Isolated Space Communities: A Mathematical Modeling Approach"
+      },
+      "summary": {
+        "zh": "一個只值 9 分的鍵盤，為何能消除 17 分的差距？跟着 30 件貨物從火星貨艙走進座標平面，找出不想互換的分法，再試改變評分尺度。",
+        "en": "How can a nine-point keyboard close a 17-point gap? Follow 30 items from a cargo bay on Mars to a plane of possible scores. Find a split both people would keep, then try changing the scoring scale."
+      },
+      "topic": {
+        "zh": "火星基地的公平分配",
+        "en": "Fair division on Mars"
+      },
+      "keywords": [
+        "隔離太空社群中的公平資源分配",
+        "Mathematical Modeling",
+        "Python",
+        "Optimization",
+        "數學建模",
+        "公平分配",
+        "組合最佳化"
+      ],
+      "seconds": 510.15,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2024-10-30-blog-post-2/#research-film",
+        "en": "/research-blog/writing/2024-10-30-blog-post-2/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/68/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/68/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/68/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/68/en.html"
+      },
+      "articleDate": "2024-10-30",
+      "references": "/research-blog/films/ivory-kc-v3/68/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
