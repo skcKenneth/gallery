@@ -3324,6 +3324,56 @@
       "references": "/research-blog/films/ivory-kc-v3/59/sources.html"
     },
     {
+      "id": "2025-12-19-blog-post-4",
+      "kind": "research",
+      "episode": "60",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "Project Aether：太陽能高空平台的自主定點與粒子群最佳化",
+        "en": "Project Aether: Autonomous Station-Keeping of Solar-Powered HAPS via Particle Swarm Optimization and Nonlinear Flight Dynamics"
+      },
+      "summary": {
+        "zh": "太陽能飛機一天發電比耗電多出 58 度，為甚麼容量 50 度的電池最後還未滿？跟着機翼的影子追蹤航跡，換一個風場，再放大日出後仍在放電的半小時。",
+        "en": "A solar aircraft makes 58 kWh more than it uses. Why is its 50 kWh battery still short of full at day's end? Follow the wing’s shadow, switch the simulated wind and zoom in on the half hour after sunrise."
+      },
+      "topic": {
+        "zh": "太陽能高空平台",
+        "en": "Solar-powered high-altitude aircraft"
+      },
+      "keywords": [
+        "Project Aether：太陽能高空平台的自主定點與粒子群最佳化",
+        "HAPS",
+        "Particle Swarm Optimization",
+        "Aerospace Engineering",
+        "Solar Power",
+        "Control Theory",
+        "Mathematical Modeling",
+        "Path Planning",
+        "Renewable Energy",
+        "高空平台",
+        "粒子群最佳化",
+        "航空工程",
+        "太陽能",
+        "控制理論"
+      ],
+      "seconds": 532.0,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-12-19-blog-post-4/#research-film",
+        "en": "/research-blog/writing/2025-12-19-blog-post-4/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/60/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/60/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/60/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/60/en.html"
+      },
+      "articleDate": "2025-12-19",
+      "references": "/research-blog/films/ivory-kc-v3/60/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
