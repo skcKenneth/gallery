@@ -3605,6 +3605,48 @@
       "references": "/research-blog/films/ivory-kc-v3/65/sources.html"
     },
     {
+      "id": "2025-10-05-blog-post-2",
+      "kind": "research",
+      "episode": "66",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "多自由度機械臂：拉格朗日動力學、控制與數值驗證",
+        "en": "Advanced Robotic Arm Dynamics: A Comprehensive Computational Physics Framework for Multi-Degree-of-Freedom Manipulator Control"
+      },
+      "summary": {
+        "zh": "金色筆尖的位置和方向不變，手肘能否換邊？從兩個圓的交點到三種控制器的重播，看看首次進入誤差範圍，為何不等於已經穩定。",
+        "en": "Can an arm switch elbows while its tip and heading stay fixed? Find the two circle intersections, then replay three controllers to see why first entry into a tolerance band can be misleading."
+      },
+      "topic": {
+        "zh": "機械臂的軌跡與誤差",
+        "en": "Arm motion and tracking error"
+      },
+      "keywords": [
+        "多自由度機械臂：拉格朗日動力學、控制與數值驗證",
+        "legacy writing",
+        "機械人",
+        "動力學",
+        "控制理論",
+        "數值方法"
+      ],
+      "seconds": 484.8333333333333,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-10-05-blog-post-2/#research-film",
+        "en": "/research-blog/writing/2025-10-05-blog-post-2/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/66/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/66/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/66/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/66/en.html"
+      },
+      "articleDate": "2025-10-05",
+      "references": "/research-blog/films/ivory-kc-v3/66/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
