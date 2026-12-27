@@ -3079,6 +3079,55 @@
       "references": "/research-blog/films/ivory-kc-v3/54/sources.html"
     },
     {
+      "id": "2026-01-19-blog-post-4",
+      "kind": "research",
+      "episode": "55",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "一個符號，海堤就差一米？",
+        "en": "Can One Sign Change a Seawall by a Meter?"
+      },
+      "summary": {
+        "zh": "海面剛碰到堤頂，損失是零。高一厘米，模型就算出超過十億美元。沿着金點追到風暴潮分布的尾端，切換一個符號，看看十個方案中哪個成本最低。",
+        "en": "Water touches the crest and the model charges nothing. A centimeter higher costs over a billion dollars. Follow the gold dot to the tail of the surge distribution, flip one sign and see which of ten plans costs least."
+      },
+      "topic": {
+        "zh": "海岸風險",
+        "en": "Coastal risk"
+      },
+      "keywords": [
+        "海水上升、成本上升：海岸防禦的氣候風險最佳化",
+        "Climate Modeling",
+        "Coastal Engineering",
+        "Optimization",
+        "Python",
+        "Differential Equations",
+        "Extreme Value Theory",
+        "Monte Carlo Simulation",
+        "氣候建模",
+        "海岸工程",
+        "最佳化",
+        "極值理論",
+        "蒙地卡羅"
+      ],
+      "seconds": 562.9666666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2026-01-19-blog-post-4/#research-film",
+        "en": "/research-blog/writing/2026-01-19-blog-post-4/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/55/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/55/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/55/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/55/en.html"
+      },
+      "articleDate": "2026-01-19",
+      "references": "/research-blog/films/ivory-kc-v3/55/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {

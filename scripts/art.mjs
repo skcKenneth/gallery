@@ -65,6 +65,8 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  'rough-volatility-robust-hedging':0,
  'when-treatment-spills-over':1,
  '2026-02-23-blog-post-2':3,
+ '2026-01-19-blog-post-4':0,
+ '2026-01-17-blog-post-1':5,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -1354,6 +1356,111 @@ async function poster(v,wide=false){
     dot(...point,25,c,.17)
     dot(...point,14,0)
     dot(...point,9.3,c)
+   }
+  }
+ }else if(id==='2026-01-19-blog-post-4'){
+  // Coastal cross-section. Three 1 m lifts plus an alternative fourth.
+  const W=wide?1.32:1.68
+  const P=([x,y])=>[W*x,y]
+  const draw=(points,...style)=>line(points.map(P),...style)
+  const bezier=(a,b,c,d)=>seq(30,t=>a.map((v,j)=>(1-t)**3*v+3*(1-t)**2*t*b[j]+3*(1-t)*t*t*c[j]+t**3*d[j]))
+  const crest=bezier([-1.02,.074],[-.71,.12],[-.72,-1.026],[-.405,-.505])
+  const lip=bezier(crest.at(-1),[-.322,-.38],[-.335,-.212],[-.394,-.199])
+  const hollow=bezier(lip.at(-1),[-.473,-.37],[-.676,-.093],[-.462,.077])
+  const beach=bezier(hollow.at(-1),[-.406,.119],[-.276,-.155],[-.184,.016])
+  for(let j=1;j<=29;j++){
+   const u=j/29,h=.074+.79*u
+   if(j<12){
+    const [x,y]=hollow[Math.floor(1.62*j)]
+    const f=j/12
+    const q=[-.405-.229*f,-.505+.492*f]
+    draw(bezier([-1.02,h],[-.71,h+.051],[-.72,-1.026+.63*f],q).concat(
+     bezier(q,[-.322-.291*f,-.38+.425*f],[x-.014,y-.052],[x,y])),2,.88-.19*f,2.37)
+   }else{
+    const f=(j-12)/17
+    const q=[-.57+.041*f,.03+.619*f]
+    draw(bezier([-1.02,h],[-.705,h+.051],[-.72,-.145+.759*f],q).concat(
+     bezier(q,[-.458,.18+.495*f],[-.29,-.128+.737*f],[-.184,.058+.63*f])),3,.73-.34*f,2.1)
+   }
+  }
+  draw(crest.concat(lip,hollow,beach),2,.99,5.9)
+  for(let j=0;j<13;j++){
+   const t=j/12
+   const p=[-.425+.223*t,-.61-.231*sin(pi*t)+.35*t]
+   dot(...P(p),1.7+3.75*sin(7*j)**2,2,.72)
+  }
+  for(const [a,h] of [[-.39,.36],[-.32,.56],[-.26,.43]]){
+   for(const k of [-1,0,1])draw(seq(28,t=>[a+.074*k*t*t,.74-h*t*(1-.26*Math.abs(k))]),2,.96,k?2.8:4)
+   draw([[a,.74-h],[a,.67-h]],4,.99,6)
+  }
+  for(let j=0;j<4;j++){
+   const y=.755-.378*j,h=y-.36,c=j===3?3:4
+   draw([[-.16,y],[-.16,h],[-.016,h],[-.016,y],[-.16,y]],c,.96,3.9)
+   for(let k=0;k<5;k++)draw([[-.146,y-.04-.055*k],[-.032,y-.11-.055*k]],c,.35,1.6)
+  }
+  draw([[-.518,.776],[.029,.776]],4,.91,3)
+  // 4% discounted totals in millions at 2, 3, 4 m with marsh. Vertical log scale.
+  const totals=[[1646.635089,175.455504,220.000063],[5070.54194,822.107864,341.716336]]
+  const Q=(k,z)=>P([.18+.397*k,.543-.375*Math.log(z/175)])
+  for(const z of [200,500,1000,2000,5000])line([Q(-.15,z),Q(2.11,z)],3,.23,1.4)
+  for(let k=0;k<3;k++){
+   line([Q(k,150),Q(k,5700)],3,.27,1.3)
+   for(let j=0;j<k+2;j++)draw([[.15+.397*k,.846-.046*j],[.21+.397*k,.846-.046*j]],3,.86,3.6)
+  }
+  for(const [j,total] of totals.entries()){
+   const points=total.map((z,k)=>Q(k,z)),color=j?3:2
+   line(points,color,.14,12)
+   line(points,color,.96,4.7)
+   for(const [k,[x,y]] of points.entries()){
+    const best=k===j+1
+    if(best)ring(x,y,.079,.079,4,.99,3.3)
+    dot(x,y,best?11:8.6,best?4:color)
+   }
+  }
+ }else if(id==='2026-01-17-blog-post-1'){
+  // Count 100 teaching clocks in a 100 min co-rotating frame after one day.
+  // Radius separates periods at the phase wrap. It does not encode altitude.
+  const W=wide?1.21:1.54,H=.69,tilt=-.277
+  const spin=(x,y,a)=>[x*cos(a)-y*sin(a),y*cos(a)+x*sin(a)]
+  const face=(a,r=1)=>spin(W*r*cos(a),-H*r*sin(a),tilt)
+  for(const r of [.86,1,1.14])line(seq(300,t=>face(t*tau,r)),2,r===1?.63:.38,r===1?2.5:1.45)
+  for(let k=0;k<24;k++){
+   const a=(k+.5)*tau/24,major=k%6===0
+   line([face(a,.82),face(a,1.16)],2,major?.72:.48,major?3:1.6)
+  }
+  // Project a wire globe. Only show the near hemisphere.
+  const R=.515
+  const globe=(a,b)=>{
+   const x=cos(a)*cos(b),y=sin(a),z=cos(a)*sin(b)
+   const [v,w]=spin(y,z,.32)
+   return [...spin(x*R,v*R,.33),w]
+  }
+  function meridian(path,weight){
+   let visible=[]
+   for(const [x,y,z] of path){
+    if(z>=0)visible.push([x,y])
+    else{if(visible.length>1)line(visible,2,weight,1.82);visible=[]}
+   }
+   if(visible.length>1)line(visible,2,weight,1.82)
+  }
+  for(let k=0;k<28;k++)meridian(seq(200,t=>globe((t-.5)*pi,k*pi/14)),.59)
+  for(let k=-7;k<=7;k++)meridian(seq(400,t=>globe(k*pi/16,t*tau)),k===0?.96:.62)
+  for(const [r,o,w] of [[R+.038,.2,1.7],[R,.2,14],[R,.99,3.8]])ring(0,0,r,r,2,o,w)
+  const clock=i=>{
+   const period=96+8*i/99
+   return face(tau*1440*(1/period-.01),1.117-.234*i/99)
+  }
+  for(const k of [0,99]){
+   const [x,y]=clock(k),[u,v]=clock(k?98:1),a=Math.atan2(y-v,x-u)
+   line(seq(42,t=>[x+.062*cos(a+4.23*(t-.5)),y+.062*sin(a+4.23*(t-.5))]),4,.98,3.1)
+  }
+  for(const [lo,hi,c] of [[0,49,2],[50,99,3]]){
+   const arc=seq(196,t=>clock(lo+t*(hi-lo)))
+   line(arc,c,.19,13)
+   line(arc,c,.71,2.5)
+   for(let k=lo;k<=hi;k++){
+    const end=k===0||k===99,[x,y]=clock(k)
+    dot(x,y,end?6.7:4.6,end?4:c)
    }
   }
  }else if(v.kind==='research'){
