@@ -3514,6 +3514,52 @@
       "references": "/research-blog/films/ivory-kc-v3/63/sources.html"
     },
     {
+      "id": "2025-10-28-blog-post-7",
+      "kind": "research",
+      "episode": "64",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "量子資源競爭的代理模型：可重現性邊界與策略收穫",
+        "en": "Agent-Based Modeling of Quantum Resource Competition in Multi-Agent Systems: A Comprehensive Framework for Understanding Strategic Harvesting and Optimal Population Dynamics"
+      },
+      "summary": {
+        "zh": "井裏的讀數已經歸零，旅人為何還能取走一顆金珠？拆開古典代理模型的分配規則，移動一條提取線，再重播三組配對實驗，看看合作何時會反勝。",
+        "en": "How can a well pay out when its counter reads zero? Unpack the rules of a classical agent model, shift a withdrawal line and replay three matched pairs to see when cooperation wins."
+      },
+      "topic": {
+        "zh": "共用資源與策略競爭",
+        "en": "Sharing a resource"
+      },
+      "keywords": [
+        "量子資源競爭的代理模型：可重現性邊界與策略收穫",
+        "Agent-Based Modeling",
+        "Game Theory",
+        "Quantum Physics",
+        "Resource Competition",
+        "Multi-Agent Systems",
+        "代理模型",
+        "博弈論",
+        "資源競爭",
+        "多代理系統"
+      ],
+      "seconds": 483.96666666666664,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-10-28-blog-post-7/#research-film",
+        "en": "/research-blog/writing/2025-10-28-blog-post-7/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/64/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/64/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/64/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/64/en.html"
+      },
+      "articleDate": "2025-10-28",
+      "references": "/research-blog/films/ivory-kc-v3/64/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
