@@ -3034,6 +3034,51 @@
       "references": "/research-blog/films/ivory-kc-v3/53/sources.html"
     },
     {
+      "id": "2026-02-23-blog-post-2",
+      "kind": "research",
+      "episode": "54",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "延遲、極限環與相位擴散：光機械懸浮納米粒子的數學框架",
+        "en": "Delays, Limit Cycles, and Phase Diffusion: A Mathematical Framework for Optomechanically Levitated Nanoparticles"
+      },
+      "summary": {
+        "zh": "一顆金點靜止在光阱中央。兩條路徑都把它送到這裏，為甚麼下一步會走向相反方向？把延遲固定在 3.5，換一段時間看同一條軌跡，看看螺旋如何變成近乎重疊的圓環。",
+        "en": "Two paths bring the same speck to rest in a light trap. Why can its first push go either way? Hold the delay at 3.5 and shift the observation window to see a widening spiral turn into nearly overlapping loops."
+      },
+      "topic": {
+        "zh": "延遲動力學",
+        "en": "Delay dynamics"
+      },
+      "keywords": [
+        "延遲、極限環與相位擴散：光機械懸浮納米粒子的數學框架",
+        "Nonlinear Dynamics",
+        "Statistical Mechanics",
+        "Stochastic Processes",
+        "Delay Differential Equations",
+        "非線性動力學",
+        "統計力學",
+        "隨機過程",
+        "延遲微分方程"
+      ],
+      "seconds": 557.1,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2026-02-23-blog-post-2/#research-film",
+        "en": "/research-blog/writing/2026-02-23-blog-post-2/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/54/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/54/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/54/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/54/en.html"
+      },
+      "articleDate": "2026-02-23",
+      "references": "/research-blog/films/ivory-kc-v3/54/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {

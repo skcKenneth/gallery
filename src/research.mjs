@@ -61,6 +61,15 @@ export function mountFilm(host,film,lang,{play,time,onError}){
  html,body{margin:0;background:#fbf6e9}
  #research-film{margin:0;scroll-margin:0}
  #research-film:not(:fullscreen):not(.rb-expanded) .rb-header{display:none}
+/* Keep the complete KC illustration visible before playback. */
+html:has(link[href$="/films/ivory-kc-v3/player.css"]) #research-film .rb-stage > .rb-start:not([hidden]) {
+  position: static;
+  transform: none;
+  display: block;
+  margin: 12px auto;
+  min-height: 44px;
+  scroll-margin-block-start: var(--reader-header-offset, 6rem);
+}
  </style>
  </head><body><div id="research-film" data-research-film="${ep}" lang="${lang}"></div>
  <script type="module" src="${base}player.mjs"></script></body></html>`

@@ -10,7 +10,12 @@ const asset=(url,ext)=>{
  if(url.startsWith('/gallery/'))assert.ok(existsSync('public/'+url.slice(9)),url)
 }
 for(const v of videos){
- assert.ok(/^[a-z][a-z0-9-]+$/.test(v.id),v.id)
+ // Older research articles keep their dated slugs in both language routes.
+ const dated=v.kind==='research'&&v.episode&&/^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])-blog-post-[1-9][0-9]*$/.test(v.id)
+ if(dated){
+  assert.equal(v.source?.en,'/research-blog/writing/'+v.id+'/#research-film')
+  assert.equal(v.source?.zh,'/research-blog/zh/writing/'+v.id+'/#research-film')
+ }else assert.ok(/^[a-z][a-z0-9-]+$/.test(v.id),v.id)
  assert.ok(['research','collection','clip'].includes(v.kind),v.id)
  for(const field of [v.title,v.summary,v.topic,v.source])for(const lang of ['zh','en'])assert.ok(field?.[lang]?.trim(),v.id)
  for(const lang of ['zh','en'])assert.match(v.source[lang],/^\/(research-blog|math-olympiad)\//)
