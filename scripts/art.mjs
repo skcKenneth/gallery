@@ -71,6 +71,8 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  '2025-11-28-blog-post-5':1,
  '2026-02-15-blog-post-1':2,
  '2025-12-19-blog-post-4':5,
+ '2025-11-22-blog-post-3':3,
+ '2025-11-02-blog-post-2':0,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -1730,6 +1732,140 @@ async function poster(v,wide=false){
   for(let i=1;i<16;i++){
    const u=x-w+2*w*i/16
    line([[u,end[1]+.021],[u,b-.021]],2,.72,2.15)
+  }
+ }else if(id==='2025-11-22-blog-post-3'){
+  // Orthographic patch about RA 6 deg, dec 28 deg. Only the ten marked stars enter the tree.
+  const marked=[[8650,340.750417,30.221389,2.94],[8775,345.94375,28.082778,2.42],[8781,346.190417,15.205278,2.49],[15,2.097083,29.090556,2.06],[39,3.309167,15.183611,2.83],[337,17.432917,35.620556,2.06],[553,28.66,20.808056,2.64],[603,30.975,42.329722,2.26],[617,31.793333,23.4625,2],[622,32.385833,34.987222,3]]
+  const background=[
+   [3.650833,20.206667,4.8],[4.272917,38.681667,4.61],[4.582083,36.785278,4.52],[5.280417,37.968611,5.18],[7.012083,17.893056,5.06],
+   [7.057083,44.394444,5.17],[7.530417,29.751667,5.23],[9.194167,44.488611,5.13],[9.220417,33.719444,4.36],[9.63875,29.311667,4.37],
+   [9.832083,30.860833,3.27],[11.834583,24.267222,4.06],[12.244583,16.940556,5.07],[12.453333,41.078889,4.53],[14.188333,38.499444,3.87],
+   [14.301667,23.4175,4.42],[17.00375,43.941944,5.03],[17.778333,31.424722,5.16],[17.863333,21.034722,4.66],[17.915,30.089722,4.51],
+   [18.437083,24.583611,4.65],[19.866667,27.264167,4.76],[20.280833,28.738056,5.23],[20.585,45.528889,4.88],[21.914167,45.406667,4.83],
+   [22.870833,15.345833,3.62],[24.199167,41.405556,4.09],[24.8375,44.386111,4.98],[25.145,40.576944,4.94],[25.446667,42.613611,4.95],
+   [25.624167,20.268611,5.24],[28.270417,29.578889,3.41],[29.337917,17.8175,5.1],[29.482083,23.596111,4.79],[32.122083,37.859167,4.82],
+   [32.355417,25.939722,4.98],[33.092917,30.303056,4.94],[33.305417,44.231667,4.83],[34.7375,28.6425,5.03],[38.025833,36.147222,5.15],
+   [340.12875,44.276389,4.46],[340.365417,10.831389,3.4],[340.369167,40.225556,5.25],[341.022917,41.819167,5.08],[341.673333,12.172778,4.19],
+   [341.632917,23.565556,3.95],[342.500833,24.601667,3.48],[343.008333,43.3125,4.94],[345.480417,42.326111,3.62],[345.65125,42.757778,5.1],
+   [346.778333,25.468333,4.76],[350.159167,23.740278,4.6],[350.769167,12.313889,5.08],[351.345,23.404167,4.4],[352.28875,12.760556,4.55],
+   [352.8225,39.236389,5.22],[353.488333,31.325278,4.98],[354.534167,43.268056,4.29],[355.102083,44.333889,4.14],[355.843333,10.331389,5.06],
+   [355.997917,29.361667,4.93],[358.122083,19.120278,5.08],[359.439583,25.141389,4.66]
+  ]
+  const links=[[[0,1],[1,2],[1,3],[3,4]],[[5,9],[6,8],[7,9],[8,9]]]
+  const R=wide?.614:.788,C=wide?-.757:-.941,degree=pi/180,z=R/sin(31*degree)
+  const vector=(a,d)=>[cos(d*degree)*cos((a-6)*degree),cos(d*degree)*sin((a-6)*degree),sin(d*degree)]
+  const project=([x,y,v])=>[C+z*y,z*(sin(28*degree)*x-cos(28*degree)*v)]
+  const coord=(a,d)=>project(vector(a,d))
+  const rim=(theta,r=R)=>[C+r*cos(theta),r*sin(theta)]
+  ring(C,0,R,R,2,.92,2.8)
+  ring(C,0,R*1.046,R*1.046,2,.58,1.65)
+  for(let k=0;k<72;k++){
+   const a=k*tau/72
+   line([rim(a,R*1.016),rim(a,R*(k%6?1.052:1.103))],k%6?2:4,k%6?.65:.99,k%6?1.65:2.65)
+  }
+  const crop=p=>p.filter(([x,y])=>Math.hypot(x-C,y)<R)
+  for(let k=-3;k<=4;k++){
+   const curve=crop(seq(280,t=>coord(10*k,-5+65*t)))
+   if(curve.length>1)line(curve,2,k===0?.51:.24,k===0?1.85:1.27)
+  }
+  for(let k=0;k<=5;k++){
+   const curve=crop(seq(300,t=>coord(-36+84*t,10*k)))
+   if(curve.length>1)line(curve,2,.28,1.31)
+  }
+  for(const [a,d,m] of background)dot(...coord(a,d),1.18+(5.25-m)*.97,2,.76)
+  const vectors=marked.map(([,a,d])=>vector(a,d))
+  for(const [group,tree] of links.entries())for(const [a,b] of tree){
+   const p=vectors[a],q=vectors[b],theta=Math.acos(p.reduce((s,v,i)=>s+v*q[i],0))
+   const arc=seq(48,t=>project(p.map((x,i)=>(x*sin((1-t)*theta)+q[i]*sin(t*theta))/sin(theta))))
+   const pair=a===1&&b===3,c=pair?4:group?3:2
+   line(arc,c,.18,11)
+   line(arc,c,.99,pair?4.7:3.52)
+  }
+  const pane=vectors.map(project)
+  for(const [i,[hr,a,b,m]] of marked.entries()){
+   const [x,y]=coord(a,b),pair=hr===15||hr===8775,c=pair?4:i<5?2:3
+   const nearest=Math.min(...pane.map(([u,v],j)=>i===j?Infinity:Math.hypot(x-u,y-v)))
+   const radius=Math.min(pair?.093:.049+.016*(3-m),nearest*(pair?.53:.412))
+   dot(x,y,radius*305,c,.12)
+   dot(x,y,radius*168,c,.32)
+   if(pair)ring(x,y,radius*.72,radius*.72,4,.97,2.1)
+   for(const t of [0,pi/2])line([-1,1].map(k=>[x+k*radius*cos(t),y+k*radius*sin(t)]),c,.99,pair?3.15:2.36)
+   dot(x,y,radius*106,c)
+  }
+  // Branch heights in degrees, with cuts for two and three clusters.
+  const order=[6,8,5,7,9,3,4,2,0,1],merges=[[6,8,3.93286466],[0,1,5.01361997],[7,9,7.42436271],[5,12,12.46068181],[3,4,13.95185881],[2,11,15.82535115],[10,13,21.60958277],[14,15,25.58458719],[16,17,46.92453902]]
+  const W=wide?1.326:1.695,y=h=>.69-.0305*h
+  const at=i=>W*(.986-.923*order.indexOf(i)/9)
+  const tree=marked.map((_,i)=>[at(i),y(0),i<5?2:3])
+  for(const [i,j,h] of merges){
+   const [a,b,c]=tree[i],[u,v,d]=tree[j]
+   const col=c===d?c:4
+   line([[a,b],[a,y(h)],[u,y(h)],[u,v]],col,.16,10)
+   line([[a,b],[a,y(h)],[u,y(h)],[u,v]],col,.97,3.75)
+   tree.push([(a+u)/2,y(h),col])
+  }
+  for(const i of [6,7]){
+   const level=y((merges[i][2]+merges[i+1][2])/2)
+   for(let k=0;k<14;k++)line([[W*(.018+.073*k),level],[W*(.066+.073*k),level]],4,.77,2.57)
+  }
+  for(const [i] of marked.entries()){
+   const pair=i===1||i===3
+   dot(at(i),y(0),pair?8.2:6.25,pair?4:i<5?2:3)
+   if(pair)ring(at(i),y(0),.052,.052,4,.94,2.15)
+  }
+ }else if(id==='2025-11-02-blog-post-2'){
+  // The unitless chord y = 3 through the radius-five disk, sampled at 2, 3 and 9 points.
+  const R=wide?.629:.792,C=wide?-.748:-.945
+  const pos=(x,y)=>[C+x*R/5,-y*R/5]
+  for(let k=-4;k<=4;k++){
+   const z=Math.sqrt(25-k*k)
+   line([pos(k,-z),pos(k,z)],2,.25,1.45)
+   line([pos(-z,k),pos(z,k)],2,.25,1.45)
+  }
+  for(const [f,o,w] of [[1.062,.27,1.65],[1,.21,12],[1,.98,3.7]])ring(C,0,R*f,R*f,2,o,w)
+  const orbit=(a,r)=>[C+R*r*cos(a),R*r*sin(a)]
+  for(let i=0;i<60;i++){
+   const a=i*tau/60
+   line([orbit(a,1.024),orbit(a,i%5?1.049:1.091)],2,i%5?.44:.92,i%5?1.42:2.6)
+  }
+  line([pos(-4,3),pos(0,0),pos(0,3)],4,.97,3.85)
+  line([pos(-.50,3),pos(-.50,2.50),pos(0,2.50)],4,.97,2.55)
+  dot(...pos(0,0),7.2,4)
+  const mark=(p,edge,large=false)=>{
+   const r=large?.048:.041
+   dot(...p,r*250,0)
+   if(edge)ring(...p,r,r,4,.99,3.58)
+   else dot(...p,large?7.55:6.48,2)
+  }
+  line([pos(-5.45,3),pos(5.45,3)],3,.84,3.2)
+  line([pos(-4,3),pos(4,3)],2,.96,4.25)
+  for(let k=-4;k<=4;k++)mark(pos(k,3),Math.abs(k)===4,true)
+  // An orbital glyph below the measured triangle. Its size carries no spatial scale.
+  const craft=(x,y)=>pos(.86*x+.37*y,-2.52+.37*x-.86*y)
+  const outline=(pts,c,w=2.7)=>line(pts.map(([x,y])=>craft(x,y)),c,.98,w)
+  outline([[-.52,-.57],[.52,-.57],[.52,.57],[-.52,.57],[-.52,-.57]],4,3.45)
+  for(const s of [-1,1]){
+   outline([[s*.52,0],[s*.86,0]],4)
+   outline([[s*.86,-.414],[s*2.74,-.414],[s*2.74,.414],[s*.86,.414],[s*.86,-.414]],3)
+   for(let j=1;j<5;j++)outline([[s*(.86+.376*j),-.414],[s*(.86+.376*j),.414]],3,1.75)
+   outline([[s*.86,0],[s*2.74,0]],3,1.75)
+   for(const y of [-.2,.2])line([craft(s*.9,y),craft(s*2.7,y)],3,.31,7.6)
+  }
+  ring(...craft(0,0),.042,.042,4,.92,1.84)
+  dot(...craft(0,0),5.6,4)
+  // The distance is sqrt(9 + x²). Open points sit exactly on the threshold.
+  const W=wide?1.302:1.653,L=x=>W*(.543+.112*x)
+  const Q=x=>[L(x),-.192-.258*(Math.hypot(3,x)-3)]
+  const curve=seq(224,t=>Q(8*t-4))
+  for(let k=-3;k<=3;k++)line([[L(k),Q(4)[1]],Q(k)],3,.46,1.83)
+  line([Q(-4),Q(4)],4,.93,2.8)
+  line(curve,2,.21,13)
+  line(curve,2,.99,4.17)
+  for(let k=-4;k<=4;k++)mark(Q(k),Math.abs(k)===4)
+  for(const [i,n] of [1,2,8].entries()){
+   const row=x=>[L(x),.146+.289*i]
+   line([row(-4),row(4)],3,.91,2.7)
+   for(let k=0;k<=n;k++)mark(row(8*k/n-4),k===0||k===n)
   }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.

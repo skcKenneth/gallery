@@ -3374,6 +3374,53 @@
       "references": "/research-blog/films/ivory-kc-v3/60/sources.html"
     },
     {
+      "id": "2025-11-22-blog-post-3",
+      "kind": "research",
+      "episode": "61",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "兩顆星分在星圖兩端，怎會同一群？",
+        "en": "How Can Stars Across a Map Belong Together?"
+      },
+      "summary": {
+        "zh": "兩顆星分居星圖兩端，移動切口後，才看見它們只隔 14.21 度。用十顆真星搭起分群樹，再移動切線，看看哪一刻兩顆星分開。",
+        "en": "Slide the map seam and two stars at opposite edges turn out to be 14.21° apart. Build a tree from ten catalog stars and move the cut until the pair separates."
+      },
+      "topic": {
+        "zh": "球面幾何",
+        "en": "Spherical geometry"
+      },
+      "keywords": [
+        "重新劃分星座：球面階層聚類與圖形辨識",
+        "Spherical Geometry",
+        "Hierarchical Clustering",
+        "Pattern Recognition",
+        "Celestial Mechanics",
+        "Great-Circle Distance",
+        "Silhouette Analysis",
+        "球面幾何",
+        "階層聚類",
+        "圖形辨識",
+        "天球"
+      ],
+      "seconds": 467.4166666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-11-22-blog-post-3/#research-film",
+        "en": "/research-blog/writing/2025-11-22-blog-post-3/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/61/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/61/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/61/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/61/en.html"
+      },
+      "articleDate": "2025-11-22",
+      "references": "/research-blog/films/ivory-kc-v3/61/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
