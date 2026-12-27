@@ -79,6 +79,9 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  '2025-10-05-blog-post-2':0,
  '2024-12-26-blog-post-4':7,
  '2024-10-30-blog-post-2':2,
+ '2025-12-26-blog-post-5':5,
+ '2025-11-22-blog-post-4':0,
+ '2025-11-01-blog-post-1':8,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 shades.push([...shades[5],shades[6][2],shades[3][3]])
 async function poster(v,wide=false){
@@ -2223,6 +2226,191 @@ async function poster(v,wide=false){
    ring(x,y,.06,.06,j===gain?4:j?3:2,.99,3.8)
    dot(x,y,7.1,4)
   }
+ }else if(id==='2025-12-26-blog-post-5'){
+  // Each book represents one reader. The four step heights are the unchanged room means.
+  const rooms=[1,1,2,4],means=[20,40,60,80],scores=[20,40,40,80,80,80,80,80]
+  const W=wide?1.34:1.688,X=k=>W*(k/4-1),Y=v=>.49-.015*v
+  let j=0
+  for(const [k,n]of rooms.entries()){
+   const x=X(j),end=X(j+n),y=Y(means[k]),col=k<2?2:3
+   for(let t=0;t<24;t++){
+    const z=y+(.49-y)*(t+.5)/24
+    line([[x+.018,z],[end-.018,z]],col,.065+.12*(1-t/24),250*(.49-y)/24+.3)
+   }
+   line([[x,y],[end,y]],col,.99,4.35)
+   line([[x,.49],[x,y]],col,.75,2.45)
+   line([[end,.49],[end,y]],col,.75,2.45)
+   j+=n
+  }
+  line([[X(0),.49],[X(8),.49]],4,.77,2.9)
+  for(let i=0;i<32;i++)line([[X(i/4),Y(50)],[X((i+.59)/4),Y(50)]],4,.87,2.75)
+  for(const [i,v]of scores.entries()){
+   const x=X(i+.5),y=Y(v),col=v>50?3:2
+   if(i===2||i===3){
+    const s=i===2?1:-1,h=Y(60)
+    dot(x,h,16.5,0)
+    ring(x,h,.061,.061,4,.89,2.4)
+    line([[x,h+s*.061],[x,y-s*.094]],0,.96,9.3)
+    line([[x,h+s*.061],[x,y-s*.094]],4,.99,3.45)
+    const head=[[x-.041,y-s*.137],[x,y-s*.095],[x+.041,y-s*.137]]
+    line(head,0,.98,8.75)
+    line(head,4,.99,3.55)
+   }
+   dot(x,y,22,0)
+   ring(x,y,.075,.075,col,.99,4.1)
+   dot(x,y,9.1,4)
+   // Bound pages, curved spines and a bookmark.
+   const a=.093*W,b=.608
+   for(const side of [-1,1]){
+    const page=t=>[x+side*a*t,b-.068*sin(t*1.89)]
+    for(const v of [0,.128,.161])line(seq(16,t=>{const [u,z]=page(t);return [u,z+v]}),col,v===.161?.68:.95,2.85)
+    const [u,z]=page(1)
+    line([[u,z],[u,z+.128]],col,.99,3.22)
+    for(const h of [.037,.073])line(seq(10,k=>{const [u,z]=page(.19+k*.061);return [u,z+h]}),col,.62,1.64)
+   }
+   line([[x,b],[x,b+.159]],4,.95,2.96)
+   line([[x+a*.55,b+.096],[x+a*.55,b+.214],[x+a*.72,b+.183],[x+a*.86,b+.206],[x+a*.86,b+.084]],4,.93,2.58)
+  }
+ }else if(id==='2025-11-22-blog-post-4'){
+  // Equinox teaching example. Project the true east and up coordinates at equal scale.
+  const W=wide?1.35:1.7,C=-.5*W,r=.477*W,B=.126
+  const lat=22.1987*pi/180,hour=-45*pi/180
+  const sky=h=>[C-r*sin(h),B-r*cos(h)*cos(lat)]
+  const [x,z]=sky(hour)
+  line([[C-r,B],[C+r,B]],3,.62,2.68)
+  line(seq(144,j=>sky((j-.5)*pi)),4,.76,3.41)
+  for(let k=-6;k<=6;k++){
+   const [u,v]=sky(k*pi/12)
+   dot(u,v,k===-3?1:k%3?3.8:6.2,4)
+  }
+  line([[C,B],[C,.657]],3,.89,8)
+  line([[C-.196,.657],[C+.196,.657]],3,.99,6)
+  line([[C-.253,.704],[C+.253,.704]],3,.68,2.3)
+  for(const j of [-1,0,1]){
+   const p=j*.098,q=-Math.tan(hour)*p/cos(lat)
+   const a=.74-Math.abs(j)*.18
+   line([[C+p,B+q],[C+p+a*(x-C),B+q+a*(z-B)]],4,j?.49:.9,j?2.2:3.23)
+  }
+  // Two orthogonal directions spanning the panel. Its 3D normal follows the Sun.
+  const e=-sin(hour),n=-cos(hour)*sin(lat),up=cos(hour)*cos(lat),d=Math.hypot(e,up)
+  const module=(u,v)=>[C+r*(u*up-v*n*e)/d,B+r*(u*e+v*n*up)/d]
+  for(let j=0;j<18;j++){
+   const v=(j-8.5)*.054
+   line([module(-.559,v),module(.559,v)],0,1,7.3)
+   line([module(-.559,v),module(.559,v)],2,.24,5.3)
+  }
+  for(let j=0;j<=6;j++){
+   const u=.56*(j/3-1)
+   line([module(u,-.488),module(u,.488)],2,j%6?.78:.99,j%6?2:4.3)
+  }
+  for(let j=0;j<=4;j++){
+   const v=.488*(j/2-1)
+   line([module(-.56,v),module(.56,v)],2,j%4?.72:.99,j%4?2.1:4.3)
+  }
+  ring(C,B,.045,.045,4,.99,3.52)
+  dot(C,B,5.6,4)
+  dot(x,z,29,0)
+  dot(x,z,20,4)
+  for(let k=0;k<14;k++){
+   const a=tau*k/14,D=k%2?.138:.179
+   line([[x+.105*cos(a),z+.105*sin(a)],[x+D*cos(a),z+D*sin(a)]],4,.99,3.01)
+  }
+  // Independent repricing of the rounded report totals. Equal tariff, different fees.
+  const prices=[0.74,0.85,0.92],amounts=[[-3174.0787885646314,2432.6427782002247,6000.556502505147],[-6430.40392058736,-823.6823538224962,2744.231370482419]]
+  const X=p=>W*(.135+.84*(p-prices[0])/(prices[2]-prices[0])),Y=v=>-v*.000114
+  line([[X(prices[0]),-.784],[X(prices[0]),.79]],4,.74,2.7)
+  line([[X(prices[0]),0],[X(prices[2]),0]],4,.85,3.02)
+  for(let j=1;j<=18;j++){
+   const x=X(prices[0]+j/100),h=j%2?.016:.032
+   line([[x,-h],[x,h]],4,.77,1.7)
+  }
+  const pivot=X(prices[1])
+  for(let j=0;j<20;j++)line([[pivot,-.76+j*.076],[pivot,-.716+j*.076]],4,.82,2.34)
+  for(const [i,values]of amounts.entries()){
+   const pts=prices.map((p,k)=>[X(p),Y(values[k])]),col=i?3:2
+   line(pts,col,.18,18)
+   line(pts,col,.99,4.9)
+   const [u,v]=pts[1]
+   dot(u,v,20.1,0)
+   ring(u,v,.071,.071,col,.98,3.65)
+   dot(u,v,7.55,4)
+  }
+ }else if(id==='2025-11-01-blog-post-1'){
+  // Five petals and three model types. Circle, diamond and triangle match the film.
+  const W=wide?1.344:1.699,colors=[4,6,5]
+  const y0=-.071
+  const petal=(angle,t,q)=>{
+   const a=.427*sin(pi*t)**.68*(1-.148*cos(2*pi*t))
+   const b=.201*sin(tau*t)*(1-.37*cos(tau*t))*q
+   return [a*cos(angle)-b*sin(angle),y0+a*sin(angle)+b*cos(angle)]
+  }
+  for(let j=0;j<5;j++){
+   const a=tau*j/5-.41*pi
+   for(let k=0;k<10;k++)line(seq(66,t=>petal(a,t,k/10)),3,.18,5.2)
+   line(seq(82,t=>petal(a,t,1)),3,.94,3.13)
+   for(const q of [-.61,-.33,.33,.61])line(seq(42,t=>petal(a,.044+t*.36,q)),6,.63,1.9)
+  }
+  dot(0,y0,29,0)
+  ring(0,y0,.121,.121,6,.96,3.5)
+  for(let k=0;k<18;k++){
+   const a=tau*k/18,r=k%2?.151:.105,x=r*cos(a),y=y0+r*sin(a)
+   line([[0,y0],[x,y]],4,.88,2.2)
+   dot(x,y,4.13,4)
+  }
+  dot(0,y0,14,4)
+  const badge=(x,y,i,r)=>{
+   if(!i)ring(x,y,r,r,colors[i],.99,4.18)
+   else line(seq(i===1?4:3,t=>[x+r*cos(tau*t-pi/2),y+r*sin(tau*t-pi/2)]),colors[i],.99,4.18)
+  }
+  function insect(x,y,i,a,s){
+   const col=colors[i],P=(u,v)=>[x+s*(u*cos(a)-v*sin(a)),y+s*(u*sin(a)+v*cos(a))]
+   const path=(pts,color,width,alpha=.99)=>line(pts.map(([u,v])=>P(u,v)),color,alpha,width)
+   for(const side of [-1,1]){
+    for(let j=0;j<3;j++)path([[.18-.27*j,0],[.32-.48*j,.49*side],[.51-.66*j,.66*side]],col,2.03,.92)
+    path([[.46,.05*side],[.7,.29*side],[.88,.28*side]],col,2.45)
+    dot(...P(.88,.28*side),3.6,col)
+   }
+   const h=i===1?.244:.301
+   path(seq(42,t=>[-.34+.56*cos(tau*t),h*sin(tau*t)]),col,3.45)
+   for(let j=1;j<=4;j++){
+    const u=-.87+.18*j,v=h*Math.sqrt(1-((u+.34)/.56)**2)
+    path([[u,-v],[u-.046,0],[u,v]],col,4.9)
+   }
+   for(const side of [-1,1]){
+    const wing=t=>[-.246+.384*cos(tau*t)-.071*sin(tau*t),side*(.545-.292*cos(tau*t)+.204*sin(tau*t))]
+    path(seq(46,wing),2,2.95)
+    path([[.1,.18*side],wing(.46)],2,1.79,.74)
+   }
+   dot(...P(.11,0),s*85,0)
+   dot(...P(.11,0),s*62,col)
+   dot(...P(.46,0),s*52,0)
+   ring(...P(.46,0),s*.194,s*.194,col,.99,2.7)
+   for(const side of [-1,1])dot(...P(.49,.084*side),2.98,4)
+  }
+  insect(-.697*W,-.156,0,.188,.316)
+  insect(0,-.757,1,pi/2,.189)
+  insect(.697*W,-.156,2,pi-.188,.316)
+  badge(-.697*W,-.642,0,.08)
+  badge(.34,-.757,1,.086)
+  badge(.697*W,-.642,2,.098)
+  // Both bars use the same count scale, including the narrow 41-count stripe.
+  const counts=[[1121,41,5009],[1123,0,5347]],max=counts[1].reduce((s,n)=>s+n,0)
+  const X=n=>W*.927*(2*n/max-1)
+  for(const [j,group]of counts.entries()){
+   let n=0
+   const y=.589+j*.214
+   for(const [i,v]of group.entries()){
+    if(!v)continue
+    const x=X(n),end=X(n+v)
+    svg.push(`<rect x="${fixed(x*250)}" y="${fixed((y-.065)*250)}" width="${fixed((end-x)*250)}" height="32.5" fill="#${pal[colors[i]]}" opacity=".92"/>`)
+    n+=v
+   }
+  }
+  const ends=counts.map(row=>X(row.reduce((a,b)=>a+b,0)))
+  line([[ends[0],.661],[ends[0],.696],[ends[1],.696],[ends[1],.731]],4,.95,2.81)
+  const seam=X(counts[0][0]+counts[0][1]/2)
+  line([[seam,.403],[seam,.515]],6,.99,2.64)
+  badge(seam,.35,1,.065)
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.

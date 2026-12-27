@@ -3734,6 +3734,150 @@
       "references": "/research-blog/films/ivory-kc-v3/68/sources.html"
     },
     {
+      "id": "2025-12-26-blog-post-5",
+      "kind": "research",
+      "episode": "69",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "誰坐在地圖的哪一格？",
+        "en": "Who Counts on a Map?"
+      },
+      "summary": {
+        "zh": "四格地圖，一半面積竟坐了四分之三的人。把座位攤成長條，找出兩個平均分，再改動一對分數，看看同一張圖能藏起多少差別。這是一個虛構的讀圖練習。",
+        "en": "Half the floor holds three quarters of the readers. Unfold a fictional room into a strip, find two different averages, then change a pair of scores. How much can one map hide?"
+      },
+      "topic": {
+        "zh": "地圖上的八個座位",
+        "en": "Eight seats on a map"
+      },
+      "keywords": [
+        "氣候驅動的登革熱空間模型：反應—擴散、蚊媒生態與疫苗配置",
+        "Dengue",
+        "Mathematical Modeling",
+        "Epidemiology",
+        "Climate",
+        "Reaction-Diffusion",
+        "Nonlocal Dispersal",
+        "R0",
+        "Numerical Methods",
+        "Vaccination",
+        "登革熱",
+        "流行病學",
+        "氣候",
+        "反應擴散",
+        "疫苗配置"
+      ],
+      "seconds": 431.55,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-12-26-blog-post-5/#research-film",
+        "en": "/research-blog/writing/2025-12-26-blog-post-5/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/69/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/69/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/69/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/69/en.html"
+      },
+      "articleDate": "2025-12-26",
+      "references": "/research-blog/films/ivory-kc-v3/69/sources.html"
+    },
+    {
+      "id": "2025-11-22-blog-post-4",
+      "kind": "research",
+      "episode": "70",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "太陽能追日系統值不值得：太陽幾何與全壽命經濟模型",
+        "en": "Solar Tracker Cost-Effectiveness: Integrated Economic Modeling and Solar Geometry for Optimal PV System Design"
+      },
+      "summary": {
+        "zh": "追着太陽轉，就會更划算嗎？從一束光看入射角如何改變發電量，再用存檔報告重算成本。試調電價和更換費，看看雙軸追日何時回本，何時才追得上固定板。",
+        "en": "Does following the Sun pay? Trace one beam to see how tilt changes power, then reprice an archived example. Vary the tariff and replacement charge to find when a tracker covers its own cost and when it overtakes a fixed panel."
+      },
+      "topic": {
+        "zh": "追日太陽能板的兩個平衡點",
+        "en": "Two break-even points for solar tracking"
+      },
+      "keywords": [
+        "太陽能追日系統值不值得：太陽幾何與全壽命經濟模型",
+        "Solar Energy",
+        "Economic Analysis",
+        "Spherical Geometry",
+        "Net Present Value",
+        "Levelized Cost of Energy",
+        "Tracker Optimization",
+        "太陽能",
+        "經濟分析",
+        "太陽幾何",
+        "淨現值"
+      ],
+      "seconds": 533.2166666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-11-22-blog-post-4/#research-film",
+        "en": "/research-blog/writing/2025-11-22-blog-post-4/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/70/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/70/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/70/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/70/en.html"
+      },
+      "articleDate": "2025-11-22",
+      "references": "/research-blog/films/ivory-kc-v3/70/sources.html"
+    },
+    {
+      "id": "2025-11-01-blog-post-1",
+      "kind": "research",
+      "episode": "71",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "更多授粉者，卻少了一類？",
+        "en": "More pollinators, one fewer kind?"
+      },
+      "summary": {
+        "zh": "整片模擬景觀的授粉者多了 299 隻，怎會少了一類？跟着菱形從扁桃花飛到四個情境的紀錄，再把全體授粉者的比例畫成正方形，量出兩次抽到不同類群的機率。",
+        "en": "How can 299 more pollinators mean one fewer kind? Follow a diamond from an almond blossom to four simulations. Use a square to measure the chance of drawing different groups from the whole population."
+      },
+      "topic": {
+        "zh": "授粉與多樣性",
+        "en": "Pollination and diversity"
+      },
+      "keywords": [
+        "授粉生態系統的代理模型：農業產量與生物多樣性的取捨",
+        "Agent-Based Modeling",
+        "Ecosystem Simulation",
+        "Pollination Services",
+        "Agricultural Productivity",
+        "C++",
+        "Computational Ecology",
+        "代理模型",
+        "授粉",
+        "農業生態"
+      ],
+      "seconds": 492.98333333333335,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-11-01-blog-post-1/#research-film",
+        "en": "/research-blog/writing/2025-11-01-blog-post-1/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/71/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/71/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/71/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/71/en.html"
+      },
+      "articleDate": "2025-11-01",
+      "references": "/research-blog/films/ivory-kc-v3/71/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
