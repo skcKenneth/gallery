@@ -3878,6 +3878,132 @@
       "references": "/research-blog/films/ivory-kc-v3/71/sources.html"
     },
     {
+      "id": "2025-10-18-blog-post-5",
+      "kind": "research",
+      "episode": "72",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "城市微氣候與樹木配置：由能量平衡到熱舒適",
+        "en": "Advanced Urban Microclimate Modeling: A Comprehensive Physics-Based Framework for Thermal Comfort Optimization and Strategic Tree Placement"
+      },
+      "summary": {
+        "zh": "計數器記下 50 棵樹，地圖上為何只有 40 棵？跟着樹影和風走進一個街區，再逐格重播植樹過程。移動一片樹林，看看日射和模型評分如何改變。",
+        "en": "The counter says 50 trees. Why are only 40 on the map? Follow shade and wind through a city block, then replay each planting decision. Move a grove to see how the model changes sunlight and a proxy score."
+      },
+      "topic": {
+        "zh": "城市樹蔭與微氣候",
+        "en": "Urban shade and microclimate"
+      },
+      "keywords": [
+        "城市微氣候與樹木配置：由能量平衡到熱舒適",
+        "legacy writing",
+        "城市微氣候",
+        "熱舒適",
+        "樹木配置",
+        "環境建模"
+      ],
+      "seconds": 502.23333333333335,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-10-18-blog-post-5/#research-film",
+        "en": "/research-blog/writing/2025-10-18-blog-post-5/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/72/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/72/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/72/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/72/en.html"
+      },
+      "articleDate": "2025-10-18",
+      "references": "/research-blog/films/ivory-kc-v3/72/sources.html"
+    },
+    {
+      "id": "2025-10-11-blog-post-4",
+      "kind": "research",
+      "episode": "73",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "有車借，還有位還嗎？",
+        "en": "A bike to borrow, but where to return it?"
+      },
+      "summary": {
+        "zh": "上班前，起點有兩架單車，終點只餘一個還車位。把三架車往相反方向運，六位乘客有幾位能成行？試着改變站點、調度量和車位數，再拆解合成研究中的服務率。",
+        "en": "Two bikes wait near home. Only one dock is free near work. How many of six riders can travel if a truck moves three bikes the other way? Change the station, transfer and dock count, then examine a synthetic study's service score."
+      },
+      "topic": {
+        "zh": "共享單車與調度",
+        "en": "Bike sharing and rebalancing"
+      },
+      "keywords": [
+        "共享微出行最佳化：站點、調度與價格的聯合設計",
+        "legacy writing",
+        "共享出行",
+        "混合整數規劃",
+        "動態價格",
+        "城市交通"
+      ],
+      "seconds": 455.6166666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-10-11-blog-post-4/#research-film",
+        "en": "/research-blog/writing/2025-10-11-blog-post-4/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/73/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/73/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/73/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/73/en.html"
+      },
+      "articleDate": "2025-10-11",
+      "references": "/research-blog/films/ivory-kc-v3/73/sources.html"
+    },
+    {
+      "id": "2025-10-07-blog-post-3",
+      "kind": "research",
+      "episode": "74",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "回到原點，就算回復了嗎？",
+        "en": "When Does a Community Recover?"
+      },
+      "summary": {
+        "zh": "追蹤存檔的 500 個合成取樣點，再把三個虛構族群變成三角形內一個移動點。總數一直是 120，為甚麼第 1 次回到基準，要到第 5 次才穩定留在界線內？",
+        "en": "Follow 500 archived model samples, then turn three fictional populations into a single dot in a triangle. The total stays at 120. Why does the dot first return at check 1 but stay within the limit only from check 5?"
+      },
+      "topic": {
+        "zh": "群落何時才算回復？",
+        "en": "When does a community recover?"
+      },
+      "keywords": [
+        "多物種生態動力學：非線性互動、分岔與韌性",
+        "legacy writing",
+        "生態建模",
+        "非線性動力學",
+        "分岔",
+        "韌性"
+      ],
+      "seconds": 434.6,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-10-07-blog-post-3/#research-film",
+        "en": "/research-blog/writing/2025-10-07-blog-post-3/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/74/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/74/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/74/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/74/en.html"
+      },
+      "articleDate": "2025-10-07",
+      "references": "/research-blog/films/ivory-kc-v3/74/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {

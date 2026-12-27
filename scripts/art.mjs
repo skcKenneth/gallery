@@ -82,6 +82,9 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  '2025-12-26-blog-post-5':5,
  '2025-11-22-blog-post-4':0,
  '2025-11-01-blog-post-1':8,
+ '2025-10-18-blog-post-5':2,
+ '2025-10-11-blog-post-4':8,
+ '2025-10-07-blog-post-3':1,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 shades.push([...shades[5],shades[6][2],shades[3][3]])
 async function poster(v,wide=false){
@@ -2411,6 +2414,178 @@ async function poster(v,wide=false){
   const seam=X(counts[0][0]+counts[0][1]/2)
   line([[seam,.403],[seam,.515]],6,.99,2.64)
   badge(seam,.35,1,.065)
+ }else if(id==='2025-10-18-blog-post-5'){
+  // Ten writes on a 5 by 5 plan. Each filled crown contains five tree markers.
+  const writes=[[2,5,5],[7,10,10],[1,15,15],[3,20,20],[1,25,20],[6,30,25],[0,35,30],[3,40,30],[8,45,35],[4,50,40]],W=wide?1.348:1.702
+  const L=-.509*W,r=.458*W,s=2*r/5
+  const cell=k=>[L+s*(k%5-2),s*(Math.floor(k/5)-2)]
+  for(let j=0;j<6;j++){
+   const u=-r+j*s
+   line([[L+u,-r],[L+u,r]],4,.54,2.17)
+   line([[L-r,u],[L+r,u]],4,.54,2.17)
+  }
+  for(let k=0;k<25;k++){
+   const [x,y]=cell(k),occupied=writes.filter(([target])=>target===k).length
+   const local=(points,c,w,alpha)=>line(points.map(([u,v])=>[x+s*u,y+s*v]),c,alpha,w)
+   if(!occupied){
+    local([[-.314,-.346],[.315,-.346],[.315,-.092],[-.045,-.092],[-.045,.31],[-.314,.31],[-.314,-.346]],4,2.15,.35)
+    local([[.098,.052],[.315,.052],[.315,.31],[.098,.31],[.098,.052]],4,1.8,.32)
+    continue
+   }
+   dot(x,y,79*s,2,.19)
+   const shape=seq(70,t=>{
+    const a=t*tau-pi/2,q=.316+.043*cos(5*a+pi/2)
+    return [q*cos(a),q*sin(a)]
+   })
+   local(shape,2,2.7,.98)
+   for(let i=0;i<5;i++){
+    const a=tau*i/5-pi/2,u=x+s*.197*cos(a),v=y+s*.197*sin(a)
+    line([[x,y],[u,v]],2,.7,1.88)
+    dot(u,v,15*s,4)
+   }
+   if(occupied>1){
+    const arc=a=>[x+s*.432*cos(a),y+s*.432*sin(a)]
+    line(seq(40,t=>arc(-1.27+5.42*t)),3,.99,3.63)
+    local([[-.403,-.317],[-.227,-.367],[-.245,-.189]],3,3.43,.99)
+   }
+  }
+  // Outline of a tree above the graph. Only the small white marks on the plan are counted.
+  const tree=(u,v)=>[W*(.312+.134*u),-.398+.259*v]
+  const branch=points=>line(points.map(([a,b])=>tree(a,b)),2,.99,3.62)
+  const crown=seq(100,t=>{
+   const h=t*tau-pi/2,q=.77+.051*cos(7*h)+.049*sin(9*h)
+   return tree(q*cos(h),-.262+q*.852*sin(h))
+  })
+  line(crown,2,.26,12.4)
+  line(crown,2,.98,3.61)
+  branch([[0,.84],[0,-.491]])
+  branch([[0,-.122],[-.353,-.412]])
+  branch([[0,.165],[.458,-.19]])
+  branch([[0,.262],[-.376,.054]])
+  branch([[-.502,.84],[.502,.84]])
+  // Dashed counter and solid stored total coincide until the first overwrite.
+  const X=i=>W*(.115+.084*i),Y=n=>.709-.02836*n
+  for(let j=0;j<=10;j++){
+   const y=Y(j*5)
+   line([[X(0),y],[X(10),y]],4,j?.19:.78,j?1.53:2.95)
+   line([[X(j),Y(0)],[X(j),Y(0)+.042]],4,.89,2.31)
+  }
+  line([[X(0),Y(0)],[X(0),Y(50)]],4,.78,2.95)
+  const count=[[0,0,0],...writes]
+  for(let j=1;j<=10;j++){
+   const a=count[j-1],b=count[j],x=X(j)
+   if(a[2]===b[2]){
+    line([[x,Y(b[1])],[x,Y(b[2])]],3,.85,2.8)
+    line([[X(j-1),Y(a[2])],[x,Y(b[2])]],3,.32,19)
+    ring(x,Y(b[2]),.065,.065,3,.99,3.18)
+   }
+   for(const t of [.03,.53]){
+    const p=u=>[X(j-1+u),Y(a[1]+u*(b[1]-a[1]))]
+    line([p(t),p(t+.29)],3,.97,3.2)
+   }
+  }
+  const chart=count.map(([,c,v],k)=>[X(k),Y(v)])
+  line(chart,2,.98,4.75)
+  for(const [x,y]of chart)dot(x,y,7.71,2)
+  dot(X(10),Y(50),10,3)
+  ring(X(10),Y(50),.067,.067,3,.99,2.37)
+  ring(X(10),Y(40),.067,.067,2,.99,2.37)
+ }else if(id==='2025-10-11-blog-post-4'){
+  // Two stations after the transfer and before the six requests. The bike is the episode emblem.
+  const W=wide?1.348:1.698,[a,b,m,bays,rides,demand]=[5,4,3,8,4,6]
+  const f=wide?.926:1
+  const P=(x,y)=>[f*x,-.211+f*y]
+  const path=(pts,c,w,o=.99)=>line(pts.map(([u,v])=>P(u,v)),c,o,w)
+  for(const s of [-1,1]){
+   const x=s*.726
+   for(let j=0;j<16;j++){
+    const a=j*tau/16
+    path([[x,.052],[x+.417*cos(a),.052+.417*sin(a)]],2,1.51,.54)
+   }
+   for(const [r,w,c]of [[.446,6,4],[.414,2.8,2],[.044,3.4,4]])ring(...P(x,.052),r*f,r*f,c,.98,w)
+  }
+  const rear=[-.726,.052],front=[.726,.052],crank=[-.104,.096],seat=[-.313,-.465],head=[.412,-.499]
+  path([rear,seat,crank,rear],5,7.3)
+  path([seat,head,[.479,-.309],crank],5,8)
+  path([front,[.479,-.309],head,[.372,-.606],[.587,-.653]],5,7)
+  path([[.587,-.653],[.688,-.64],[.658,-.559]],4,6.2)
+  path([seat,[-.353,-.576]],5,7)
+  path([[-.51,-.597],[-.282,-.587],[-.239,-.56]],4,10)
+  path([[-.726,.017],[-.104,.011]],4,2.25)
+  path([[-.726,.085],[-.104,.182]],4,2.25)
+  ring(...P(...crank),.087*f,.087*f,4,.98,3.8)
+  path([[-.18,.205],crank,[-.028,-.013]],4,4)
+  for(const [x,y]of [[-.18,.205],[-.028,-.013]])path([[x-.055,y],[x+.055,y]],4,3.71)
+  for(const [x,y]of [rear,front,crank])dot(...P(x,y),6.7,4)
+  // Four filled rider marks, then two unserved outlines.
+  for(let j=0;j<demand;j++){
+   const x=(j-2.5)*.226,col=j<rides?5:6
+   ring(x,.384,.039,.039,col,.99,3.07)
+   line([[x-.067,.535],[x-.052,.47],[x,.451],[x+.052,.47],[x+.067,.535]],col,.98,3.67)
+   if(j<rides){
+    dot(x,.384,6.21,col)
+    line([[x,.474],[x,.522]],col,.94,8.6)
+   }
+  }
+  // Solid gold tokens moved left. The three matching empty bays are outlined on the right.
+  const spacing=.098*W
+  for(let side=0;side<2;side++)for(let i=0;i<bays;i++){
+   const x=W*(side?.26:-.946)+i*spacing,y=.706
+   const moved=side?i>=b&&i<b+m:i>=a-m&&i<a
+   const col=moved?4:side?3:5
+   line([[x-.39*spacing,y-.039],[x-.39*spacing,y+.093],[x+.39*spacing,y+.093],[x+.39*spacing,y-.039]],col,.97,3.14)
+   if(i<(side?b:a)){
+    dot(x,y-.022,10.07,col)
+    ring(x,y-.022,.052,.052,col,.99,1.8)
+   }
+  }
+  line([[.221,.699],[-.221,.699]],4,.98,4.34)
+  line([[-.132,.641],[-.221,.699],[-.132,.757]],4,.98,4.34)
+ }else if(id==='2025-10-07-blog-post-3'){
+  // Equilateral composition triangle. Show the moving reference and the displacement at check zero.
+  const W=wide?1.342:1.694,x=-.512*W,y=.201,R=.49*W
+  const V=[0,1,2].map(i=>[x-R*sin(i*tau/3),y-R*cos(i*tau/3)])
+  const mix=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t)
+  for(let i=0;i<3;i++){
+   const a=V[i],b=V[(i+1)%3],c=V[(i+2)%3]
+   line([a,b],4,.98,3.48)
+   for(let j=1;j<6;j++)line([mix(a,b,j/6),mix(a,c,j/6)],2+i,.28,1.86)
+   dot(...a,8.4,2+i)
+  }
+  const gaps=[24,0,12,0,6,0,3,0,1.5],limit=5,hits=[1,5]
+  const orbit=t=>[x-R*.25*sin(t),y-R*.25*cos(t)]
+  line(seq(144,t=>orbit(tau*t)),3,.25,13)
+  line(seq(144,t=>orbit(tau*t)),3,.99,3.97)
+  for(let j=0;j<4;j++)dot(...orbit(j*pi/2),8.2,3)
+  const changed=[x,y-R*(.25+gaps[0]/80)]
+  line([[x,y],orbit(0)],4,.83,2.6)
+  line([orbit(0),changed],2,.99,5.6)
+  line([[x-.044,changed[1]+.126],[x,changed[1]+.065],[x+.044,changed[1]+.126]],2,.99,3.62)
+  dot(x,y,6.5,4)
+  dot(...changed,16,0)
+  ring(...changed,.062,.062,2,.99,3.12)
+  dot(...changed,8,2)
+  // Absolute gaps at sampled checks. Empty rings mark first and sustained entry.
+  const X=j=>W*(.123+.103*j),Y=g=>.568-.054*g
+  for(let j=0;j<18;j++){
+   const v=Y(limit*(j+.5)/18)
+   line([[X(0)-.037,v],[X(8)+.037,v]],3,.19,4.05)
+  }
+  line([[X(0)-.048,Y(0)],[X(8)+.048,Y(0)]],4,.88,2.8)
+  for(let j=0;j<24;j++){
+   const k=j/3
+   line([[X(k),Y(limit)],[X(k+.215),Y(limit)]],4,.98,3.1)
+  }
+  for(const [k,gap]of gaps.entries()){
+   const x=X(k),y=Y(gap),col=gap<limit?3:2
+   if(gap>0)line([[x,Y(0)],[x,y]],col,.96,4.54)
+   dot(x,y,12.8,0)
+   dot(x,y,8.18,col)
+   if(hits.includes(k))ring(x,y,.061,.061,4,.99,3.1)
+   if(k===hits[1])ring(x,y,.081,.081,4,.82,2.17)
+  }
+  const start=X(hits[1]),end=X(8)
+  line([[start,.717],[start,.776],[end,.776],[end,.717]],4,.99,3.07)
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.
