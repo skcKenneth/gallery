@@ -3647,6 +3647,50 @@
       "references": "/research-blog/films/ivory-kc-v3/66/sources.html"
     },
     {
+      "id": "2024-12-26-blog-post-4",
+      "kind": "research",
+      "episode": "67",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "小船升降一次，能重用多少水？",
+        "en": "How Much Water Can a Canal Lock Reuse?"
+      },
+      "summary": {
+        "zh": "小船先降再升，旁邊的水池能把多少水送回來？看兩邊的水面逐漸靠近，再試試加一個池，或讓另一艘船同時反向升降。",
+        "en": "Lower a boat and bring it back up. How much water can a side basin return? Follow the two water levels, then add another basin or send a second boat the other way."
+      },
+      "topic": {
+        "zh": "船閘節水",
+        "en": "Water-saving locks"
+      },
+      "keywords": [
+        "船閘節水池最佳化：由水量守恆到全壽命成本",
+        "Mathematical Modeling",
+        "Python",
+        "",
+        "數學建模",
+        "水力工程",
+        "最佳化",
+        "船閘"
+      ],
+      "seconds": 490.21666666666664,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2024-12-26-blog-post-4/#research-film",
+        "en": "/research-blog/writing/2024-12-26-blog-post-4/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/67/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/67/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/67/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/67/en.html"
+      },
+      "articleDate": "2024-12-26",
+      "references": "/research-blog/films/ivory-kc-v3/67/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {

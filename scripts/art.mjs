@@ -77,6 +77,8 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  '2025-10-28-blog-post-7':6,
  '2025-10-25-blog-post-6':8,
  '2025-10-05-blog-post-2':0,
+ '2024-12-26-blog-post-4':7,
+ '2024-10-30-blog-post-2':2,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 shades.push([...shades[5],shades[6][2],shades[3][3]])
 async function poster(v,wide=false){
@@ -2086,6 +2088,140 @@ async function poster(v,wide=false){
   for(const [ink,width]of [[0,11.5],[4,4.42]]){
    line([aim(.096,0),aim(.248,0)],ink,.99,width)
    line([aim(.181,-.05),aim(.248,0),aim(.181,.05)],ink,.99,width)
+  }
+ }else if(id==='2024-12-26-blog-post-4'){
+  // Equal area, ten seconds after opening the valve. Dashed lines show the initial surfaces.
+  const W=wide?1.33:1.685,lo=.556,Y=h=>lo-.221*h
+  const initial=[6,2],levels=[4.5,3.5],centers=[-.593*W,.593*W],radius=.38*W
+  const pipe=[[centers[0],lo],[centers[0],.775],[centers[1],.775],[centers[1],lo]]
+  line(pipe,3,.75,28)
+  line(pipe,0,1,20)
+  line(pipe,2,.36,6)
+  for(const side of [-1,1])for(const k of [.186,.349,.512]){
+   const u=side*k*W
+   line([[u-.036,.749],[u,.775],[u-.036,.801]],4,.98,3.2)
+  }
+  dot(0,.775,29,0)
+  ring(0,.775,.102,.102,4,.99,3.6)
+  for(let i=0;i<6;i++){
+   const a=i*tau/6
+   line([[0,.775],[.095*cos(a),.775+.095*sin(a)]],4,.89,2.6)
+  }
+  dot(0,.775,6.8,4)
+  for(const [i,cx]of centers.entries()){
+   const a=cx-radius,b=cx+radius,h=levels[i],y=Y(h),col=i?2:3
+   const wall=[[a,-.842],[a,lo],[b,lo],[b,-.842]]
+   const segment=(l,r,height,color,alpha,weight)=>line([[l,height],[r,height]],color,alpha,weight)
+   for(let j=0;j<48;j++){
+    const t=(j+.5)/48
+    segment(a+.01,b-.01,y+t*(lo-y),col,.325-.21*t,250*(lo-y)/48+.3)
+   }
+   // Low ripples are surface reflections, separate from the level gauge.
+   for(let j=0;j<15;j++){
+    const z=y+(j+1)*(lo-y)/16
+    for(let k=0;k<3;k++){
+     const u=a+radius*(.12+.56*k+.25*sin(4*j+2*k+i)),r=radius*(.14+.23*cos(j*7+k)**2)
+     const x=Math.max(a+.047,Math.min(u,b-r-.054))
+     segment(x,x+r,z,col,.21+.25*cos(j+2*k)**2,1.7)
+    }
+   }
+   const top=Y(initial[i])
+   for(let j=0;j<10;j++){
+    const end=i===0&&j===4?.22:.77
+    segment(a+radius*(j+.12)/5,a+radius*(j+end)/5,top,4,.74,2.35)
+   }
+   segment(a,b,y,col,.26,16)
+   segment(a,b,y,col,1,4.7)
+   line(wall,0,1,13)
+   line(wall,4,.95,4.25)
+   for(let j=0;j<=12;j++){
+    const sign=i?1:-1,edge=cx+radius*sign
+    segment(edge-sign*.004,edge+sign*(j%2?.032:.061),Y(j/2),4,j%2?.58:.99,j%2?1.5:2.8)
+   }
+   const pin=cx+(i?-1:1)*radius
+   line([[pin,y],[0,y]],4,.51,1.9)
+   dot(pin,y,6.4,col)
+   dot(cx,lo,16.1,0)
+   ring(cx,lo,.055,.055,col,.98,3.3)
+   dot(cx,lo,6,col)
+  }
+  const upper=Y(levels[0]),lower=Y(levels[1])
+  line([[0,upper],[0,lower]],4,.99,3.7)
+  for(const y of [upper,lower])line([[-.049,y],[.049,y]],4,.99,3.7)
+  // Original side elevation of a small cabin launch. The waterline anchors the hull.
+  const ship=(pts,w=3.65,col=4,o=.99)=>line(pts.map(([x,y])=>[centers[0]+x*radius,upper+y]),col,o,w)
+  ship([[-.78,-.127],[-.61,-.012],[.48,-.012],[.68,-.071],[.805,-.151],[-.78,-.127]],4.2)
+  for(let j=0;j<4;j++)ship([[-.726+.041*j,-.108+.023*j],[.705-.055*j,-.123+.023*j]],4.6,4,.41)
+  ship([[-.438,-.141],[-.438,-.264],[.198,-.264],[.33,-.145]])
+  ship([[-.492,-.273],[.252,-.273]],4.6)
+  ship([[-.112,-.273],[-.112,-.462]],3.15)
+  ship([[-.112,-.46],[.155,-.414],[-.112,-.371],[-.112,-.46]],3.1,2)
+  for(let j=0;j<3;j++)ship([[-.35+j*.183,-.203],[-.27+j*.183,-.203]],7.5,2)
+  for(let j=0;j<4;j++)ship([[-.41+.14*sin(j),.042+.043*j],[.415-.05*j,.042+.043*j]],3.35,4,.57-.108*j)
+ }else if(id==='2024-10-30-blog-post-2'){
+  // Keyboard in transit from right to left. Each filled package represents one other item.
+  const W=wide?1.35:1.685,counts=[14,15],first=-17,gain=9
+  const sky=(x,y)=>[x*W,y],arc=(fn,color,alpha,width)=>line(seq(80,fn),color,alpha,width)
+  const planetY=-.312,r=.515
+  dot(0,planetY,250*r,3,.245)
+  ring(0,planetY,r,r,3,.99,3.46)
+  ring(0,planetY,r+.034,r+.034,3,.49,1.85)
+  for(const [x,y,s]of [[-.12,-.33,.084],[.225,-.283,.04],[.294,-.227,.022],[-.236,.24,.094],[.067,.344,.064]]){
+   ring(x,planetY+y,s,s*.56,3,.6,2.4)
+   arc(t=>[x+s*cos(pi*t),planetY+y+.56*s*sin(pi*t)],3,.63,3.3)
+  }
+  for(let j=0;j<8;j++){
+   const h=j<4?-.298-.038*j:.25+.049*(j-4),a=Math.sqrt(r*r-h*h)
+   arc(t=>[(t*2-1)*a,planetY+h+.025*(1-(t*2-1)**2)],3,.3,1.7)
+  }
+  const crate=(i,j)=>sky((i?1:-1)*(.949-.138*(j%3)),.24-.194*Math.floor(j/3))
+  for(const [i,m]of counts.entries()){
+   const col=i?3:2
+   for(let j=0;j<m;j++){
+    const [x,y]=crate(i,j),s=.072
+    const edge=pts=>line(pts.map(([u,v])=>[x+s*u,y+s*v]),col,.96,2.7)
+    edge([[-1,-.53],[0,-1],[1,-.53],[1,.5],[0,1],[-1,.5],[-1,-.53]])
+    edge([[-1,-.53],[0,-.04],[1,-.53]])
+    edge([[0,-.04],[0,1]])
+    line([[x-.04,y+.001],[x-.04,y+.026]],col,.41,7)
+   }
+  }
+  // A short orbital path leads to the vacant position at the top of the left pile.
+  const [toX,toY]=crate(0,counts[0])
+  const route=t=>[toX*(2*t-1),toY-.397*sin(pi*t)]
+  for(let i=1;i<22;i++)line([route(i/23),route((i+.61)/23)],4,.84,2.48)
+  const [u,z]=route(.958)
+  line([[u+.005,z-.084],[u,z],[u+.079,z-.009]],4,.99,3.6)
+  ring(toX,toY,.072,.072,4,.7,2.3)
+  const key=(x,y)=>sky(x,y-.314)
+  const rect=(x,y,w,h,col,alpha,width)=>line([key(x,y),key(x+w,y),key(x+w,y+h),key(x,y+h),key(x,y)],col,alpha,width)
+  const width=.984
+  for(let j=0;j<15;j++)line([key(-.484,-.193+j*.028),key(.484,-.193+j*.028)],0,1,9)
+  rect(-width/2,-.211,width,.432,4,.98,4.6)
+  for(let j=0;j<3;j++)for(let i=0;i<11;i++){
+   const x=(i-5)*.082-.028+j*.012-.012
+   rect(x,-.16+.089*j,.054,.056,4,.93,2.46)
+  }
+  for(const x of [-.436,-.334,.276,.378])rect(x,.109,.071,.062,4,.91,2.6)
+  rect(-.216,.109,.432,.062,4,.99,3)
+  // Signed margin from Alice's viewpoint. Two runs of nine cross the zero marker.
+  const mark=j=>W*(-.92+1.84*j/(2*gain)),y=.665
+  for(const j of [0,gain]){
+   const a=mark(j),b=mark(j+gain),col=j===0?2:3
+   line([[a,y],[b,y]],col,.23,18)
+   line([[a,y],[b,y]],col,.99,4.9)
+   line([[a+.012,y-.198],[b-.023,y-.198]],col,.96,3.62)
+   line([[b-.092,y-.24],[b-.023,y-.198],[b-.092,y-.156]],col,.96,3.62)
+  }
+  for(let j=0;j<=2*gain;j++){
+   const x=mark(j),h=j===-first?.141:j%gain===0?.096:.042
+   line([[x,y-h],[x,y+h]],j===-first?4:j<=gain?2:3,.96,j===-first?4.7:2.67)
+  }
+  for(const j of [0,gain,2*gain]){
+   const x=mark(j)
+   dot(x,y,17,0)
+   ring(x,y,.06,.06,j===gain?4:j?3:2,.99,3.8)
+   dot(x,y,7.1,4)
   }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
