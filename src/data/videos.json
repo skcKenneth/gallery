@@ -4004,6 +4004,133 @@
       "references": "/research-blog/films/ivory-kc-v3/74/sources.html"
     },
     {
+      "id": "2025-10-04-blog-post-1",
+      "kind": "research",
+      "episode": "75",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "城市交通流多目標最佳化：由網絡守恆到排放權衡",
+        "en": "Advanced Traffic Flow Optimization: A Multi-Objective Mathematical Framework for Urban Transportation Systems"
+      },
+      "summary": {
+        "zh": "兩條路都要十分鐘，為何多走遠路，反而能合計省下八個車小時？調動一千程車的分流比例，看時間和排放怎樣變化，再查一查存檔路網的兩個出口能否容納指定車流。",
+        "en": "Both routes take ten minutes. How can moving drivers to the longer road save eight vehicle-hours? Split a thousand trips, watch time and emissions change, then check whether two exits in an archived network can carry the required flow."
+      },
+      "topic": {
+        "zh": "交通均衡與排放取捨",
+        "en": "Traffic equilibrium and emissions"
+      },
+      "keywords": [
+        "城市交通流多目標最佳化：由網絡守恆到排放權衡",
+        "legacy writing",
+        "交通流",
+        "多目標最佳化",
+        "排放",
+        "城市系統"
+      ],
+      "seconds": 531.1333333333333,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-10-04-blog-post-1/#research-film",
+        "en": "/research-blog/writing/2025-10-04-blog-post-1/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/75/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/75/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/75/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/75/en.html"
+      },
+      "articleDate": "2025-10-04",
+      "references": "/research-blog/films/ivory-kc-v3/75/sources.html"
+    },
+    {
+      "id": "2025-07-25-blog-post-3",
+      "kind": "research",
+      "episode": "76",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "降低充電尖峰，就能少買電嗎？",
+        "en": "Does a lower charging peak mean buying less electricity?"
+      },
+      "summary": {
+        "zh": "500 架電動車需要相同的電量，充得慢一點就能少買電嗎？沿着一條路，把車流轉成充電圖，再移動金色日照下的酒紅色面積。試着改變出發車流、電動車比例和日照，比較五種充電安排。",
+        "en": "Can 500 electric cars buy less electricity by charging more slowly? Follow a road into a parking lot, then watch the burgundy area change as charging moves through sunlight. Try five schedules with different traffic, electric shares and solar power."
+      },
+      "topic": {
+        "zh": "城市出行與充電",
+        "en": "Urban mobility and charging"
+      },
+      "keywords": [
+        "可持續城市出行：交通、電力與政策的整合最佳化",
+        "legacy writing",
+        "城市交通",
+        "能源系統",
+        "多目標最佳化",
+        "可持續發展"
+      ],
+      "seconds": 496.01666666666665,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-07-25-blog-post-3/#research-film",
+        "en": "/research-blog/writing/2025-07-25-blog-post-3/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/76/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/76/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/76/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/76/en.html"
+      },
+      "articleDate": "2025-07-25",
+      "references": "/research-blog/films/ivory-kc-v3/76/sources.html"
+    },
+    {
+      "id": "2025-07-24-blog-post-2",
+      "kind": "research",
+      "episode": "77",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "六層生菜架，用電真是零嗎？",
+        "en": "Could Six Tiers of Lettuce Use Zero Electricity?"
+      },
+      "summary": {
+        "zh": "六層架如何讓 500 平方米變成 3,000 平方米？沿着燈光追蹤電費，再放大 1,100 個存檔數值，看看顯示為 0.0 的數字藏起了甚麼。",
+        "en": "How do six tiers fit 3,000 m² of growing space on a 500 m² floor? Trace the electricity bill and zoom in on 1,100 archived readings. Why does each one display as 0.0?"
+      },
+      "topic": {
+        "zh": "六層生菜架，用電真是零嗎？",
+        "en": "Could six tiers of lettuce use zero electricity?"
+      },
+      "keywords": [
+        "城市垂直生菜農場：生物、能源與經濟的整合最佳化",
+        "legacy writing",
+        "數學建模",
+        "垂直農業",
+        "多目標最佳化",
+        "能源模型",
+        "不確定性"
+      ],
+      "seconds": 447.45,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-07-24-blog-post-2/#research-film",
+        "en": "/research-blog/writing/2025-07-24-blog-post-2/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/77/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/77/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/77/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/77/en.html"
+      },
+      "articleDate": "2025-07-24",
+      "references": "/research-blog/films/ivory-kc-v3/77/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
