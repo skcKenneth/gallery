@@ -4131,6 +4131,96 @@
       "references": "/research-blog/films/ivory-kc-v3/77/sources.html"
     },
     {
+      "id": "2025-07-23-blog-post-1",
+      "kind": "research",
+      "episode": "78",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "紐約共享單車系統：需求、站點與調度的整合模型",
+        "en": "Solving NYC's Bike-Sharing Challenge: A Comprehensive Mathematical Modeling Approach"
+      },
+      "summary": {
+        "zh": "七輛單車，六名乘客。調來四輛車後，為何仍有一人出發不了？跟着一輛金色單車，數清兩端車樁和路上的車。切換早晚方向，看看同一個調度方案怎樣由幫忙變成阻礙。",
+        "en": "Seven bikes, six riders. Why is one rider still stuck after the truck moves four bikes? Follow a gold bike and count the docks at both ends. Reverse the rush hour to see how the same transfer can help in the morning and hurt in the evening."
+      },
+      "topic": {
+        "zh": "共享單車與空車樁",
+        "en": "Bike sharing and empty docks"
+      },
+      "keywords": [
+        "紐約共享單車系統：需求、站點與調度的整合模型",
+        "Mathematical Modeling",
+        "Multi-Objective Optimization",
+        "Urban Planning",
+        "Transportation Systems",
+        "數學建模",
+        "多目標最佳化",
+        "城市規劃",
+        "交通系統"
+      ],
+      "seconds": 556.5,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-07-23-blog-post-1/#research-film",
+        "en": "/research-blog/writing/2025-07-23-blog-post-1/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/78/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/78/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/78/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/78/en.html"
+      },
+      "articleDate": "2025-07-23",
+      "references": "/research-blog/films/ivory-kc-v3/78/sources.html"
+    },
+    {
+      "id": "2025-02-23-blog-post-1",
+      "kind": "research",
+      "episode": "79",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "澳門旅客與碼頭隊伍",
+        "en": "Macau visits and the queue at the pier"
+      },
+      "summary": {
+        "zh": "十二位乘客，四班船，合共十二個座位。排第四的金點為何還要等？沿着兩條階梯線，把每個人的等候加起來，再把末班一個座位調到首班。試試二十種到達與船位組合，看看何時有人在末班後仍留在碼頭。",
+        "en": "Twelve passengers, four sailings and twelve seats. Why does the fourth passenger miss the first boat? Trace each wait between two staircases. Shift one seat from the last boat to the first and test twenty scenarios. Who is left on the pier?"
+      },
+      "topic": {
+        "zh": "澳門旅客與碼頭排隊",
+        "en": "Macau visits and ferry queues"
+      },
+      "keywords": [
+        "澳門博彩營運最佳化：由旅客需求到可審核決策",
+        "Optimization",
+        "Genetic Algorithm",
+        "Casino Industry",
+        "Macau",
+        "最佳化",
+        "需求建模",
+        "博彩業",
+        "澳門"
+      ],
+      "seconds": 501.56666666666666,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2025-02-23-blog-post-1/#research-film",
+        "en": "/research-blog/writing/2025-02-23-blog-post-1/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/79/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/79/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/79/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/79/en.html"
+      },
+      "articleDate": "2025-02-22",
+      "references": "/research-blog/films/ivory-kc-v3/79/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {

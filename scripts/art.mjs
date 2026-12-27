@@ -88,6 +88,8 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  '2025-10-04-blog-post-1':1,
  '2025-07-25-blog-post-3':8,
  '2025-07-24-blog-post-2':2,
+ '2025-07-23-blog-post-1':0,
+ '2025-02-23-blog-post-1':8,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 shades.push([...shades[5],shades[6][2],shades[3][3]])
 async function poster(v,wide=false){
@@ -2937,6 +2939,147 @@ async function poster(v,wide=false){
   line([[glass+.084,base-.094],[X(.06),Y(0)+.063]],3,.58,1.92)
   line([[X(.05),base-.085],[X(.05),base+.081]],3,.99,4.41)
   for(const [,v]of [data[0],data.at(-1)])dot(X(v),base,6.01,2)
+ }else if(id==='2025-07-23-blog-post-1'){
+  // The sixth reservation. Six bikes parked at the destination, one still riding.
+  const cap=[6,7],stock=[0,6],W=wide?1.361:1.715,K=wide?.94:1.08
+  const rack=i=>(i?1:-1)*W*.887,bay=k=>.701-k*.232
+  const target=[rack(1),bay(cap[1]-1)]
+  for(const i of [0,1]){
+   const x=rack(i),y=bay(cap[i]-1)
+   line([[x,y],[x,.842]],3,.76,3.24)
+   line([[x-.113,.842],[x+.113,.842]],3,.83,4.38)
+   for(let k=0;k<cap[i];k++){
+    const z=bay(k),special=i&&k===cap[i]-1
+    dot(x,z,23.45,0)
+    ring(x,z,.084,.084,special?4:2,special?1:.87,3.28)
+    if(k<stock[i])dot(x,z,12.76,2)
+   }
+  }
+  ring(...target,.121,.121,4,.98,3.15)
+  for(let j=0;j<3;j++){
+   const theta=-pi/2+(j-1)*.703,[x,y]=target
+   line([[x+.152*cos(theta),y+.152*sin(theta)],[x+.199*cos(theta),y+.199*sin(theta)]],4,.99,3.31)
+  }
+  // A schematic track points to the extra return dock.
+  const track=t=>[(-.887+1.774*t)*W,bay(5)-.232*t-1.012*t*(1-t)]
+  for(let i=0;i<24;i++)line(seq(6,t=>track(.067+.845*(i+t*.605)/24)),4,.92,3.76)
+  const [x,y]=track(.927)
+  line([[x-.071,y-.074],[x,y],[x-.097,y+.025]],4,.99,4.62)
+  // The frame, rider, crank and wheels share a uniform scale in both layouts.
+  const p=([x,y])=>[x*K,y*K]
+  const path=(v,c,w,o=1)=>line(v.map(p),c,o,w*K)
+  const tire=.361,axle=.385
+  for(const side of [-1,1]){
+   const u=.579*side
+   path([[u-.306,.75],[u+.306,.75]],2,5.04,.33)
+   for(let k=0;k<12;k++){
+    const a=tau*k/12+side*.151
+    path([[u,axle],[u+.321*cos(a),axle+.321*sin(a)]],3,1.94,.57)
+   }
+   ring(u*K,axle*K,tire*K,tire*K,2,.98,5.42)
+   ring(u*K,axle*K,.327*K,.327*K,2,.57,1.99)
+   dot(u*K,axle*K,9.43*K,0)
+   dot(u*K,axle*K,6.18*K,4)
+  }
+  const hip=[-.209,-.086],spindle=[-.031,.359],bar=[.405,-.083]
+  const pedal=[.071,.282],back=spindle.map((v,i)=>2*v-pedal[i])
+  const front=[.579,axle],rear=[-.579,axle],seat=[-.204,-.041]
+  path([hip,[-.216,.149],back,[-.056,.446]],3,11.2,.8)
+  path([rear,seat,spindle,rear],4,6.28)
+  path([seat,[.453,.028],spindle],4,7.51)
+  path([front,[.441,.028],[.404,-.085],[.511,-.124],[.549,-.083]],4,5.93)
+  path([seat,[-.232,-.092]],3,5.41)
+  path([[-.332,-.099],[-.122,-.099]],3,9.44)
+  ring(...p(spindle),.086*K,.086*K,4,.99,4.87)
+  path([back,pedal],4,4.98)
+  dot(...p(spindle),5.14*K,4)
+  // Helmet and bent elbow.
+  const shoulder=[.074,-.397]
+  const limb=(points,c,w)=>{
+   path(points,0,w+7.5,.96)
+   path(points,c,w)
+  }
+  limb([hip,[-.102,-.271],shoulder,[.144,-.434]],2,25.5)
+  limb([hip,[.088,.047],[.034,.274],[.128,.293]],3,14.67)
+  limb([shoulder,[.201,-.179],bar],2,12.22)
+  dot(...p(bar),8.97*K,4)
+  dot(...p([.226,-.522]),29.45*K,2)
+  path(seq(21,t=>[.221+.136*cos(pi*(1+t)), -.535+.132*sin(pi*(1+t))]),4,7.68)
+  path([[.094,-.552],[.363,-.506],[.411,-.498]],4,6.31)
+  for(const [i,u]of [-.25,-.134,-.018].entries())path([[-.988+.089*i,u],[-.558-.068*i,u]],3,3.27,.72)
+ }else if(id==='2025-02-23-blog-post-1'){
+  // The second departure of four. The fourth arrival boards after one interval.
+  const aboard=[4,5,6],waiting=[7,8,9,10],steps=[[6,3],[10,6],[12,9],[12,12]]
+  const W=wide?1.373:1.728
+  const path=(points,c,w,o=1)=>line(points.map(([x,y])=>[W*x,y]),c,o,w)
+  const pier=(j,n)=>W*(-.524+(j-(n-1)/2)*.174)
+  const boat=(j,n)=>W*(-.508+(j-(n-1)/2)*.167)
+  // Pier and four waiting visitors.
+  path([[-.967,-.394],[-.11,-.394]],2,5.61)
+  path([[-.967,-.352],[-.11,-.352]],2,2.75,.66)
+  for(const x of [-.904,-.177]){
+   path([[x,-.391],[x,-.254]],2,4.69)
+   path([[x-.035,-.394],[x-.035,-.477],[x+.035,-.477],[x+.035,-.394]],2,3.45)
+  }
+  for(const [j]of waiting.entries()){
+   const x=pier(j,waiting.length)
+   dot(x,-.584,17.44,2)
+   ring(x,-.584,.091,.091,2,.78,2.28)
+  }
+  for(let j=0;j<3;j++){
+   const x=-.613+.061*j
+   path([[x,-.867],[x+.037,-.814],[x,-.761]],4,3.16,.45+.25*j)
+  }
+  // A pennant, cabin with passenger tokens and the rising bow.
+  path([[-.735,.014],[-.735,-.236],[-.566,-.183],[-.735,-.124]],4,4.34)
+  path([[-.87,.017],[-.204,.017]],5,6.07)
+  const edge=-.135,bow=.381-.064*(edge+.415)/.37
+  path([[-.816,.018],[-.873,.381],[-.415,.381],[edge,bow],[-.211,.017]],5,4.02)
+  for(const [j,id]of aboard.entries()){
+   const x=boat(j,aboard.length),y=.197,c=id===4?4:2
+   ring(x,y,.098,.098,c,.98,3.77)
+   dot(x,y,14.84,c)
+   if(id===4)ring(x,y,.121,.121,4,.72,2.42)
+  }
+  path([[-.958,.381],[-.415,.381],[-.045,.317],[-.162,.525],[-.254,.611],[-.81,.611],[-.958,.381]],6,6.18)
+  path([[-.844,.489],[-.398,.489],[-.164,.447]],6,3.13,.96)
+  path([[-.73,.548],[-.374,.548]],6,2.23,.73)
+  for(let k=0;k<4;k++)path(seq(96,t=>[-.98+.94*t,.663+.058*k+.017*sin(tau*(3.2*t+.23*k))]),2,3.04-.34*k,.99-.18*k)
+  // Arrival and boarding staircases. Each filled cell represents one passenger interval.
+  const X=i=>W*(.085+.282*i),Y=n=>.778-.128*n
+  for(let j=0;j<=4;j++)line([[X(0)-.042,Y(3*j)],[X(3)+.063,Y(3*j)]],2,.29,1.78)
+  for(let i=0;i<4;i++){
+   const x=X(i)
+   line([[x,Y(0)+.041],[x,Y(12)]],2,.3,1.87)
+   line([[x,Y(0)+.041],[x,Y(0)-.025]],2,.98,3.73)
+  }
+  for(const [i,[a,b]]of steps.slice(0,3).entries()){
+   for(let n=b+1;n<=a;n++){
+    const l=X(i)+.02,r=X(i+1)-.02,t=Y(n)+.012,z=Y(n-1)-.012
+    const c=n===4?4:3
+    svg.push(`<rect x="${fixed(l*250)}" y="${fixed(t*250)}" width="${fixed((r-l)*250)}" height="${fixed((z-t)*250)}" fill="#${pal[c]}" opacity="${c===4?.9:.48}"/>`)
+    if(c===4){
+     dot((l+r)/2,(t+z)/2,9.4,0)
+     dot((l+r)/2,(t+z)/2,5.11,4)
+    }
+   }
+  }
+  for(const [i,[a,b]]of steps.entries()){
+   const x=X(i),x2=i===3?x+.064:X(i+1)
+   const prev=i?steps[i-1]:[0,0]
+   for(const [k,h]of [a,b].entries()){
+    const c=k?6:2
+    const start=i?prev[k]:(k?0:b)
+    line([[x,Y(start)],[x,Y(h)],[x2,Y(h)]],c,.99,4.88)
+   }
+  }
+  for(const [i,[a,b]]of steps.entries()){
+   const x=X(i)
+   for(const [c,y]of a===b?[[4,a]]:[[2,a],[6,b]]){
+    dot(x,Y(y),10.31,0)
+    dot(x,Y(y),6.77,c)
+   }
+  }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.
