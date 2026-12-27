@@ -69,6 +69,8 @@ const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2
  '2026-01-17-blog-post-1':5,
  '2026-01-10-blog-post-2':3,
  '2025-11-28-blog-post-5':1,
+ '2026-02-15-blog-post-1':2,
+ '2025-12-19-blog-post-4':5,
  'macau-2025-26-senior':5,'macau-2024-25-senior':6,'macau-2023-24-senior':4,'macau-2022-23-senior':3 }
 async function poster(v,wide=false){
  const {id}=v
@@ -1603,6 +1605,132 @@ async function poster(v,wide=false){
    ring(...p,.075,.075,4,.98,2.6)
   }
   dot(...Q(24),6.2,4)
+ }else if(id==='2026-02-15-blog-post-1'){
+  // Same five fictitious parcel stops, same three discs. The second ruler adds the field penalty.
+  const nodes=[[1,1.4],[1.3,6],[3.2,6.6],[6.8,6],[7,2],[3,2.3]],zones=[[1.2,3.5,0.4],[3.8,1,0.35],[2.5,4.2,0.3]]
+  const plans=[[[0,4,3,1,2,5,0],24.025228,27.5944773],[[0,3,2,1,4,5,0],26.2127272,26.7594862]]
+  const R=wide?.634:.786,Y=wide?-.104:-.132
+  for(const [j,[order,km,cost]] of plans.entries()){
+   const X=(j?1:-1)*(wide?.736:.928),P=([x,y])=>[X+R*(x/4-1),Y+R*(1-y/4)]
+   const c=j?2:4
+   for(let k=0;k<9;k++){
+    line([P([k,0]),P([k,8])],2,.18,1.45)
+    line([P([0,k]),P([8,k])],2,.18,1.45)
+   }
+   for(const [a,b,r] of zones){
+    const [x,y]=P([a,b]),radius=r*1.25*R/4
+    for(let n=1;n<=9;n++){
+     const t=n*.037
+     ring(x,y,radius+t*R/4,radius+t*R/4,3,.58*Math.exp(-t*t/.045),2.4)
+    }
+    for(let k=-2;k<=2;k++){
+     const q=k*.37,h=Math.sqrt(1-q*q)
+     line([-h,h].map(t=>[x+radius*(q+t)/Math.SQRT2,y+radius*(q-t)/Math.SQRT2]),3,.72,1.8)
+    }
+    ring(x,y,radius,radius,3,.99,3.1)
+   }
+   const path=order.map(i=>P(nodes[i]))
+   line(path,c,.16,13)
+   line(path,c,.98,4.3)
+   // Bridge crossing paths without adding an extra stop.
+   const bridge=j?3:4
+   line(path.slice(bridge,bridge+2),0,1,10.5)
+   line(path.slice(bridge,bridge+2),c,.98,4.3)
+   for(let k=0;k<6;k++){
+    const [a,b]=path[k],[x,y]=path[k+1],angle=Math.atan2(y-b,x-a)
+    const f=(j?[.29,.38,.49,.295,.45,.485]:[.57,.38,.36,.43,.723,.47])[k]
+    const polar=(u,v)=>[a+f*(x-a)+u*cos(angle)-v*sin(angle),b+f*(y-b)+u*sin(angle)+v*cos(angle)]
+    line([polar(-.022,-.028),polar(.021,0),polar(-.022,.028)],c,.98,3.05)
+   }
+   for(const p of nodes.slice(1)){
+    dot(...P(p),13.2,0)
+    dot(...P(p),8.6,c)
+   }
+   const [x,y]=path[0]
+   dot(x,y,22,0)
+   const parcel=[[-.065,-.035],[0,-.07],[.065,-.035],[.065,.035],[0,.07],[-.065,.035],[-.065,-.035]]
+   const box=pts=>line(pts.map(([u,v])=>[x+u,y+v]),4,1,3)
+   box(parcel);box([parcel[0],[0,0],parcel[2]]);box([[0,0],parcel[4]])
+   const l=X-R*.95,scale=1.9*R/29,row=wide?.651:.732
+   const stick=(d,y)=>[l+scale*d,y]
+   for(const [k,d] of [km,cost].entries()){
+    const y=row+k*.111,color=k?3:c
+    line([stick(0,y),stick(29,y)],2,.22,2)
+    line([stick(0,y),stick(d,y)],color,.93,5.4)
+    dot(...stick(d,y),6.4,color)
+   }
+  }
+ }else if(id==='2025-12-19-blog-post-4'){
+  // A schematic solar wing over an energy ledger from the one-minute model replay.
+  const W=wide?1.32:1.68
+  const sun=[W*.762,-.566]
+  for(const [r,o,l] of [[.129,.2,18],[.131,.95,3.6],[.093,.82,2.25]])ring(...sun,r,r,4,o,l)
+  for(let i=0;i<24;i++){
+   const a=tau*i/24,q=r=>[sun[0]+r*cos(a),sun[1]+r*sin(a)]
+   line([q(.173),q(i%2?.23:.313)],4,i%2?.69:.98,i%2?2.2:3.7)
+  }
+  // Rear stabilizer, twin propellers and two rows of cells on each half-wing.
+  const F=(x,y)=>[W*(-.267+.664*x-.278*y),-.514-.181*x+.905*y]
+  const stroke=(points,c=2,o=.98,w=3.3)=>line(points.map(([x,y])=>F(x,y)),c,o,w)
+  stroke([[-.027,.025],[-.012,.491],[.012,.491],[.027,.025]],3,.87,3.4)
+  stroke([[-.248,.409],[.248,.409],[.282,.496],[-.282,.496],[-.248,.409]],2,.97,3.4)
+  stroke([[0,.449],[0,.512],[.039,.429],[.039,.365],[0,.449]],4,.98,2.9)
+  for(const side of [-1,1]){
+   const U=(x,y)=>[side*x,y+.117*x]
+   stroke([U(.04,-.124),U(.94,-.124),U(1,-.066),U(1,.089),U(.04,.117),U(.04,-.124)])
+   for(let j=0;j<11;j++){
+    const a=.055+.0799*j,b=a+.0716
+    for(let k=0;k<2;k++){
+     const y=-.107+.10*k,h=.083
+     const c=(j===7&&side>0||j===3&&side<0)?4:k?3:2
+     stroke([U(a,y),U(b,y),U(b,y+h),U(a,y+h),U(a,y)],c,.94,1.92)
+     stroke([U(a+.012,y+h/2),U(b-.012,y+h/2)],c,c===4?.94:.65,6.8)
+    }
+   }
+   stroke([U(.449,-.135),U(.456,-.222),U(.47,-.228),U(.478,-.135)],4,.99,3.1)
+   stroke([U(.368,-.25),U(.559,-.211)],3,1,3.6)
+   dot(...F(...U(.462,-.231)),4.9,4)
+  }
+  stroke([[-.038,-.207],[0,-.285],[.038,-.207],[.038,.119],[0,.258],[-.038,.119],[-.038,-.207]],4,.98,3.4)
+  stroke([[0,-.239],[0,.147]],4,.72,1.98)
+  dot(...F(0,-.285),5.6,4)
+  // [minute, charge in thousandths of a percent, cumulative spill in Wh].
+  const knots=[
+   [0,50000,0],[16,49306,0],[121,45855,0],[134,45790,0],[146,45505,0],[360,39400,0],
+   [377,38784,0],[393,38593,0],[410,38834,0],[426,39475,0],[443,40586,0],[459,42028,0],
+   [476,43968,0],[493,46309,0],[511,49247,0],[529,52599,0],[545,55902,0],[563,59957,0],
+   [581,64341,0],[600,69290,0],[624,75943,0],[648,82933,0],[673,90518,0],[703,99883,0],
+   [704,100000,99],[736,100000,5063],[788,100000,13380],[808,100000,16444],[826,100000,19101],[854,100000,23083],
+   [872,100000,25494],[893,100000,28100],[912,100000,30249],[931,100000,32184],[951,100000,33972],[971,100000,35473],
+   [989,100000,36608],[1008,100000,37549],[1026,100000,38187],[1043,100000,38558],[1062,100000,38702],[1063,99999,38702],
+   [1080,99742,38702],[1098,99566,38702],[1200,96720,38702],[1320,93202,38702],[1349,92043,38702],[1440,89437,38702]
+  ]
+  const Q=(t,v)=>[W*(-.994+1.665*t/1440),.862-.0116*v]
+  const charge=knots.map(([t,s])=>Q(t,s/2000))
+  const ledger=knots.map(([t,s,h])=>Q(t,s/2000+h/1000))
+  for(const v of [0,25,50])line([Q(0,v),Q(1440,v)],2,v===50?.49:.23,1.5)
+  for(const t of [360,720,1080])line([Q(t,0),Q(t,53)],2,.28,1.5)
+  const first=knots.findIndex(([t])=>t===703)
+  for(let t=711;t<1440;t+=15){
+   const i=knots.findIndex(k=>k[0]>=t)
+   const [a,s,h]=knots[i-1],[b,u,m]=knots[i],f=(t-a)/(b-a)
+   const v=(s+f*(u-s))/2000
+   line([Q(t,v),Q(t,v+(h+f*(m-h))/1000)],3,.71,2.45)
+  }
+  line(ledger.slice(first),3,.98,4.3)
+  line(charge,2,.19,15)
+  line(charge,2,.99,5.3)
+  for(const [i,[t]] of knots.entries())if([0,393,704,1062,1440].includes(t))dot(...charge[i],6.7,4)
+  dot(...ledger.at(-1),6.7,3)
+  const x=W*.866,w=W*.088,y=Q(0,50)[1],b=Q(0,0)[1]
+  line([[x-w,y],[x+w,y],[x+w,b],[x-w,b],[x-w,y]],2,.98,3.9)
+  line([[x-w*.34,y],[x-w*.34,y-.053],[x+w*.34,y-.053],[x+w*.34,y]],2,.98,3.3)
+  const end=charge.at(-1)
+  line([end,[x+w,end[1]]],4,.95,2.5)
+  for(let i=1;i<16;i++){
+   const u=x-w+2*w*i/16
+   line([[u,end[1]+.021],[u,b-.021]],2,.72,2.15)
+  }
  }else if(v.kind==='research'){
   // A deterministic family of projected torus knots for future research.
   // Keep research-blog URLs out of the logarithm filename matcher below.

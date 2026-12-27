@@ -3276,6 +3276,54 @@
       "references": "/research-blog/films/ivory-kc-v3/58/sources.html"
     },
     {
+      "id": "2026-02-15-blog-post-1",
+      "kind": "research",
+      "episode": "59",
+      "edition": "ivory-kc-v3",
+      "title": {
+        "zh": "送同一批包裹，為甚麼繞遠路反而便宜？",
+        "en": "Why Can a Longer Delivery Route Cost Less?"
+      },
+      "summary": {
+        "zh": "同一批包裹，走遠兩公里，模型估算的耗電反而更低。把五個地址排出 120 種次序，看看禁飛區外的淺色環帶如何改變排名。",
+        "en": "A longer loop can earn a smaller energy bill in this model. Rank 120 ways to visit five addresses and watch the pale rings outside three no-fly zones change the winner."
+      },
+      "topic": {
+        "zh": "配送最佳化",
+        "en": "Delivery optimization"
+      },
+      "keywords": [
+        "樞紐、費洛蒙與禁飛區：最後一公里無人機配送最佳化",
+        "Optimization",
+        "Mathematical Modeling",
+        "Python",
+        "Operations Research",
+        "Simulation",
+        "CMA-ES",
+        "Ant Colony Optimization",
+        "最佳化",
+        "運籌學",
+        "無人機",
+        "蟻群演算法"
+      ],
+      "seconds": 549.0166666666667,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/2026-02-15-blog-post-1/#research-film",
+        "en": "/research-blog/writing/2026-02-15-blog-post-1/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/59/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/59/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/59/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/59/en.html"
+      },
+      "articleDate": "2026-02-15",
+      "references": "/research-blog/films/ivory-kc-v3/59/sources.html"
+    },
+    {
       "id": "macau-2025-26-senior",
       "kind": "collection",
       "title": {
