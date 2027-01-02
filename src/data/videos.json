@@ -2,6 +2,56 @@
   "featured": "window-bias",
   "videos": [
     {
+      "id": "two-thermometers",
+      "kind": "research",
+      "episode": "80",
+      "edition": "ivory-kc-v3",
+      "player": "recorded",
+      "title": {
+        "zh": "兩支溫度計，幾多條線索？",
+        "en": "Two Thermometers, How Many Clues?"
+      },
+      "summary": {
+        "zh": "一條金屬棒升溫了。加熱變強，還是散熱變慢？把兩支溫度計一起右移 5 cm，先找兩個幅度，再重建兩條曲線。為何同一次移動會令誤差一降一升？",
+        "en": "A rod warms up. Did the heater grow stronger, or did cooling slow down? Shift both probes 5 cm to the right. Why does this help when estimating two amplitudes but hurt when fitting two smooth curves?"
+      },
+      "topic": {
+        "zh": "對稱性與可辨識性",
+        "en": "Symmetry and identifiability"
+      },
+      "keywords": [
+        "從鏡像對稱到逆熱問題",
+        "聯立方程",
+        "熱方程",
+        "溫度場",
+        "感測器選址",
+        "奇異值",
+        "正則化",
+        "數學建模",
+        "inverse heat problem",
+        "heat equation",
+        "sensor placement",
+        "singular values",
+        "regularization",
+        "mathematical modelling"
+      ],
+      "seconds": 432.7,
+      "audio": "narrated",
+      "source": {
+        "zh": "/research-blog/zh/writing/two-thermometers/#research-film",
+        "en": "/research-blog/writing/two-thermometers/#research-film"
+      },
+      "tracks": {
+        "zh": "/research-blog/films/ivory-kc-v3/80/zh-Hant.vtt",
+        "en": "/research-blog/films/ivory-kc-v3/80/en.vtt"
+      },
+      "transcript": {
+        "zh": "/research-blog/films/ivory-kc-v3/80/zh-Hant.html",
+        "en": "/research-blog/films/ivory-kc-v3/80/en.html"
+      },
+      "articleDate": "2027-01-02"
+    },
+    {
       "id": "window-bias",
       "kind": "research",
       "episode": "01",

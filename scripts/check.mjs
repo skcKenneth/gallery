@@ -23,6 +23,7 @@ for(const v of videos){
  if(v.episode){
   assert.equal(v.kind,'research')
   assert.equal(v.edition,'ivory-kc-v3')
+  if(v.player!==undefined)assert.equal(v.player,'recorded',v.id)
   assert.match(v.episode,/^\d\d$/)
   assert.ok(!episodes.has(v.episode),v.id)
   episodes.add(v.episode)

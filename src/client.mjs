@@ -64,6 +64,17 @@ function languageLink(){
  const url=location.pathname.replace(base(lang),base(other))
  $('switch').href=url+location.search+location.hash
 }
+// Carry the recorded playhead to the other language without unpausing a lesson.
+$('switch').addEventListener('click',e=>{
+ if(active?.player!=='recorded'||!research||!regular(e))return
+ const url=new URL(watch(other,active),location.origin)
+ const time=research.currentTime()
+ if(time>0){
+  url.searchParams.set('t',String(Math.floor(time*1000)/1000))
+  if(research.paused())url.searchParams.set('paused','1')
+ }
+ $('switch').href=url.href
+})
 function filter(restore=false){
  if(!forms)return
  const params=new URLSearchParams(location.search)
@@ -350,7 +361,9 @@ function restore(){
  if(direct){
   const v=byID.get(section.split('/')[1])
   const start=queryStart()
-  show(v,{full:true,play:start>0,start,alt:new URLSearchParams(location.search).get('edition')==='original',scroll:false})
+  const params=new URLSearchParams(location.search)
+  const paused=v.player==='recorded'&&params.get('paused')==='1'
+  show(v,{full:true,play:start>0&&!paused,start,alt:params.get('edition')==='original',scroll:false})
   if(!research&&start>0&&movie.paused)movie.preload='metadata'
   return
  }

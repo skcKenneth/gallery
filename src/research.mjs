@@ -21,6 +21,50 @@ export function mountFilm(host,film,lang,{play,time,onError}){
  }
  const fail=()=>{if(!disposed)onError()}
  const timeout=setTimeout(fail,18000)
+ // A recorded edition uses the Blog's complete video and lab in one document.
+ // A plain watch URL never starts playback until the visitor chooses to play.
+ if(film.player==='recorded'){
+  let video
+  frame.addEventListener('load',()=>{
+   if(disposed)return
+   root=frame.contentDocument?.getElementById('tt-player')
+   video=root?.querySelector('video#video')
+   clearTimeout(timeout)
+   if(!video||video.error)return fail()
+   resize=new ResizeObserver(fit)
+   resize.observe(root)
+   root.ownerDocument.addEventListener('fullscreenchange',fit)
+   fit()
+   video.addEventListener('error',fail)
+   if(time>0){
+    const seek=()=>{video.currentTime=Math.min(time,film.seconds-.05)}
+    if(video.readyState>=1)seek()
+    else{
+     video.preload='metadata'
+     video.addEventListener('loadedmetadata',seek,{once:true})
+    }
+   }
+   if(play)video.play().catch(error=>{
+    // Browsers can require a second gesture inside a newly opened frame.
+    if(error.name!=='NotAllowedError'&&error.name!=='AbortError')fail()
+   })
+  },{once:true})
+  frame.src=base+ep+'/player-'+lang+'.html'
+  host.append(frame)
+  return {
+   currentTime(){return video?.readyState>=1?video.currentTime:time},
+   paused(){return video?.paused??true},
+   focus(){frame.focus({preventScroll:true})},
+   close(){
+    disposed=true
+    clearTimeout(timeout)
+    resize?.disconnect()
+    root?.ownerDocument.removeEventListener('fullscreenchange',fit)
+    video?.pause()
+    frame.remove()
+   }
+  }
+ }
  function check(){
   if(disposed||ready||!root)return
   if(!root.dataset.ready){

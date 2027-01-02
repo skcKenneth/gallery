@@ -17,6 +17,7 @@ const pi=Math.PI, tau=2*pi, cos=Math.cos, sin=Math.sin
 const fixed=n=>+n.toFixed(2)
 const seq=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i))
 const palette={ 'window-bias':0,'heat-source':1,hotspot:4,'melt-pond':7,turing:2,solar:6,
+ 'two-thermometers':0,
  'two-networks-one-spectrum-different-alarms':5,
  'assimilating-what-you-can-observe':0,
  'when-the-fit-is-not-the-model':1,
@@ -121,6 +122,35 @@ async function poster(v,wide=false){
     const f=t*tau, r=.692+.115*cos(9*f+3*u)+.029*cos(26*f-u*1.5)
     return [1.35*r*cos(f)+.43*(u-.5), .73*r*sin(f)+.79*(u-.5)+.08*sin(3*f)]
    }),j<25?2:j<40?3:4,.35+.48*u,wide?1.12:1.55)
+  }
+ }else if(id==='two-thermometers'){
+  // Every fourth snapshot of the noiseless two-input simulation.
+  // The stored left half gives round(10,000 × (u − 1)) at 0, 1, …, 50 cm.
+  const field=JSON.parse(await readFile('scripts/two-thermometers.json','utf8'))
+  const point=(i,j)=>[(i-50)*.03,.46-.00026*field[j][Math.min(i,100-i)]]
+  const last=field.length-1
+  svg.push('<defs><linearGradient id="u" gradientUnits="userSpaceOnUse" x1="0" y1="166" x2="0" y2="-179"><stop stop-color="#6cdad6"/><stop offset=".51" stop-color="#ffe3a8"/><stop offset=".79" stop-color="#ffa268"/><stop offset="1" stop-color="#ff6477"/></linearGradient></defs>')
+  for(let i=0;i<=100;i+=2){
+   line(field.map((_,j)=>point(i,j)),2,i%10?.12:.27,1.2)
+   const x=(i-50)*.03
+   line([[x,.737],[x,i%10?.76:.796]],3,.74,1.8)
+  }
+  for(let j=0;j<=last;j++){
+   const points=seq(100,(_,i)=>point(i,j).map(v=>fixed(250*v)).join(',')).join(' ')
+   svg.push('<polyline stroke="url(#u)" opacity="'+fixed(.36+.62*j/last)+'" stroke-width="'+(j===last?4:1.85)+'" points="'+points+'"/>')
+  }
+  line([[-1.50,.72],[1.50,.72]],2,.96,2.5)
+  for(const i of [35,65]){
+   const [x,y]=point(i,last),c=i===35?4:2
+   for(let k=0;k<13;k++)line([[x,y+.095+k*.06],[x,y+.119+k*.06]],c,.82,2.4)
+   line([[x,-.821],[x,y]],0,1,28)
+   line([[x,-.821],[x,y]],c,1,21)
+   line([[x,-.821],[x,y]],0,1,15)
+   line([[x,-.622],[x,y]],c,1,8)
+   for(let j=0;j<6;j++)line([[x+.063,-.772+j*.081],[x+(j%2?.085:.109),-.772+j*.081]],c,.97,2.6)
+   for(let j=5;j>0;j--)dot(x,y,16+j*6,c,.08)
+   dot(x,y,20,0);dot(x,y,15,c);dot(x-.016,y-.015,4,0,.35)
+   dot(x,.72,7,c)
   }
  }else if(id==='heat-source'){
   for(const d of [-1,1]){
